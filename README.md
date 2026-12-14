@@ -8,7 +8,7 @@
 
 1. [Agent 协作规则与六条铁律](AGENTS.md) · [交接文档](mars-platform/docs/MARS项目完整技术与工程交接文档（2026-12-14）.md)
 2. [本次独立技术评审](reviews/MARS-review-20261214/MARS-review.md) · [35 条验证记录](reviews/MARS-review-20261214/observations.json)
-3. [12/21–27 五人任务与验收](team/2026-12-21.md) · [团队 Issues](https://github.com/Lingfengalg/mars-platform/issues) · [成果模板](artifacts/TEMPLATE.md)
+3. [12/21–27 项目交接与独立选题](team/2026-12-21.md) · [转发给组员的 PDF](team/MARS_项目交接与独立探索任务_20261221-1227.pdf) · [成果模板](artifacts/TEMPLATE.md)
 4. [历史报告全文检索](docs/word-index.md) · [归档清单与来源边界](docs/archive.md) · [初始项目文件索引](docs/baseline.json)
 
 **给新 Agent 的首条消息：** 请先读根目录 AGENTS.md、README、当前 team 任务、交接文档和实测评审。核对所在版本及输入来源，先报告你理解的任务与验收条件，再执行我本次指定的一项工作；完成后按协作规则提交可共享成果并返回远端链接。
