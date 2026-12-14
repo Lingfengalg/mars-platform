@@ -1,0 +1,22 @@
+{
+  "exp_id": "A_run_04_ma_syn8",
+  "method": "MapAnything",
+  "weights": "facebook/map-anything-apache",
+  "num_views": 8,
+  "preprocess_mode": "mapanything_default",
+  "elapsed_sec": 31.45,
+  "peak_vram_gb": 7.95,
+  "device": "NVIDIA GeForce RTX 4090 D",
+  "units": "metric_est_m",
+  "pointmap_shape": [
+    8,
+    392,
+    518,
+    3
+  ],
+  "valid_points_after_filter": 912621,
+  "ply_points": 200000,
+  "json_points": 30000,
+  "conf_threshold_used": 3.651408,
+  "saved_at": "2026-12-02T13:17:55"
+}
