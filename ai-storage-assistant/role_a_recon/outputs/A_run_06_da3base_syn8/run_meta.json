@@ -1,0 +1,22 @@
+{
+  "exp_id": "A_run_06_da3base_syn8",
+  "method": "DepthAnything3",
+  "weights": "depth-anything/DA3-BASE",
+  "num_views": 8,
+  "preprocess_mode": "da3_default",
+  "elapsed_sec": 4.58,
+  "peak_vram_gb": 2.22,
+  "device": "NVIDIA GeForce RTX 4090 D",
+  "units": "relative",
+  "pointmap_shape": [
+    8,
+    378,
+    504,
+    3
+  ],
+  "valid_points_after_filter": 990662,
+  "ply_points": 200000,
+  "json_points": 30000,
+  "conf_threshold_used": 2.211339,
+  "saved_at": "2026-12-02T13:21:06"
+}
