@@ -1,0 +1,225 @@
+{
+  "exp_id": "A_run_02_vggt_syn8",
+  "method": "VGGT",
+  "units": "relative",
+  "endpoints": {
+    "a4_corner_0_back_left": {
+      "pt3d_fused": [
+        -0.0711,
+        0.2323,
+        0.8878
+      ],
+      "cross_view_max_dev": 0.0039,
+      "observations": [
+        {
+          "img": "img_001.jpg",
+          "orig_uv": [
+            280.79,
+            373.36
+          ],
+          "pt3d": [
+            -0.0712,
+            0.2327,
+            0.8868
+          ],
+          "conf": 12.2346
+        },
+        {
+          "img": "img_002.jpg",
+          "orig_uv": [
+            315.08,
+            377.16
+          ],
+          "pt3d": [
+            -0.0692,
+            0.233,
+            0.8855
+          ],
+          "conf": 8.8828
+        },
+        {
+          "img": "img_003.jpg",
+          "orig_uv": [
+            255.3,
+            362.64
+          ],
+          "pt3d": [
+            -0.073,
+            0.2313,
+            0.8911
+          ],
+          "conf": 7.4993
+        }
+      ]
+    },
+    "a4_corner_1_back_right": {
+      "pt3d_fused": [
+        0.0628,
+        0.2323,
+        0.8883
+      ],
+      "cross_view_max_dev": 0.004,
+      "observations": [
+        {
+          "img": "img_001.jpg",
+          "orig_uv": [
+            356.04,
+            373.76
+          ],
+          "pt3d": [
+            0.063,
+            0.2321,
+            0.8899
+          ],
+          "conf": 6.5969
+        },
+        {
+          "img": "img_002.jpg",
+          "orig_uv": [
+            381.74,
+            365.18
+          ],
+          "pt3d": [
+            0.0665,
+            0.2325,
+            0.8874
+          ],
+          "conf": 8.4536
+        },
+        {
+          "img": "img_003.jpg",
+          "orig_uv": [
+            322.96,
+            372.45
+          ],
+          "pt3d": [
+            0.0588,
+            0.2324,
+            0.8877
+          ],
+          "conf": 7.661
+        }
+      ]
+    },
+    "a4_corner_2_front_right": {
+      "pt3d_fused": [
+        0.0611,
+        0.2644,
+        0.6998
+      ],
+      "cross_view_max_dev": 0.0019,
+      "observations": [
+        {
+          "img": "img_001.jpg",
+          "orig_uv": [
+            363.73,
+            431.21
+          ],
+          "pt3d": [
+            0.0603,
+            0.2645,
+            0.7015
+          ],
+          "conf": 3.6992
+        },
+        {
+          "img": "img_002.jpg",
+          "orig_uv": [
+            437.11,
+            418.79
+          ],
+          "pt3d": [
+            0.0621,
+            0.2642,
+            0.6993
+          ],
+          "conf": 5.9487
+        },
+        {
+          "img": "img_003.jpg",
+          "orig_uv": [
+            276.6,
+            420.2
+          ],
+          "pt3d": [
+            0.061,
+            0.2647,
+            0.6985
+          ],
+          "conf": 3.0553
+        }
+      ]
+    },
+    "a4_corner_3_front_left": {
+      "pt3d_fused": [
+        -0.0727,
+        0.265,
+        0.7012
+      ],
+      "cross_view_max_dev": 0.0016,
+      "observations": [
+        {
+          "img": "img_001.jpg",
+          "orig_uv": [
+            269.23,
+            430.57
+          ],
+          "pt3d": [
+            -0.0721,
+            0.2653,
+            0.7027
+          ],
+          "conf": 9.1054
+        },
+        {
+          "img": "img_002.jpg",
+          "orig_uv": [
+            358.46,
+            436.69
+          ],
+          "pt3d": [
+            -0.0719,
+            0.2652,
+            0.7004
+          ],
+          "conf": 4.3218
+        },
+        {
+          "img": "img_003.jpg",
+          "orig_uv": [
+            196.49,
+            405.29
+          ],
+          "pt3d": [
+            -0.0739,
+            0.2647,
+            0.7007
+          ],
+          "conf": 8.0367
+        }
+      ]
+    }
+  },
+  "edges": [
+    {
+      "from": "a4_corner_0_back_left",
+      "to": "a4_corner_1_back_right",
+      "cloud_length": 0.1339
+    },
+    {
+      "from": "a4_corner_1_back_right",
+      "to": "a4_corner_2_front_right",
+      "cloud_length": 0.1912
+    },
+    {
+      "from": "a4_corner_2_front_right",
+      "to": "a4_corner_3_front_left",
+      "cloud_length": 0.1338
+    },
+    {
+      "from": "a4_corner_3_front_left",
+      "to": "a4_corner_0_back_left",
+      "cloud_length": 0.1895
+    }
+  ]
+}
