@@ -1,6 +1,6 @@
 # MARS · 多模态感知与三维重建智能收纳系统
 
-北京邮电大学雏雁计划 · 2026 年 11 月至 2027 年 4 月 · 团队私有协作仓库
+北京邮电大学雏雁计划 · 2026 年 11 月至 2027 年 4 月 · [公开项目仓库](https://github.com/Lingfengalg/mars-platform)
 
 **当前目标：用一组真实柜格数据验证物品级尺寸、可执行规划与人工复核。** 当前基线能回放合成柜的模型点云、规划给定几何的布局；不能把预设物品和人工输入当作全自动实拍结果。
 
@@ -11,7 +11,7 @@
 3. [12/21–27 项目交接与独立选题](team/2026-12-21.md) · [转发给组员的 PDF](team/MARS_项目交接与独立探索任务_20261221-1227.pdf) · [成果模板](artifacts/TEMPLATE.md)
 4. [历史报告全文检索](docs/word-index.md) · [归档清单与来源边界](docs/archive.md) · [初始项目文件索引](docs/baseline.json)
 
-**给新 Agent 的首条消息：** 请先读根目录 AGENTS.md、README、当前 team 任务、交接文档和实测评审。核对所在版本及输入来源，先报告你理解的任务与验收条件，再执行我本次指定的一项工作；完成后按协作规则提交可共享成果并返回远端链接。
+**本周给 Agent 的用法：** 打开[本周分工和只读提示词](team/2026-12-21.md)，或直接看群发版 PDF 第 4 页。优先读取分支 `codex/20261214-triscale-week-plan`，不要把旧 Issue 当成本周要求。各自交一页给负责人，无需仓库写权限。旧协作约定中的私有仓自动提交流程不适用于公开库；本次公开同步仅限负责人明确同意的交接资料。
 
 ## 仓库地图
 
@@ -25,10 +25,10 @@
 
 ## 从零运行 CPU 回放
 
-请先让负责人给你的 GitHub 账号授权。Windows PowerShell 示例，使用 Python 3.14，保留两个同级项目目录：
+以下是可选的工程操作。可匿名克隆公开仓库；本周独立探索无需安装环境。Windows PowerShell 示例，使用 Python 3.14，保留两个同级项目目录：
 
 ```powershell
-gh repo clone Lingfengalg/mars-platform MARS
+git clone https://github.com/Lingfengalg/mars-platform.git MARS
 cd MARS/mars-platform
 py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-replay.txt
@@ -44,4 +44,4 @@ py -3.14 -m venv .venv
 - `scene_real_v1_gt_template.json` 有预填预测例值。仅凭模板得到的 0.51% 不是实拍成绩。点云路径错误可能静默回退，缺预测时可能得到 0% 误差。
 - 当前几何入口仍用合成 A4 端点和双层柜假设。物品识别、真实标定、遮挡复核没有自动端到端验收。
 - 规划存在固定件、上方留空、未放置、搬移未完成等反例。阶段性最优或零碰撞不等于真人可执行。先读评审第 2、3、8、15 章。
-- 不要用正式库存试验重跑或撤回；测试使用临时库。勿用公开链接分享本仓库数据，勿提交个人凭据或未脱敏原图。
+- 不要用正式库存试验重跑或撤回；测试使用临时库。不得向公开仓库提交个人凭据、未脱敏原图、正式库存数据或未获授权的材料。
