@@ -1,0 +1,397 @@
+{
+  "scene": "dev_synthetic_cabinet",
+  "units": "mm",
+  "cabinet_inner_width_mm": 880.0,
+  "a4_width_mm": 210.0,
+  "a4_length_mm": 297.0,
+  "landmarks_3d_mm": {
+    "cabinet_front_top_left": [
+      -440.0,
+      730.0,
+      340.0
+    ],
+    "cabinet_front_top_right": [
+      440.0,
+      730.0,
+      340.0
+    ],
+    "cabinet_front_bottom_left": [
+      -440.0,
+      20.0,
+      340.0
+    ],
+    "cabinet_front_bottom_right": [
+      440.0,
+      20.0,
+      340.0
+    ],
+    "middle_shelf_front_left": [
+      -440.0,
+      360.0,
+      340.0
+    ],
+    "middle_shelf_front_right": [
+      440.0,
+      360.0,
+      340.0
+    ],
+    "a4_corner_0_back_left": [
+      -105.0,
+      4.0,
+      500.0
+    ],
+    "a4_corner_1_back_right": [
+      105.0,
+      4.0,
+      500.0
+    ],
+    "a4_corner_2_front_right": [
+      105.0,
+      4.0,
+      797.0
+    ],
+    "a4_corner_3_front_left": [
+      -105.0,
+      4.0,
+      797.0
+    ]
+  },
+  "projections_px": {
+    "img_001.jpg": {
+      "cabinet_front_top_left": [
+        165.48,
+        110.44
+      ],
+      "cabinet_front_top_right": [
+        473.87,
+        110.16
+      ],
+      "cabinet_front_bottom_left": [
+        177.29,
+        345.82
+      ],
+      "cabinet_front_bottom_right": [
+        461.95,
+        347.16
+      ],
+      "middle_shelf_front_left": [
+        171.87,
+        237.78
+      ],
+      "middle_shelf_front_right": [
+        467.42,
+        238.41
+      ],
+      "a4_corner_0_back_left": [
+        280.79,
+        373.36
+      ],
+      "a4_corner_1_back_right": [
+        356.04,
+        373.76
+      ],
+      "a4_corner_2_front_right": [
+        363.73,
+        431.21
+      ],
+      "a4_corner_3_front_left": [
+        269.23,
+        430.57
+      ]
+    },
+    "img_002.jpg": {
+      "cabinet_front_top_left": [
+        170.78,
+        113.08
+      ],
+      "cabinet_front_top_right": [
+        460.84,
+        113.81
+      ],
+      "cabinet_front_bottom_left": [
+        187.21,
+        366.18
+      ],
+      "cabinet_front_bottom_right": [
+        447.8,
+        324.97
+      ],
+      "middle_shelf_front_left": [
+        179.82,
+        252.35
+      ],
+      "middle_shelf_front_right": [
+        453.73,
+        228.93
+      ],
+      "a4_corner_0_back_left": [
+        315.08,
+        377.16
+      ],
+      "a4_corner_1_back_right": [
+        381.74,
+        365.18
+      ],
+      "a4_corner_2_front_right": [
+        437.11,
+        418.79
+      ],
+      "a4_corner_3_front_left": [
+        358.46,
+        436.69
+      ]
+    },
+    "img_003.jpg": {
+      "cabinet_front_top_left": [
+        182.97,
+        117.56
+      ],
+      "cabinet_front_top_right": [
+        462.93,
+        104.86
+      ],
+      "cabinet_front_bottom_left": [
+        189.98,
+        329.56
+      ],
+      "cabinet_front_bottom_right": [
+        454.01,
+        362.82
+      ],
+      "middle_shelf_front_left": [
+        186.71,
+        230.82
+      ],
+      "middle_shelf_front_right": [
+        458.14,
+        243.42
+      ],
+      "a4_corner_0_back_left": [
+        255.3,
+        362.64
+      ],
+      "a4_corner_1_back_right": [
+        322.96,
+        372.45
+      ],
+      "a4_corner_2_front_right": [
+        276.6,
+        420.2
+      ],
+      "a4_corner_3_front_left": [
+        196.49,
+        405.29
+      ]
+    },
+    "img_004.jpg": {
+      "cabinet_front_top_left": [
+        140.68,
+        124.89
+      ],
+      "cabinet_front_top_right": [
+        491.89,
+        108.2
+      ],
+      "cabinet_front_bottom_left": [
+        179.32,
+        361.62
+      ],
+      "cabinet_front_bottom_right": [
+        457.85,
+        327.83
+      ],
+      "middle_shelf_front_left": [
+        163.14,
+        262.49
+      ],
+      "middle_shelf_front_right": [
+        472.3,
+        234.61
+      ],
+      "a4_corner_0_back_left": [
+        299.26,
+        388.87
+      ],
+      "a4_corner_1_back_right": [
+        371.31,
+        379.16
+      ],
+      "a4_corner_2_front_right": [
+        405.28,
+        465.57
+      ],
+      "a4_corner_3_front_left": [
+        318.57,
+        479.88
+      ]
+    },
+    "img_005.jpg": {
+      "cabinet_front_top_left": [
+        150.34,
+        107.55
+      ],
+      "cabinet_front_top_right": [
+        496.26,
+        130.85
+      ],
+      "cabinet_front_bottom_left": [
+        184.19,
+        321.62
+      ],
+      "cabinet_front_bottom_right": [
+        456.64,
+        365.41
+      ],
+      "middle_shelf_front_left": [
+        169.85,
+        230.93
+      ],
+      "middle_shelf_front_right": [
+        473.13,
+        267.78
+      ],
+      "a4_corner_0_back_left": [
+        264.47,
+        375.75
+      ],
+      "a4_corner_1_back_right": [
+        334.49,
+        388.23
+      ],
+      "a4_corner_2_front_right": [
+        307.7,
+        478.2
+      ],
+      "a4_corner_3_front_left": [
+        224.5,
+        460.07
+      ]
+    },
+    "img_006.jpg": {
+      "cabinet_front_top_left": [
+        179.71,
+        88.04
+      ],
+      "cabinet_front_top_right": [
+        449.8,
+        113.66
+      ],
+      "cabinet_front_bottom_left": [
+        188.76,
+        382.28
+      ],
+      "cabinet_front_bottom_right": [
+        443.62,
+        327.94
+      ],
+      "middle_shelf_front_left": [
+        184.57,
+        246.28
+      ],
+      "middle_shelf_front_right": [
+        446.5,
+        227.92
+      ],
+      "a4_corner_0_back_left": [
+        336.86,
+        381.65
+      ],
+      "a4_corner_1_back_right": [
+        399.34,
+        365.92
+      ],
+      "a4_corner_2_front_right": [
+        485.14,
+        405.31
+      ],
+      "a4_corner_3_front_left": [
+        417.02,
+        428.79
+      ]
+    },
+    "img_007.jpg": {
+      "cabinet_front_top_left": [
+        189.2,
+        113.66
+      ],
+      "cabinet_front_top_right": [
+        459.29,
+        88.04
+      ],
+      "cabinet_front_bottom_left": [
+        195.38,
+        327.94
+      ],
+      "cabinet_front_bottom_right": [
+        450.24,
+        382.28
+      ],
+      "middle_shelf_front_left": [
+        192.5,
+        227.92
+      ],
+      "middle_shelf_front_right": [
+        454.43,
+        246.28
+      ],
+      "a4_corner_0_back_left": [
+        239.66,
+        365.92
+      ],
+      "a4_corner_1_back_right": [
+        302.14,
+        381.65
+      ],
+      "a4_corner_2_front_right": [
+        221.98,
+        428.79
+      ],
+      "a4_corner_3_front_left": [
+        153.86,
+        405.31
+      ]
+    },
+    "img_008.jpg": {
+      "cabinet_front_top_left": [
+        173.91,
+        109.45
+      ],
+      "cabinet_front_top_right": [
+        465.09,
+        109.45
+      ],
+      "cabinet_front_bottom_left": [
+        171.43,
+        346.0
+      ],
+      "cabinet_front_bottom_right": [
+        467.57,
+        346.0
+      ],
+      "middle_shelf_front_left": [
+        172.63,
+        231.72
+      ],
+      "middle_shelf_front_right": [
+        466.37,
+        231.72
+      ],
+      "a4_corner_0_back_left": [
+        280.02,
+        362.29
+      ],
+      "a4_corner_1_back_right": [
+        358.98,
+        362.29
+      ],
+      "a4_corner_2_front_right": [
+        369.91,
+        391.03
+      ],
+      "a4_corner_3_front_left": [
+        269.09,
+        391.03
+      ]
+    }
+  }
+}

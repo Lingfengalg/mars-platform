@@ -1,0 +1,54 @@
+{
+  "item_id": "item_03",
+  "image_ids": [
+    "img_pub_03.jpg"
+  ],
+  "fields": {
+    "name": {
+      "value": "陶制人形雕像",
+      "evidence": "整体为陶土材质、具人形轮廓，头戴冠、双臂平展、着裙装，面部有五官雕刻",
+      "source_type": "photo_visible"
+    },
+    "category": {
+      "value": "雕塑/陶俑",
+      "evidence": "材质为陶土，造型为拟人化立像",
+      "source_type": "photo_visible"
+    },
+    "shape": {
+      "value": "不规则",
+      "evidence": "整体轮廓非标准几何体：头部冠饰呈梯形但带刻纹，躯干分段、双臂外展、下肢直立，表面有浮雕与凹槽",
+      "source_type": "photo_visible"
+    },
+    "movable_or_open_direction": {
+      "value": "无需开合",
+      "evidence": "通体为实心陶制一体成型结构，无可见缝隙、盖子或活动部件",
+      "source_type": "photo_visible"
+    },
+    "no_stack_above": {
+      "value": null,
+      "evidence": "顶部为冠饰尖顶，表面粗糙不平，但未见是否可承重或是否允许叠放；照片仅展示单件陈列状态",
+      "source_type": "unknown"
+    },
+    "orientation_constraint": {
+      "value": "必须直立",
+      "evidence": "当前以双脚平稳接触底座方式直立摆放；双臂外展、重心集中于下部躯干与双腿，若倒置或侧放易倾覆",
+      "source_type": "photo_visible"
+    },
+    "stable_poses": {
+      "value": [
+        "直立"
+      ],
+      "evidence": "仅见其以双脚站立于展台；无悬挂结构；平躺或侧放时因双臂外展、冠饰突出，无法稳定支撑",
+      "source_type": "photo_visible"
+    },
+    "center_of_mass_hint": {
+      "value": "偏下",
+      "evidence": "躯干与腿部体积较大、厚实，头部相对较小且位于上方；整体姿态稳重，符合低重心特征",
+      "source_type": "photo_visible"
+    }
+  },
+  "unknown_reason": {
+    "no_stack_above": "顶部冠饰虽有平面区域，但表面不平整且无承重测试依据，无法判断是否允许堆叠"
+  },
+  "notes": "该物品为考古或博物馆展品，置于展台上；右侧背景可见另一类似陶俑局部（仅脚部），但不影响本物品属性判断。"
+}

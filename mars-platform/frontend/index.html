@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARS 智能收纳工作台</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/static/vendor/three/three.module.js",
+        "three/addons/controls/OrbitControls.js": "/static/vendor/three/OrbitControls.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <a href="/" class="brand-title">MARS 收纳工作台</a>
+      <label class="scene-picker-wrap">
+        <span class="sr-only">选择场景</span>
+        <select id="sceneSelect" class="scene-select" aria-label="选择柜格场景"></select>
+      </label>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="segmented" role="tablist" aria-label="场景状态切换">
+        <button type="button" class="seg-btn" data-view-mode="before" aria-selected="false">整理前</button>
+        <button type="button" class="seg-btn is-active" data-view-mode="after" aria-selected="true">整理后</button>
+        <button type="button" class="seg-btn" data-view-mode="overlay" aria-selected="false">原机位核对</button>
+      </div>
+      <button type="button" id="btnReplan" class="primary-btn">重新规划排布</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="viewport-pane" aria-label="三维柜格交互画布">
+      <div class="canvas-shell">
+        <canvas id="threeCanvas"></canvas>
+        <img id="photoOverlay" class="photo-overlay" alt="原机位对照照片" hidden />
+
+        <div class="canvas-toolbar">
+          <div class="segmented compact" role="group" aria-label="相机视角">
+            <button type="button" class="seg-btn is-active" data-cam="iso">透视</button>
+            <button type="button" class="seg-btn" data-cam="front">正视</button>
+            <button type="button" class="seg-btn" data-cam="top">俯视</button>
+          </div>
+          <label class="toggle-inline" id="chkPointcloudWrap">
+            <input type="checkbox" id="chkPointcloud" />
+            <span id="chkPointcloudLabel">叠 4090 D 点云</span>
+          </label>
+          <label class="toggle-inline">
+            <input type="checkbox" id="chkWireframe" />
+            <span>线框检查</span>
+          </label>
+          <label class="toggle-inline">
+            <input type="checkbox" id="chkClearance" checked />
+            <span>显示开盖净空</span>
+          </label>
+        </div>
+
+        <div class="canvas-bottom-stack">
+          <div id="overlayBar" class="overlay-slider-bar" hidden>
+            <label for="overlayOpacity">原照片叠图透明度</label>
+            <input type="range" id="overlayOpacity" min="0" max="85" value="48" />
+            <span id="overlayOpacityVal" class="tabular">48%</span>
+          </div>
+
+          <div class="canvas-summary" id="canvasSummary">
+            正在加载三维柜格模型...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="inspector-pane" aria-label="感知与规划控制台">
+      <nav class="inspector-tabs" role="tablist" aria-label="工作台面板">
+        <button type="button" class="tab-btn is-active" data-tab="plan" aria-selected="true">规划方案</button>
+        <button type="button" class="tab-btn" data-tab="draft" aria-selected="false">草稿箱审核</button>
+        <button type="button" class="tab-btn" data-tab="pipeline" aria-selected="false">流水线与精度</button>
+        <button type="button" class="tab-btn" data-tab="ledger" aria-selected="false">存取台账</button>
+      </nav>
+
+      <div class="inspector-body">
+        <!-- Tab 1: 规划方案 -->
+        <section class="tab-panel is-active" id="panel-plan">
+          <div class="panel-block">
+            <h2>排布策略与约束验证</h2>
+            <p class="muted-copy" id="sceneDesc"></p>
+            <div class="field-row">
+              <label for="strategySelect">排布目标</label>
+              <select id="strategySelect" class="text-input">
+                <option value="balanced">综合均衡（重物下沉 + 高频靠前）</option>
+                <option value="compact">空间紧凑优先（释放最大连续空余）</option>
+                <option value="easy_access">高频易取优先（开盖与常用品全前排）</option>
+              </select>
+            </div>
+            <div class="metrics-grid" id="planMetrics"></div>
+            <p class="solver-meta" id="planSolverMeta"></p>
+          </div>
+
+          <div class="panel-block">
+            <h2>自然语言收纳偏好（草稿 → 确认生效）</h2>
+            <p class="muted-copy">输入日常收纳习惯（如「水杯每天用放前排，插排不要动」），先解析为待确认草稿，确认后才驱动 CP-SAT 重排。</p>
+            <div class="rule-input-row">
+              <input type="text" id="ruleInput" class="text-input" placeholder="例如：马克杯每天用放最前排，药品盒上方留空120mm" />
+              <button type="button" id="btnParseRule" class="secondary-btn">解析规则</button>
+            </div>
+            <ul class="rule-list" id="ruleList"></ul>
+          </div>
+
+          <div class="panel-block">
+            <h2>物理约束校验结果</h2>
+            <table class="data-table" id="constraintTable">
+              <thead>
+                <tr>
+                  <th>约束项</th>
+                  <th>状态</th>
+                  <th>说明</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="panel-block">
+            <h2>分步搬移顺序（Running Buffers）</h2>
+            <ol class="step-list" id="planSteps"></ol>
+          </div>
+        </section>
+
+        <!-- Tab 2: 草稿箱审核 -->
+        <section class="tab-panel" id="panel-draft">
+          <div class="panel-block">
+            <h2>物品清单与人工复核</h2>
+            <p class="muted-copy">点击左侧三维物体或下方条目，核对 L2 毫米尺寸与 C 方向 8 项物理属性后确认入库。</p>
+            <ul class="item-list" id="itemList"></ul>
+          </div>
+
+          <div class="panel-block" id="itemEditorBlock" hidden>
+            <h2 id="editorTitle">物品属性编辑</h2>
+            <p class="muted-copy" id="editorMeta"></p>
+            <form id="itemForm" class="editor-form">
+              <div class="form-grid">
+                <label>
+                  <span>物品名称</span>
+                  <input type="text" id="editName" class="text-input" />
+                </label>
+                <label>
+                  <span>形状类别</span>
+                  <select id="editShape" class="text-input">
+                    <option value="长方体">长方体</option>
+                    <option value="圆柱">圆柱</option>
+                    <option value="球状">球状</option>
+                    <option value="扁平">扁平</option>
+                    <option value="不规则">不规则</option>
+                    <option value="其他">其他</option>
+                  </select>
+                </label>
+                <label>
+                  <span>开合方式</span>
+                  <select id="editOpen" class="text-input">
+                    <option value="向上开盖">向上开盖</option>
+                    <option value="抽拉">抽拉</option>
+                    <option value="侧向开合">侧向开合</option>
+                    <option value="旋转">旋转</option>
+                    <option value="无需开合">无需开合</option>
+                    <option value="无法判断">无法判断</option>
+                  </select>
+                </label>
+                <label>
+                  <span>朝向约束</span>
+                  <select id="editOrient" class="text-input">
+                    <option value="必须直立">必须直立</option>
+                    <option value="不可倒置">不可倒置</option>
+                    <option value="可任意朝向">可任意朝向</option>
+                    <option value="无法判断">无法判断</option>
+                  </select>
+                </label>
+                <label>
+                  <span>使用频次</span>
+                  <select id="editFreq" class="text-input">
+                    <option value="high">高频（放前排）</option>
+                    <option value="medium">中频</option>
+                    <option value="low">低频（靠背板）</option>
+                  </select>
+                </label>
+                <label>
+                  <span>重量档位</span>
+                  <select id="editWeight" class="text-input">
+                    <option value="heavy">较重（放底层）</option>
+                    <option value="medium">中等</option>
+                    <option value="light">轻量（可叠放）</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="dims-row">
+                <label><span>宽 X (mm)</span><input type="number" id="editW" class="text-input tabular" step="1" min="10" /></label>
+                <label><span>深 Y (mm)</span><input type="number" id="editD" class="text-input tabular" step="1" min="10" /></label>
+                <label><span>高 Z (mm)</span><input type="number" id="editH" class="text-input tabular" step="1" min="10" /></label>
+              </div>
+
+              <label class="checkbox-line">
+                <input type="checkbox" id="editNoStack" />
+                <span>上方禁止叠放（no_stack_above）</span>
+              </label>
+
+              <label class="checkbox-line">
+                <input type="checkbox" id="editImmobile" />
+                <span>固定不可移动（如插排/路由器，规划时锁死原位自动避让）</span>
+              </label>
+
+              <div class="evidence-box" id="vlmEvidenceList"></div>
+
+              <div class="form-actions">
+                <button type="submit" class="primary-btn">保存并确认入库</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Tab 3: 流水线与精度 -->
+        <section class="tab-panel" id="panel-pipeline">
+          <div class="panel-block">
+            <h2>三维重建与标定误差</h2>
+            <div class="metrics-grid" id="reconMetrics"></div>
+            <table class="data-table" id="calibTable">
+              <thead>
+                <tr>
+                  <th>独立验算边</th>
+                  <th>真值 (mm)</th>
+                  <th>测得 (mm)</th>
+                  <th>误差</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <div class="form-actions">
+              <button type="button" id="btnRerunPipeline" class="primary-btn">实时重跑后端 L2.5 流水线</button>
+            </div>
+          </div>
+
+          <div class="panel-block">
+            <h2>远程 GPU 节点与原图接入</h2>
+            <p class="muted-copy">支持挂载校内 RTX 4090 D 或 Colab A100/L4 HTTP 推理服务，并无损接收手机多视角原图。</p>
+            <div class="field-row">
+              <label for="gpuEndpoint">远程推理地址</label>
+              <input type="url" id="gpuEndpoint" class="text-input" placeholder="例如 https://xxx.trycloudflare.com 或 http://127.0.0.1:9000" />
+            </div>
+            <div class="field-row">
+              <label for="photoInput">无损上传手机原图</label>
+              <input type="file" id="photoInput" class="text-input" multiple accept="image/*" />
+            </div>
+            <div class="inline-actions">
+              <button type="button" id="btnSaveGpu" class="secondary-btn">保存推理配置</button>
+              <button type="button" id="btnUploadPhotos" class="secondary-btn">上传原图批次</button>
+            </div>
+            <p class="status-note" id="gpuStatusNote"></p>
+          </div>
+
+          <div class="panel-block">
+            <h2>流水线执行日志</h2>
+            <pre class="log-box" id="pipelineLogs"></pre>
+          </div>
+        </section>
+
+        <!-- Tab 4: 存取台账 -->
+        <section class="tab-panel" id="panel-ledger">
+          <div class="panel-block">
+            <h2>快速存取与借出登记</h2>
+            <p class="muted-copy">物品取出或借出后会实时同步三维柜格与剩余空间；任何误操作均支持一键撤回。</p>
+            <div class="field-row">
+              <label for="ledgerItemSelect">选择物品</label>
+              <select id="ledgerItemSelect" class="text-input"></select>
+            </div>
+            <div class="field-row">
+              <label for="borrowerInput">借用人（仅借出填写）</label>
+              <input type="text" id="borrowerInput" class="text-input" placeholder="例如 杜晟铭" />
+            </div>
+            <div class="inline-actions">
+              <button type="button" class="secondary-btn" data-inv-action="take_out">标记取出</button>
+              <button type="button" class="secondary-btn" data-inv-action="lend">登记借出</button>
+              <button type="button" class="secondary-btn" data-inv-action="return_item">归还入柜</button>
+              <button type="button" id="btnUndo" class="secondary-btn">撤回上一步</button>
+            </div>
+          </div>
+
+          <div class="panel-block">
+            <h2>操作流水记录</h2>
+            <table class="data-table" id="ledgerTable">
+              <thead>
+                <tr>
+                  <th>时间</th>
+                  <th>记录内容</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

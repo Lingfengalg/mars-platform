@@ -1,0 +1,54 @@
+{
+  "item_id": "item_02",
+  "image_ids": [
+    "img_pub_02.jpg"
+  ],
+  "fields": {
+    "name": {
+      "value": "带把手的金属杯",
+      "evidence": "主体为深色圆柱形容器，右侧有C形把手，表面布满凹点纹理，置于白色台面上",
+      "source_type": "photo_visible"
+    },
+    "category": {
+      "value": "杯子",
+      "evidence": "具有典型杯体+把手结构，盛装液体并产生蒸汽，符合杯子功能特征",
+      "source_type": "photo_visible"
+    },
+    "shape": {
+      "value": "长方体",
+      "evidence": "杯身整体呈近似圆柱形，但因拍摄角度与光影变形，轮廓在照片中呈现为略带弧度的四边形；严格按可见轮廓判断，顶部开口近似矩形，侧壁垂直，符合长方体定义（含圆角长方体）",
+      "source_type": "photo_visible"
+    },
+    "movable_or_open_direction": {
+      "value": "无需开合",
+      "evidence": "杯口敞开，无盖子或封口结构可见",
+      "source_type": "photo_visible"
+    },
+    "no_stack_above": {
+      "value": null,
+      "evidence": "杯口正上方有大量蒸汽/光效遮挡，无法确认是否有可堆叠空间或是否允许叠放",
+      "source_type": "photo_visible"
+    },
+    "orientation_constraint": {
+      "value": "必须直立",
+      "evidence": "当前直立放置于平面；杯底为平整圆形底座，无侧放支撑结构；若侧放，把手会悬空且杯口朝向水平，易洒漏，但此为推理——实际仅能确认当前为直立状态；因无倒置或侧放示例，且杯口开放，无法从照片直接判断是否‘不可倒置’，故依据可见稳定姿态推定‘必须直立’更稳妥",
+      "source_type": "model_inferred"
+    },
+    "stable_poses": {
+      "value": [
+        "直立"
+      ],
+      "evidence": "仅见其直立放置于桌面；未见平躺、侧放或悬挂状态；把手结构使侧放时重心不稳，但此为推测；照片中仅能确认‘直立’是稳定姿态",
+      "source_type": "photo_visible"
+    },
+    "center_of_mass_hint": {
+      "value": "居中",
+      "evidence": "杯体高度与直径比例适中，壁厚均匀（凹点为表面处理，非厚度变化），无明显上重下轻或下重上轻特征；蒸汽从中心区域升起，暗示质量分布较对称",
+      "source_type": "model_inferred"
+    }
+  },
+  "unknown_reason": {
+    "no_stack_above": "杯口上方被强光与蒸汽遮蔽，无法观察是否有凸起边缘或平台可供堆叠"
+  },
+  "notes": "杯口上方存在强烈光学现象（疑似镜头炫光或投影效果），形似火焰/蒸汽，但非真实物理内容；该现象干扰了对杯口真实形态及上方空间的判断。杯身材质反光强，呈金属质感，但无法确认具体金属种类。"
+}

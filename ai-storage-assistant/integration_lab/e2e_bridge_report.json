@@ -1,0 +1,3259 @@
+{
+  "total_elapsed_sec": 29.92,
+  "gt_cabinet_mm": {
+    "inner_width_X": 880.0,
+    "inner_depth_Y": 320.0,
+    "inner_height_Z": 710.0,
+    "outer_height_Z": 750.0,
+    "mid_shelf_top_Z": 360.0
+  },
+  "gt_items_mm": {
+    "item_01_blue": {
+      "dims": [
+        240.0,
+        240.0,
+        280.0
+      ],
+      "bottom_z": 20.0
+    },
+    "item_02_orange": {
+      "dims": [
+        260.0,
+        240.0,
+        200.0
+      ],
+      "bottom_z": 20.0
+    },
+    "item_03_green": {
+      "dims": [
+        300.0,
+        200.0,
+        220.0
+      ],
+      "bottom_z": 360.0
+    },
+    "item_04_yellow": {
+      "dims": [
+        220.0,
+        200.0,
+        140.0
+      ],
+      "bottom_z": 360.0
+    }
+  },
+  "part_a_pixel_to_3d": {
+    "transform_self_test": {
+      "VGGT_crop_4x3": {
+        "tf": {
+          "scale_x": 0.809375,
+          "scale_y": 0.816667,
+          "crop_x": 0.0,
+          "crop_y": 0.0
+        },
+        "roundtrip_max_err_px": 0.0,
+        "center_align_err_px": 0.5749,
+        "ok": true
+      },
+      "VGGT_crop_portrait_3x4": {
+        "tf": {
+          "scale_x": 0.171296,
+          "scale_y": 0.170139,
+          "crop_x": 0.0,
+          "crop_y": 84.0
+        },
+        "roundtrip_max_err_px": 0.0,
+        "center_align_err_px": 0.1207,
+        "ok": true
+      },
+      "VGGT_pad_16x9": {
+        "tf": {
+          "scale_x": 0.269792,
+          "scale_y": 0.269792,
+          "crop_x": -0.0,
+          "crop_y": -113.3125
+        },
+        "roundtrip_max_err_px": 0.0,
+        "center_align_err_px": 0.1908,
+        "ok": true
+      },
+      "DA3_resize_4x3": {
+        "tf": {
+          "scale_x": 0.7875,
+          "scale_y": 0.7875,
+          "crop_x": 0.0,
+          "crop_y": 0.0
+        },
+        "roundtrip_max_err_px": 0.0,
+        "center_align_err_px": 0.5568,
+        "ok": true
+      },
+      "MA_crop_16x9": {
+        "tf": {
+          "scale_x": 0.362963,
+          "scale_y": 0.362963,
+          "crop_x": 89.444444,
+          "crop_y": 0.0
+        },
+        "roundtrip_max_err_px": 0.0,
+        "center_align_err_px": 0.2567,
+        "ok": true
+      }
+    },
+    "runs": {
+      "A_run_00_synthetic_gt": {
+        "patch_median": {
+          "scale_mm_per_unit": 0.9923,
+          "a4_aspect_ratio": 1.4336,
+          "a4_aspect_err_pct": 1.37,
+          "cab_top_pair12_max_mm": 2.27,
+          "cab_top_pair12_pct_width": 0.258,
+          "cab_6lm_pair12_med_mm": 1.04,
+          "cab_6lm_8view_med_mm": 0.82,
+          "a4_3view_pair_max_mm": 13.46,
+          "a4_8view_dev_med_mm": 4.65
+        },
+        "adaptive": {
+          "scale_mm_per_unit": 0.9929,
+          "a4_aspect_ratio": 1.4222,
+          "a4_aspect_err_pct": 0.56,
+          "cab_top_pair12_max_mm": 1.41,
+          "cab_top_pair12_pct_width": 0.161,
+          "cab_6lm_pair12_med_mm": 0.97,
+          "cab_6lm_8view_med_mm": 0.26,
+          "a4_3view_pair_max_mm": 8.19,
+          "a4_8view_dev_med_mm": 2.81
+        }
+      },
+      "A_run_02_vggt_syn8": {
+        "patch_median": {
+          "scale_mm_per_unit": 1567.0144,
+          "a4_aspect_ratio": 1.4215,
+          "a4_aspect_err_pct": 0.51,
+          "cab_top_pair12_max_mm": 6.51,
+          "cab_top_pair12_pct_width": 0.74,
+          "cab_6lm_pair12_med_mm": 3.24,
+          "cab_6lm_8view_med_mm": 4.67,
+          "a4_3view_pair_max_mm": 12.18,
+          "a4_8view_dev_med_mm": 5.66
+        },
+        "adaptive": {
+          "scale_mm_per_unit": 1602.6873,
+          "a4_aspect_ratio": 1.4256,
+          "a4_aspect_err_pct": 0.8,
+          "cab_top_pair12_max_mm": 6.66,
+          "cab_top_pair12_pct_width": 0.757,
+          "cab_6lm_pair12_med_mm": 3.77,
+          "cab_6lm_8view_med_mm": 3.4,
+          "a4_3view_pair_max_mm": 6.26,
+          "a4_8view_dev_med_mm": 4.61
+        }
+      },
+      "A_run_04_ma_syn8": {
+        "patch_median": {
+          "scale_mm_per_unit": 367.7527,
+          "a4_aspect_ratio": 1.3395,
+          "a4_aspect_err_pct": 5.29,
+          "cab_top_pair12_max_mm": 29.31,
+          "cab_top_pair12_pct_width": 3.331,
+          "cab_6lm_pair12_med_mm": 14.28,
+          "cab_6lm_8view_med_mm": 13.22,
+          "a4_3view_pair_max_mm": 18.12,
+          "a4_8view_dev_med_mm": 6.15
+        },
+        "adaptive": {
+          "scale_mm_per_unit": 375.9194,
+          "a4_aspect_ratio": 1.3523,
+          "a4_aspect_err_pct": 4.38,
+          "cab_top_pair12_max_mm": 30.16,
+          "cab_top_pair12_pct_width": 3.427,
+          "cab_6lm_pair12_med_mm": 15.24,
+          "cab_6lm_8view_med_mm": 14.25,
+          "a4_3view_pair_max_mm": 20.82,
+          "a4_8view_dev_med_mm": 7.02
+        }
+      },
+      "A_run_06_da3base_syn8": {
+        "patch_median": {
+          "scale_mm_per_unit": 1530.6353,
+          "a4_aspect_ratio": 1.4133,
+          "a4_aspect_err_pct": 0.07,
+          "cab_top_pair12_max_mm": 164.49,
+          "cab_top_pair12_pct_width": 18.693,
+          "cab_6lm_pair12_med_mm": 18.51,
+          "cab_6lm_8view_med_mm": 11.61,
+          "a4_3view_pair_max_mm": 24.88,
+          "a4_8view_dev_med_mm": 12.22
+        },
+        "adaptive": {
+          "scale_mm_per_unit": 1530.1899,
+          "a4_aspect_ratio": 1.3979,
+          "a4_aspect_err_pct": 1.16,
+          "cab_top_pair12_max_mm": 152.7,
+          "cab_top_pair12_pct_width": 17.352,
+          "cab_6lm_pair12_med_mm": 17.49,
+          "cab_6lm_8view_med_mm": 11.25,
+          "a4_3view_pair_max_mm": 24.78,
+          "a4_8view_dev_med_mm": 11.61
+        }
+      },
+      "A_run_08_da3large_syn8": {
+        "patch_median": {
+          "scale_mm_per_unit": 1544.2721,
+          "a4_aspect_ratio": 1.4479,
+          "a4_aspect_err_pct": 2.38,
+          "cab_top_pair12_max_mm": 20.3,
+          "cab_top_pair12_pct_width": 2.306,
+          "cab_6lm_pair12_med_mm": 18.51,
+          "cab_6lm_8view_med_mm": 7.87,
+          "a4_3view_pair_max_mm": 23.98,
+          "a4_8view_dev_med_mm": 7.41
+        },
+        "adaptive": {
+          "scale_mm_per_unit": 1573.4898,
+          "a4_aspect_ratio": 1.415,
+          "a4_aspect_err_pct": 0.05,
+          "cab_top_pair12_max_mm": 26.17,
+          "cab_top_pair12_pct_width": 2.974,
+          "cab_6lm_pair12_med_mm": 19.32,
+          "cab_6lm_8view_med_mm": 8.63,
+          "a4_3view_pair_max_mm": 13.93,
+          "a4_8view_dev_med_mm": 6.91
+        }
+      }
+    }
+  },
+  "part_b_filter_and_l25_cabinet": {
+    "A_run_00_synthetic_gt": {
+      "method": "synthetic_raycast_gt",
+      "scale_mm_per_unit": 0.9929,
+      "filter_stats_raw": {
+        "total_pixels": 2457600,
+        "finite_with_normal": 1475905,
+        "dark_sky_in_finite": 0,
+        "after_conf": 1475905,
+        "after_jump": 1475905,
+        "after_sor_sampled": 250000,
+        "effective_kept_est": 1475905,
+        "total_rejection_pct": 0.0,
+        "dark_sky_pct_in_kept": 0.0,
+        "dark_sky_rejection_pct": 0.0
+      },
+      "filter_stats_filtered": {
+        "total_pixels": 2457600,
+        "finite_with_normal": 1475905,
+        "dark_sky_in_finite": 0,
+        "conf_threshold": 1.0,
+        "after_conf": 1475905,
+        "jump_thr_mm": 35.0,
+        "after_jump": 1475826,
+        "after_sor_sampled": 249777,
+        "effective_kept_est": 1474510,
+        "total_rejection_pct": 0.09,
+        "dark_sky_pct_in_kept": 0.0,
+        "dark_sky_rejection_pct": 0.0
+      },
+      "dims_unfiltered": {
+        "W_mm": 873.82,
+        "W_err_mm": -6.18,
+        "W_err_pct": -0.7,
+        "D_mm": 317.74,
+        "D_err_mm": -2.26,
+        "D_err_pct": -0.71,
+        "H_mm": 704.99,
+        "H_err_mm": -5.01,
+        "H_err_pct": -0.71,
+        "shelf_Z_mm": 357.43
+      },
+      "dims_filtered": {
+        "W_mm": 873.81,
+        "W_err_mm": -6.19,
+        "W_err_pct": -0.7,
+        "D_mm": 317.74,
+        "D_err_mm": -2.26,
+        "D_err_pct": -0.71,
+        "H_mm": 704.99,
+        "H_err_mm": -5.01,
+        "H_err_pct": -0.71,
+        "shelf_Z_mm": 357.42
+      },
+      "planes_filtered_ransac": {
+        "floor": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 0.0,
+          "n_inliers": 141482,
+          "inlier_ratio": 0.863,
+          "rmse_mm": 0.84,
+          "mad_mm": 0.2,
+          "p95_mm": 0.32,
+          "pool_p90_mm": 218.31
+        },
+        "left_inner": {
+          "ok": true,
+          "axis": "X",
+          "pos_mm": -436.9,
+          "n_inliers": 5905,
+          "inlier_ratio": 0.995,
+          "rmse_mm": 0.39,
+          "mad_mm": 0.05,
+          "p95_mm": 0.13,
+          "pool_p90_mm": 0.11
+        },
+        "right_inner": {
+          "ok": true,
+          "axis": "X",
+          "pos_mm": 436.9,
+          "n_inliers": 6557,
+          "inlier_ratio": 1.0,
+          "rmse_mm": 0.35,
+          "mad_mm": 0.06,
+          "p95_mm": 0.13,
+          "pool_p90_mm": 0.11
+        },
+        "back_inner": {
+          "ok": true,
+          "axis": "Y",
+          "pos_mm": 317.74,
+          "n_inliers": 23391,
+          "inlier_ratio": 1.0,
+          "rmse_mm": 0.0,
+          "mad_mm": 0.0,
+          "p95_mm": 0.0,
+          "pool_p90_mm": 0.0
+        },
+        "front_frame": {
+          "ok": true,
+          "axis": "Y",
+          "pos_mm": 0.0,
+          "n_inliers": 7110,
+          "inlier_ratio": 1.0,
+          "rmse_mm": 0.02,
+          "mad_mm": 0.0,
+          "p95_mm": 0.0,
+          "pool_p90_mm": 0.0
+        },
+        "bottom_inner": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 19.74,
+          "n_inliers": 4140,
+          "inlier_ratio": 1.0,
+          "rmse_mm": 0.09,
+          "mad_mm": 0.01,
+          "p95_mm": 0.02,
+          "pool_p90_mm": 0.02
+        },
+        "top_inner": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 724.73,
+          "n_inliers": 3061,
+          "inlier_ratio": 1.0,
+          "rmse_mm": 0.0,
+          "mad_mm": 0.0,
+          "p95_mm": 0.0,
+          "pool_p90_mm": 0.0
+        },
+        "top_outer": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 744.57,
+          "n_inliers": 3206,
+          "inlier_ratio": 1.0,
+          "rmse_mm": 0.12,
+          "mad_mm": 0.02,
+          "p95_mm": 0.05,
+          "pool_p90_mm": 0.05
+        },
+        "mid_shelf": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 357.42,
+          "n_inliers": 2897,
+          "inlier_ratio": 1.0,
+          "rmse_mm": 0.57,
+          "mad_mm": 0.11,
+          "p95_mm": 0.17,
+          "pool_p90_mm": 0.16
+        }
+      },
+      "corridor_40mm_unfiltered": {
+        "left_inner": {
+          "n": 5380,
+          "rmse_mm": 2.0,
+          "mad_mm": 0.0,
+          "p95_mm": 0.01
+        },
+        "right_inner": {
+          "n": 5940,
+          "rmse_mm": 1.77,
+          "mad_mm": 0.0,
+          "p95_mm": 0.0
+        },
+        "back_inner": {
+          "n": 22876,
+          "rmse_mm": 0.04,
+          "mad_mm": 0.03,
+          "p95_mm": 0.07
+        },
+        "bottom_inner": {
+          "n": 4507,
+          "rmse_mm": 0.08,
+          "mad_mm": 0.02,
+          "p95_mm": 0.03
+        },
+        "top_inner": {
+          "n": 3089,
+          "rmse_mm": 0.02,
+          "mad_mm": 0.01,
+          "p95_mm": 0.03
+        },
+        "floor": {
+          "n": 104823,
+          "rmse_mm": 0.98,
+          "mad_mm": 0.23,
+          "p95_mm": 3.74
+        }
+      },
+      "corridor_40mm_filtered": {
+        "left_inner": {
+          "n": 5338,
+          "rmse_mm": 1.1,
+          "mad_mm": 0.0,
+          "p95_mm": 0.01
+        },
+        "right_inner": {
+          "n": 5938,
+          "rmse_mm": 1.5,
+          "mad_mm": 0.0,
+          "p95_mm": 0.0
+        },
+        "back_inner": {
+          "n": 22897,
+          "rmse_mm": 0.04,
+          "mad_mm": 0.03,
+          "p95_mm": 0.07
+        },
+        "bottom_inner": {
+          "n": 4503,
+          "rmse_mm": 0.08,
+          "mad_mm": 0.02,
+          "p95_mm": 0.03
+        },
+        "top_inner": {
+          "n": 3082,
+          "rmse_mm": 0.02,
+          "mad_mm": 0.01,
+          "p95_mm": 0.03
+        },
+        "floor": {
+          "n": 104799,
+          "rmse_mm": 0.98,
+          "mad_mm": 0.23,
+          "p95_mm": 3.74
+        }
+      }
+    },
+    "A_run_02_vggt_syn8": {
+      "method": "VGGT",
+      "scale_mm_per_unit": 1602.6873,
+      "filter_stats_raw": {
+        "total_pixels": 1624448,
+        "finite_with_normal": 1609920,
+        "dark_sky_in_finite": 627862,
+        "after_conf": 1609920,
+        "after_jump": 1609920,
+        "after_sor_sampled": 250000,
+        "effective_kept_est": 1609920,
+        "total_rejection_pct": 0.0,
+        "dark_sky_pct_in_kept": 39.001,
+        "dark_sky_rejection_pct": -0.0
+      },
+      "filter_stats_filtered": {
+        "total_pixels": 1624448,
+        "finite_with_normal": 1609920,
+        "dark_sky_in_finite": 627862,
+        "conf_threshold": 1.5286,
+        "after_conf": 965952,
+        "jump_thr_mm": 35.0,
+        "after_jump": 965799,
+        "after_sor_sampled": 249803,
+        "effective_kept_est": 965038,
+        "total_rejection_pct": 40.06,
+        "dark_sky_pct_in_kept": 0.085,
+        "dark_sky_rejection_pct": 99.87
+      },
+      "dims_unfiltered": {
+        "W_mm": 1694.44,
+        "W_err_mm": 814.44,
+        "W_err_pct": 92.55,
+        "D_mm": 853.51,
+        "D_err_mm": 533.51,
+        "D_err_pct": 166.72,
+        "H_mm": 1024.8,
+        "H_err_mm": 314.8,
+        "H_err_pct": 44.34,
+        "shelf_Z_mm": 361.0
+      },
+      "dims_filtered": {
+        "W_mm": 878.43,
+        "W_err_mm": -1.57,
+        "W_err_pct": -0.18,
+        "D_mm": 317.8,
+        "D_err_mm": -2.2,
+        "D_err_pct": -0.69,
+        "H_mm": 706.93,
+        "H_err_mm": -3.07,
+        "H_err_pct": -0.43,
+        "shelf_Z_mm": 360.82
+      },
+      "planes_filtered_ransac": {
+        "floor": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 0.0,
+          "n_inliers": 142319,
+          "inlier_ratio": 0.866,
+          "rmse_mm": 1.98,
+          "mad_mm": 1.11,
+          "p95_mm": 4.25,
+          "pool_p90_mm": 199.08
+        },
+        "left_inner": {
+          "ok": true,
+          "axis": "X",
+          "pos_mm": -439.22,
+          "n_inliers": 6244,
+          "inlier_ratio": 0.987,
+          "rmse_mm": 4.35,
+          "mad_mm": 2.4,
+          "p95_mm": 9.22,
+          "pool_p90_mm": 7.56
+        },
+        "right_inner": {
+          "ok": true,
+          "axis": "X",
+          "pos_mm": 439.22,
+          "n_inliers": 7015,
+          "inlier_ratio": 0.998,
+          "rmse_mm": 2.98,
+          "mad_mm": 1.48,
+          "p95_mm": 6.4,
+          "pool_p90_mm": 4.96
+        },
+        "back_inner": {
+          "ok": true,
+          "axis": "Y",
+          "pos_mm": 317.8,
+          "n_inliers": 23275,
+          "inlier_ratio": 0.988,
+          "rmse_mm": 4.21,
+          "mad_mm": 2.6,
+          "p95_mm": 8.65,
+          "pool_p90_mm": 7.35
+        },
+        "front_frame": {
+          "ok": true,
+          "axis": "Y",
+          "pos_mm": 0.0,
+          "n_inliers": 7047,
+          "inlier_ratio": 0.985,
+          "rmse_mm": 4.68,
+          "mad_mm": 2.71,
+          "p95_mm": 10.14,
+          "pool_p90_mm": 8.46
+        },
+        "bottom_inner": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 22.92,
+          "n_inliers": 4057,
+          "inlier_ratio": 1.0,
+          "rmse_mm": 1.72,
+          "mad_mm": 1.2,
+          "p95_mm": 3.23,
+          "pool_p90_mm": 2.81
+        },
+        "top_inner": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 729.85,
+          "n_inliers": 3086,
+          "inlier_ratio": 1.0,
+          "rmse_mm": 2.73,
+          "mad_mm": 2.21,
+          "p95_mm": 4.84,
+          "pool_p90_mm": 4.03
+        },
+        "top_outer": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 750.88,
+          "n_inliers": 3274,
+          "inlier_ratio": 1.0,
+          "rmse_mm": 1.8,
+          "mad_mm": 1.15,
+          "p95_mm": 3.41,
+          "pool_p90_mm": 2.87
+        },
+        "mid_shelf": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 360.82,
+          "n_inliers": 3153,
+          "inlier_ratio": 0.998,
+          "rmse_mm": 2.44,
+          "mad_mm": 1.42,
+          "p95_mm": 5.05,
+          "pool_p90_mm": 3.93
+        }
+      },
+      "corridor_40mm_unfiltered": {
+        "left_inner": {
+          "n": 3355,
+          "rmse_mm": 4.97,
+          "mad_mm": 2.8,
+          "p95_mm": 9.97
+        },
+        "right_inner": {
+          "n": 3812,
+          "rmse_mm": 3.51,
+          "mad_mm": 1.53,
+          "p95_mm": 6.12
+        },
+        "back_inner": {
+          "n": 13947,
+          "rmse_mm": 5.22,
+          "mad_mm": 2.94,
+          "p95_mm": 10.62
+        },
+        "bottom_inner": {
+          "n": 2675,
+          "rmse_mm": 1.91,
+          "mad_mm": 1.21,
+          "p95_mm": 3.42
+        },
+        "top_inner": {
+          "n": 1980,
+          "rmse_mm": 3.36,
+          "mad_mm": 2.58,
+          "p95_mm": 6.3
+        },
+        "floor": {
+          "n": 63037,
+          "rmse_mm": 1.82,
+          "mad_mm": 1.08,
+          "p95_mm": 4.05
+        }
+      },
+      "corridor_40mm_filtered": {
+        "left_inner": {
+          "n": 5506,
+          "rmse_mm": 4.76,
+          "mad_mm": 2.78,
+          "p95_mm": 9.73
+        },
+        "right_inner": {
+          "n": 6273,
+          "rmse_mm": 3.08,
+          "mad_mm": 1.51,
+          "p95_mm": 5.87
+        },
+        "back_inner": {
+          "n": 23168,
+          "rmse_mm": 5.14,
+          "mad_mm": 2.92,
+          "p95_mm": 10.39
+        },
+        "bottom_inner": {
+          "n": 4457,
+          "rmse_mm": 1.81,
+          "mad_mm": 1.21,
+          "p95_mm": 3.41
+        },
+        "top_inner": {
+          "n": 3119,
+          "rmse_mm": 2.94,
+          "mad_mm": 2.42,
+          "p95_mm": 4.96
+        },
+        "floor": {
+          "n": 105072,
+          "rmse_mm": 1.82,
+          "mad_mm": 1.08,
+          "p95_mm": 4.05
+        }
+      }
+    },
+    "A_run_04_ma_syn8": {
+      "method": "MapAnything",
+      "scale_mm_per_unit": 375.9194,
+      "filter_stats_raw": {
+        "total_pixels": 1624448,
+        "finite_with_normal": 1400575,
+        "dark_sky_in_finite": 455881,
+        "after_conf": 1400575,
+        "after_jump": 1400575,
+        "after_sor_sampled": 250000,
+        "effective_kept_est": 1400575,
+        "total_rejection_pct": 0.0,
+        "dark_sky_pct_in_kept": 32.556,
+        "dark_sky_rejection_pct": -0.02
+      },
+      "filter_stats_filtered": {
+        "total_pixels": 1624448,
+        "finite_with_normal": 1400575,
+        "dark_sky_in_finite": 455881,
+        "conf_threshold": 5.6654,
+        "after_conf": 840345,
+        "jump_thr_mm": 35.0,
+        "after_jump": 840290,
+        "after_sor_sampled": 249861,
+        "effective_kept_est": 839823,
+        "total_rejection_pct": 40.04,
+        "dark_sky_pct_in_kept": 0.148,
+        "dark_sky_rejection_pct": 99.73
+      },
+      "dims_unfiltered": {
+        "W_mm": 1626.45,
+        "W_err_mm": 746.45,
+        "W_err_pct": 84.82,
+        "D_mm": 839.16,
+        "D_err_mm": 519.16,
+        "D_err_pct": 162.24,
+        "H_mm": 1275.04,
+        "H_err_mm": 565.04,
+        "H_err_pct": 79.58,
+        "shelf_Z_mm": 366.35
+      },
+      "dims_filtered": {
+        "W_mm": 888.42,
+        "W_err_mm": 8.42,
+        "W_err_pct": 0.96,
+        "D_mm": 309.05,
+        "D_err_mm": -10.95,
+        "D_err_pct": -3.42,
+        "H_mm": 720.53,
+        "H_err_mm": 10.53,
+        "H_err_pct": 1.48,
+        "shelf_Z_mm": 366.27
+      },
+      "planes_filtered_ransac": {
+        "floor": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 0.0,
+          "n_inliers": 162070,
+          "inlier_ratio": 0.901,
+          "rmse_mm": 3.11,
+          "mad_mm": 2.23,
+          "p95_mm": 5.83,
+          "pool_p90_mm": 11.25
+        },
+        "left_inner": {
+          "ok": true,
+          "axis": "X",
+          "pos_mm": -444.21,
+          "n_inliers": 3380,
+          "inlier_ratio": 0.836,
+          "rmse_mm": 7.34,
+          "mad_mm": 5.74,
+          "p95_mm": 13.3,
+          "pool_p90_mm": 17.9
+        },
+        "right_inner": {
+          "ok": true,
+          "axis": "X",
+          "pos_mm": 444.21,
+          "n_inliers": 4012,
+          "inlier_ratio": 0.846,
+          "rmse_mm": 6.69,
+          "mad_mm": 4.67,
+          "p95_mm": 13.15,
+          "pool_p90_mm": 18.16
+        },
+        "back_inner": {
+          "ok": true,
+          "axis": "Y",
+          "pos_mm": 309.05,
+          "n_inliers": 4685,
+          "inlier_ratio": 0.673,
+          "rmse_mm": 7.56,
+          "mad_mm": 5.71,
+          "p95_mm": 13.68,
+          "pool_p90_mm": 27.41
+        },
+        "front_frame": {
+          "ok": true,
+          "axis": "Y",
+          "pos_mm": 0.0,
+          "n_inliers": 2068,
+          "inlier_ratio": 0.829,
+          "rmse_mm": 7.57,
+          "mad_mm": 6.37,
+          "p95_mm": 13.33,
+          "pool_p90_mm": 17.88
+        },
+        "bottom_inner": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 22.75,
+          "n_inliers": 3545,
+          "inlier_ratio": 0.991,
+          "rmse_mm": 5.24,
+          "mad_mm": 4.77,
+          "p95_mm": 8.81,
+          "pool_p90_mm": 7.93
+        },
+        "top_inner": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 743.28,
+          "n_inliers": 374,
+          "inlier_ratio": 0.914,
+          "rmse_mm": 5.15,
+          "mad_mm": 3.92,
+          "p95_mm": 9.92,
+          "pool_p90_mm": 12.06
+        },
+        "top_outer": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 748.16,
+          "n_inliers": 955,
+          "inlier_ratio": 0.969,
+          "rmse_mm": 4.22,
+          "mad_mm": 2.83,
+          "p95_mm": 8.16,
+          "pool_p90_mm": 7.55
+        },
+        "mid_shelf": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 366.27,
+          "n_inliers": 3259,
+          "inlier_ratio": 0.984,
+          "rmse_mm": 3.81,
+          "mad_mm": 2.72,
+          "p95_mm": 7.13,
+          "pool_p90_mm": 6.39
+        }
+      },
+      "corridor_40mm_unfiltered": {
+        "left_inner": {
+          "n": 3017,
+          "rmse_mm": 14.02,
+          "mad_mm": 8.14,
+          "p95_mm": 30.4
+        },
+        "right_inner": {
+          "n": 3639,
+          "rmse_mm": 14.23,
+          "mad_mm": 8.66,
+          "p95_mm": 30.04
+        },
+        "back_inner": {
+          "n": 8048,
+          "rmse_mm": 19.74,
+          "mad_mm": 13.7,
+          "p95_mm": 36.96
+        },
+        "bottom_inner": {
+          "n": 2466,
+          "rmse_mm": 5.82,
+          "mad_mm": 5.1,
+          "p95_mm": 10.17
+        },
+        "top_inner": {
+          "n": 1736,
+          "rmse_mm": 16.06,
+          "mad_mm": 11.42,
+          "p95_mm": 31.38
+        },
+        "floor": {
+          "n": 73236,
+          "rmse_mm": 3.1,
+          "mad_mm": 2.25,
+          "p95_mm": 5.65
+        }
+      },
+      "corridor_40mm_filtered": {
+        "left_inner": {
+          "n": 3873,
+          "rmse_mm": 12.11,
+          "mad_mm": 7.2,
+          "p95_mm": 25.06
+        },
+        "right_inner": {
+          "n": 4673,
+          "rmse_mm": 13.25,
+          "mad_mm": 7.56,
+          "p95_mm": 28.24
+        },
+        "back_inner": {
+          "n": 7674,
+          "rmse_mm": 16.79,
+          "mad_mm": 11.49,
+          "p95_mm": 32.78
+        },
+        "bottom_inner": {
+          "n": 4109,
+          "rmse_mm": 5.8,
+          "mad_mm": 5.02,
+          "p95_mm": 10.33
+        },
+        "top_inner": {
+          "n": 468,
+          "rmse_mm": 11.55,
+          "mad_mm": 7.08,
+          "p95_mm": 24.31
+        },
+        "floor": {
+          "n": 122086,
+          "rmse_mm": 3.1,
+          "mad_mm": 2.26,
+          "p95_mm": 5.65
+        }
+      }
+    },
+    "A_run_06_da3base_syn8": {
+      "method": "DepthAnything3",
+      "scale_mm_per_unit": 1530.1899,
+      "filter_stats_raw": {
+        "total_pixels": 1524096,
+        "finite_with_normal": 1510016,
+        "dark_sky_in_finite": 588666,
+        "after_conf": 1510016,
+        "after_jump": 1510016,
+        "after_sor_sampled": 250000,
+        "effective_kept_est": 1510016,
+        "total_rejection_pct": 0.0,
+        "dark_sky_pct_in_kept": 38.98,
+        "dark_sky_rejection_pct": 0.01
+      },
+      "filter_stats_filtered": {
+        "total_pixels": 1524096,
+        "finite_with_normal": 1510016,
+        "dark_sky_in_finite": 588666,
+        "conf_threshold": 4.3689,
+        "after_conf": 906010,
+        "jump_thr_mm": 35.0,
+        "after_jump": 905878,
+        "after_sor_sampled": 249875,
+        "effective_kept_est": 905425,
+        "total_rejection_pct": 40.04,
+        "dark_sky_pct_in_kept": 1.352,
+        "dark_sky_rejection_pct": 97.92
+      },
+      "dims_unfiltered": {
+        "W_mm": 1748.64,
+        "W_err_mm": 868.64,
+        "W_err_pct": 98.71,
+        "D_mm": 637.44,
+        "D_err_mm": 317.44,
+        "D_err_pct": 99.2,
+        "H_mm": 936.31,
+        "H_err_mm": 226.31,
+        "H_err_pct": 31.87,
+        "shelf_Z_mm": 214.96
+      },
+      "dims_filtered": {
+        "W_mm": 853.66,
+        "W_err_mm": -26.34,
+        "W_err_pct": -2.99,
+        "D_mm": 262.57,
+        "D_err_mm": -57.43,
+        "D_err_pct": -17.95,
+        "H_mm": 706.84,
+        "H_err_mm": -3.16,
+        "H_err_pct": -0.45,
+        "shelf_Z_mm": 214.99
+      },
+      "planes_filtered_ransac": {
+        "floor": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 0.0,
+          "n_inliers": 138902,
+          "inlier_ratio": 0.843,
+          "rmse_mm": 5.38,
+          "mad_mm": 3.99,
+          "p95_mm": 9.83,
+          "pool_p90_mm": 30.41
+        },
+        "left_inner": {
+          "ok": true,
+          "axis": "X",
+          "pos_mm": -426.83,
+          "n_inliers": 3144,
+          "inlier_ratio": 0.814,
+          "rmse_mm": 7.06,
+          "mad_mm": 5.2,
+          "p95_mm": 13.34,
+          "pool_p90_mm": 20.46
+        },
+        "right_inner": {
+          "ok": true,
+          "axis": "X",
+          "pos_mm": 426.83,
+          "n_inliers": 4164,
+          "inlier_ratio": 0.843,
+          "rmse_mm": 7.57,
+          "mad_mm": 5.97,
+          "p95_mm": 13.53,
+          "pool_p90_mm": 17.51
+        },
+        "back_inner": {
+          "ok": true,
+          "axis": "Y",
+          "pos_mm": 262.57,
+          "n_inliers": 7190,
+          "inlier_ratio": 0.811,
+          "rmse_mm": 7.87,
+          "mad_mm": 6.58,
+          "p95_mm": 13.82,
+          "pool_p90_mm": 19.32
+        },
+        "front_frame": {
+          "ok": true,
+          "axis": "Y",
+          "pos_mm": 0.0,
+          "n_inliers": 5575,
+          "inlier_ratio": 0.787,
+          "rmse_mm": 7.94,
+          "mad_mm": 6.53,
+          "p95_mm": 13.92,
+          "pool_p90_mm": 18.4
+        },
+        "bottom_inner": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 23.99,
+          "n_inliers": 2344,
+          "inlier_ratio": 0.959,
+          "rmse_mm": 5.48,
+          "mad_mm": 4.29,
+          "p95_mm": 10.3,
+          "pool_p90_mm": 10.04
+        },
+        "top_inner": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 730.83,
+          "n_inliers": 1239,
+          "inlier_ratio": 0.822,
+          "rmse_mm": 6.39,
+          "mad_mm": 5.06,
+          "p95_mm": 11.89,
+          "pool_p90_mm": 18.56
+        },
+        "top_outer": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 739.7,
+          "n_inliers": 3133,
+          "inlier_ratio": 0.974,
+          "rmse_mm": 4.34,
+          "mad_mm": 2.9,
+          "p95_mm": 7.89,
+          "pool_p90_mm": 7.52
+        },
+        "mid_shelf": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 214.99,
+          "n_inliers": 2051,
+          "inlier_ratio": 0.987,
+          "rmse_mm": 4.68,
+          "mad_mm": 3.6,
+          "p95_mm": 8.7,
+          "pool_p90_mm": 7.74
+        }
+      },
+      "corridor_40mm_unfiltered": {
+        "left_inner": {
+          "n": 2143,
+          "rmse_mm": 15.01,
+          "mad_mm": 10.33,
+          "p95_mm": 30.34
+        },
+        "right_inner": {
+          "n": 3160,
+          "rmse_mm": 15.08,
+          "mad_mm": 10.69,
+          "p95_mm": 29.58
+        },
+        "back_inner": {
+          "n": 9824,
+          "rmse_mm": 22.67,
+          "mad_mm": 20.3,
+          "p95_mm": 38.15
+        },
+        "bottom_inner": {
+          "n": 1716,
+          "rmse_mm": 7.38,
+          "mad_mm": 4.75,
+          "p95_mm": 14.11
+        },
+        "top_inner": {
+          "n": 2462,
+          "rmse_mm": 17.07,
+          "mad_mm": 10.62,
+          "p95_mm": 35.07
+        },
+        "floor": {
+          "n": 66333,
+          "rmse_mm": 5.91,
+          "mad_mm": 4.07,
+          "p95_mm": 10.73
+        }
+      },
+      "corridor_40mm_filtered": {
+        "left_inner": {
+          "n": 3230,
+          "rmse_mm": 14.62,
+          "mad_mm": 10.01,
+          "p95_mm": 29.43
+        },
+        "right_inner": {
+          "n": 4653,
+          "rmse_mm": 15.16,
+          "mad_mm": 10.45,
+          "p95_mm": 29.91
+        },
+        "back_inner": {
+          "n": 16177,
+          "rmse_mm": 22.7,
+          "mad_mm": 20.33,
+          "p95_mm": 38.11
+        },
+        "bottom_inner": {
+          "n": 2855,
+          "rmse_mm": 7.4,
+          "mad_mm": 4.73,
+          "p95_mm": 14.32
+        },
+        "top_inner": {
+          "n": 2084,
+          "rmse_mm": 17.33,
+          "mad_mm": 11.7,
+          "p95_mm": 34.89
+        },
+        "floor": {
+          "n": 110562,
+          "rmse_mm": 5.9,
+          "mad_mm": 4.07,
+          "p95_mm": 10.72
+        }
+      }
+    },
+    "A_run_08_da3large_syn8": {
+      "method": "DepthAnything3",
+      "scale_mm_per_unit": 1573.4898,
+      "filter_stats_raw": {
+        "total_pixels": 1524096,
+        "finite_with_normal": 1510016,
+        "dark_sky_in_finite": 588666,
+        "after_conf": 1510016,
+        "after_jump": 1510016,
+        "after_sor_sampled": 250000,
+        "effective_kept_est": 1510016,
+        "total_rejection_pct": 0.0,
+        "dark_sky_pct_in_kept": 38.98,
+        "dark_sky_rejection_pct": 0.01
+      },
+      "filter_stats_filtered": {
+        "total_pixels": 1524096,
+        "finite_with_normal": 1510016,
+        "dark_sky_in_finite": 588666,
+        "conf_threshold": 6.9077,
+        "after_conf": 906010,
+        "jump_thr_mm": 35.0,
+        "after_jump": 905948,
+        "after_sor_sampled": 249937,
+        "effective_kept_est": 905720,
+        "total_rejection_pct": 40.02,
+        "dark_sky_pct_in_kept": 2.472,
+        "dark_sky_rejection_pct": 96.2
+      },
+      "dims_unfiltered": {
+        "W_mm": 1695.93,
+        "W_err_mm": 815.93,
+        "W_err_pct": 92.72,
+        "D_mm": 813.51,
+        "D_err_mm": 493.51,
+        "D_err_pct": 154.22,
+        "H_mm": 1091.0,
+        "H_err_mm": 381.0,
+        "H_err_pct": 53.66,
+        "shelf_Z_mm": 356.59
+      },
+      "dims_filtered": {
+        "W_mm": 882.03,
+        "W_err_mm": 2.03,
+        "W_err_pct": 0.23,
+        "D_mm": 318.63,
+        "D_err_mm": -1.37,
+        "D_err_pct": -0.43,
+        "H_mm": 711.21,
+        "H_err_mm": 1.21,
+        "H_err_pct": 0.17,
+        "shelf_Z_mm": 356.5
+      },
+      "planes_filtered_ransac": {
+        "floor": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 0.0,
+          "n_inliers": 136053,
+          "inlier_ratio": 0.815,
+          "rmse_mm": 3.7,
+          "mad_mm": 2.39,
+          "p95_mm": 8.31,
+          "pool_p90_mm": 218.69
+        },
+        "left_inner": {
+          "ok": true,
+          "axis": "X",
+          "pos_mm": -441.02,
+          "n_inliers": 2555,
+          "inlier_ratio": 0.706,
+          "rmse_mm": 8.82,
+          "mad_mm": 7.87,
+          "p95_mm": 14.18,
+          "pool_p90_mm": 19.82
+        },
+        "right_inner": {
+          "ok": true,
+          "axis": "X",
+          "pos_mm": 441.02,
+          "n_inliers": 3963,
+          "inlier_ratio": 0.881,
+          "rmse_mm": 6.88,
+          "mad_mm": 5.08,
+          "p95_mm": 13.05,
+          "pool_p90_mm": 16.06
+        },
+        "back_inner": {
+          "ok": true,
+          "axis": "Y",
+          "pos_mm": 318.63,
+          "n_inliers": 16156,
+          "inlier_ratio": 0.739,
+          "rmse_mm": 8.0,
+          "mad_mm": 6.44,
+          "p95_mm": 14.05,
+          "pool_p90_mm": 20.5
+        },
+        "front_frame": {
+          "ok": true,
+          "axis": "Y",
+          "pos_mm": 0.0,
+          "n_inliers": 5667,
+          "inlier_ratio": 0.831,
+          "rmse_mm": 8.27,
+          "mad_mm": 6.79,
+          "p95_mm": 14.12,
+          "pool_p90_mm": 17.03
+        },
+        "bottom_inner": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 19.9,
+          "n_inliers": 3607,
+          "inlier_ratio": 0.998,
+          "rmse_mm": 2.75,
+          "mad_mm": 1.85,
+          "p95_mm": 5.03,
+          "pool_p90_mm": 4.39
+        },
+        "top_inner": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 731.11,
+          "n_inliers": 2084,
+          "inlier_ratio": 0.872,
+          "rmse_mm": 8.24,
+          "mad_mm": 7.37,
+          "p95_mm": 13.31,
+          "pool_p90_mm": 14.54
+        },
+        "top_outer": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 747.65,
+          "n_inliers": 3722,
+          "inlier_ratio": 0.988,
+          "rmse_mm": 3.35,
+          "mad_mm": 2.7,
+          "p95_mm": 5.64,
+          "pool_p90_mm": 5.09
+        },
+        "mid_shelf": {
+          "ok": true,
+          "axis": "Z",
+          "pos_mm": 356.5,
+          "n_inliers": 3110,
+          "inlier_ratio": 0.993,
+          "rmse_mm": 3.65,
+          "mad_mm": 2.4,
+          "p95_mm": 7.06,
+          "pool_p90_mm": 6.13
+        }
+      },
+      "corridor_40mm_unfiltered": {
+        "left_inner": {
+          "n": 2221,
+          "rmse_mm": 16.63,
+          "mad_mm": 13.0,
+          "p95_mm": 31.48
+        },
+        "right_inner": {
+          "n": 3054,
+          "rmse_mm": 12.78,
+          "mad_mm": 6.29,
+          "p95_mm": 30.53
+        },
+        "back_inner": {
+          "n": 13223,
+          "rmse_mm": 13.71,
+          "mad_mm": 10.59,
+          "p95_mm": 25.29
+        },
+        "bottom_inner": {
+          "n": 2525,
+          "rmse_mm": 5.23,
+          "mad_mm": 2.09,
+          "p95_mm": 15.26
+        },
+        "top_inner": {
+          "n": 2760,
+          "rmse_mm": 10.81,
+          "mad_mm": 7.71,
+          "p95_mm": 20.69
+        },
+        "floor": {
+          "n": 64042,
+          "rmse_mm": 5.36,
+          "mad_mm": 2.73,
+          "p95_mm": 12.29
+        }
+      },
+      "corridor_40mm_filtered": {
+        "left_inner": {
+          "n": 2529,
+          "rmse_mm": 14.49,
+          "mad_mm": 11.6,
+          "p95_mm": 26.76
+        },
+        "right_inner": {
+          "n": 3707,
+          "rmse_mm": 10.25,
+          "mad_mm": 5.81,
+          "p95_mm": 21.3
+        },
+        "back_inner": {
+          "n": 21841,
+          "rmse_mm": 13.59,
+          "mad_mm": 10.55,
+          "p95_mm": 25.11
+        },
+        "bottom_inner": {
+          "n": 4242,
+          "rmse_mm": 5.24,
+          "mad_mm": 2.09,
+          "p95_mm": 15.35
+        },
+        "top_inner": {
+          "n": 2580,
+          "rmse_mm": 11.91,
+          "mad_mm": 8.66,
+          "p95_mm": 22.37
+        },
+        "floor": {
+          "n": 106748,
+          "rmse_mm": 5.36,
+          "mad_mm": 2.73,
+          "p95_mm": 12.28
+        }
+      }
+    }
+  },
+  "part_c_l2_obb_stress_and_fixes": {
+    "c1_axis_orientation_hazard": {
+      "A_run_02_vggt_syn8": {
+        "unaligned": {
+          "snapped": true,
+          "yaw_deg": null,
+          "dims_world": {
+            "X": 236.92437268720192,
+            "Y": 279.72369785895546,
+            "Z": 233.99506635786202
+          },
+          "bottom_z": 1550.1,
+          "warnings": [
+            "角点支撑仅 25%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+            "X/Z 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+          ]
+        },
+        "canonical": {
+          "snapped": true,
+          "yaw_deg": null,
+          "dims_world": {
+            "X": 234.7246146228726,
+            "Y": 215.42846827473772,
+            "Z": 275.2913561723876
+          },
+          "bottom_z": 31.1,
+          "warnings": [
+            "X/Y 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+          ]
+        }
+      },
+      "A_run_04_ma_syn8": {
+        "unaligned": {
+          "snapped": true,
+          "yaw_deg": null,
+          "dims_world": {
+            "X": 295.33177790865625,
+            "Y": 301.184330347542,
+            "Z": 236.84772802960106
+          },
+          "bottom_z": 1471.8,
+          "warnings": [
+            "角点支撑仅 12%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+            "Z 方向有一侧几乎没有点（可见面 5/6），该方向尺寸靠边界推断，可能偏小"
+          ]
+        },
+        "canonical": {
+          "snapped": true,
+          "yaw_deg": null,
+          "dims_world": {
+            "X": 294.126069769458,
+            "Y": 222.0094355221255,
+            "Z": 308.9266555538282
+          },
+          "bottom_z": 21.5,
+          "warnings": [
+            "角点支撑仅 25%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+            "Y 方向有一侧几乎没有点（可见面 5/6），该方向尺寸靠边界推断，可能偏小"
+          ]
+        }
+      },
+      "A_run_08_da3large_syn8": {
+        "unaligned": {
+          "snapped": false,
+          "yaw_deg": 75.62361756548553,
+          "dims_world": null,
+          "bottom_z": 1441.1,
+          "warnings": [
+            "角点支撑仅 0%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+            "W 方向有一侧几乎没有点（可见面 5/6），该方向尺寸靠边界推断，可能偏小",
+            "未能吸附世界轴（偏转 75.6°），尺寸为局部轴长"
+          ]
+        },
+        "canonical": {
+          "snapped": true,
+          "yaw_deg": null,
+          "dims_world": {
+            "X": 252.39659115188726,
+            "Y": 234.56895726983043,
+            "Z": 292.31417657087286
+          },
+          "bottom_z": 12.0,
+          "warnings": [
+            "角点支撑仅 50%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+            "Y 方向有一侧几乎没有点（可见面 5/6），该方向尺寸靠边界推断，可能偏小"
+          ]
+        }
+      },
+      "A_run_00_synthetic_gt": {
+        "unaligned": {
+          "snapped": true,
+          "yaw_deg": null,
+          "dims_world": {
+            "X": 238.30765338692237,
+            "Y": 271.83696412466753,
+            "Z": 209.72696645308395
+          },
+          "bottom_z": 88.2,
+          "warnings": [
+            "角点支撑仅 50%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+            "X/Z 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+          ]
+        },
+        "canonical": {
+          "snapped": true,
+          "yaw_deg": null,
+          "dims_world": {
+            "X": 238.30873392230257,
+            "Y": 209.76081300193198,
+            "Z": 271.8583753403781
+          },
+          "bottom_z": 25.9,
+          "warnings": [
+            "角点支撑仅 50%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+            "X/Y 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+          ]
+        }
+      }
+    },
+    "c2_unit_guessing_hazard": {
+      "A_run_02_vggt_syn8": {
+        "units": "relative",
+        "raw_item_diag": 0.3053,
+        "heuristic_factor": 1000.0,
+        "a4_true_scale_mm": 1602.69,
+        "systematic_scale_error_pct": -37.6
+      },
+      "A_run_04_ma_syn8": {
+        "units": "metric_est_m",
+        "raw_item_diag": 4.8275,
+        "heuristic_factor": 1000.0,
+        "a4_true_scale_mm": 375.92,
+        "systematic_scale_error_pct": 166.0
+      },
+      "A_run_08_da3large_syn8": {
+        "units": "relative",
+        "raw_item_diag": 0.3596,
+        "heuristic_factor": 1000.0,
+        "a4_true_scale_mm": 1573.49,
+        "systematic_scale_error_pct": -36.4
+      }
+    },
+    "c3_real_items_stress": [
+      {
+        "run": "A_run_02_vggt_syn8",
+        "item": "item_01_blue",
+        "pipeline": "1_raw_mask",
+        "n_pts_lifted": 43849,
+        "snapped": true,
+        "gt_xyz": [
+          240.0,
+          240.0,
+          280.0
+        ],
+        "est_xyz": [
+          316.7,
+          277.8,
+          294.0
+        ],
+        "err_xyz": [
+          76.7,
+          37.8,
+          14.0
+        ],
+        "bottom_z_est": 22.6,
+        "bottom_z_err": 2.6,
+        "faces_seen": 4,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y",
+          "Z"
+        ],
+        "warnings": [
+          "角点支撑仅 25%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "Y/Z 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_02_vggt_syn8",
+        "item": "item_01_blue",
+        "pipeline": "2_cln_vanilla",
+        "n_pts_lifted": 31464,
+        "snapped": true,
+        "gt_xyz": [
+          240.0,
+          240.0,
+          280.0
+        ],
+        "est_xyz": [
+          236.5,
+          197.7,
+          275.5
+        ],
+        "err_xyz": [
+          -3.5,
+          -42.3,
+          -4.5
+        ],
+        "bottom_z_est": 31.0,
+        "bottom_z_err": 11.0,
+        "faces_seen": 4,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "X",
+          "Y"
+        ],
+        "warnings": [
+          "X/Y 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_02_vggt_syn8",
+        "item": "item_01_blue",
+        "pipeline": "3_cln_fixed",
+        "n_pts_lifted": 31464,
+        "snapped": true,
+        "gt_xyz": [
+          240.0,
+          240.0,
+          280.0
+        ],
+        "est_xyz": [
+          237.1,
+          220.5,
+          276.7
+        ],
+        "err_xyz": [
+          -2.9,
+          -19.5,
+          -3.3
+        ],
+        "bottom_z_est": 30.8,
+        "bottom_z_err": 10.8,
+        "faces_seen": 4,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "X",
+          "Y"
+        ],
+        "warnings": [
+          "X/Y 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_02_vggt_syn8",
+        "item": "item_02_orange",
+        "pipeline": "1_raw_mask",
+        "n_pts_lifted": 38024,
+        "snapped": true,
+        "gt_xyz": [
+          260.0,
+          240.0,
+          200.0
+        ],
+        "est_xyz": [
+          277.9,
+          274.9,
+          199.8
+        ],
+        "err_xyz": [
+          17.9,
+          34.9,
+          -0.2
+        ],
+        "bottom_z_est": 21.6,
+        "bottom_z_err": 1.6,
+        "faces_seen": 4,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y",
+          "Z"
+        ],
+        "warnings": [
+          "Y/Z 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_02_vggt_syn8",
+        "item": "item_02_orange",
+        "pipeline": "2_cln_vanilla",
+        "n_pts_lifted": 27081,
+        "snapped": true,
+        "gt_xyz": [
+          260.0,
+          240.0,
+          200.0
+        ],
+        "est_xyz": [
+          262.4,
+          230.7,
+          196.4
+        ],
+        "err_xyz": [
+          2.4,
+          -9.3,
+          -3.6
+        ],
+        "bottom_z_est": 30.9,
+        "bottom_z_err": 10.9,
+        "faces_seen": 4,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "X",
+          "Y"
+        ],
+        "warnings": [
+          "角点支撑仅 25%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "X/Y 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_02_vggt_syn8",
+        "item": "item_02_orange",
+        "pipeline": "3_cln_fixed",
+        "n_pts_lifted": 27081,
+        "snapped": true,
+        "gt_xyz": [
+          260.0,
+          240.0,
+          200.0
+        ],
+        "est_xyz": [
+          250.9,
+          223.7,
+          191.4
+        ],
+        "err_xyz": [
+          -9.1,
+          -16.3,
+          -8.6
+        ],
+        "bottom_z_est": 29.7,
+        "bottom_z_err": 9.7,
+        "faces_seen": 4,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y",
+          "Z"
+        ],
+        "warnings": [
+          "Y/Z 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_02_vggt_syn8",
+        "item": "item_03_green",
+        "pipeline": "1_raw_mask",
+        "n_pts_lifted": 45099,
+        "snapped": true,
+        "gt_xyz": [
+          300.0,
+          200.0,
+          220.0
+        ],
+        "est_xyz": [
+          325.5,
+          260.7,
+          233.1
+        ],
+        "err_xyz": [
+          25.5,
+          60.7,
+          13.1
+        ],
+        "bottom_z_est": 358.7,
+        "bottom_z_err": -1.3,
+        "faces_seen": 5,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y"
+        ],
+        "warnings": [
+          "Y 方向有一侧几乎没有点（可见面 5/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_02_vggt_syn8",
+        "item": "item_03_green",
+        "pipeline": "2_cln_vanilla",
+        "n_pts_lifted": 32346,
+        "snapped": true,
+        "gt_xyz": [
+          300.0,
+          200.0,
+          220.0
+        ],
+        "est_xyz": [
+          297.6,
+          185.0,
+          207.6
+        ],
+        "err_xyz": [
+          -2.4,
+          -15.0,
+          -12.4
+        ],
+        "bottom_z_est": 371.4,
+        "bottom_z_err": 11.4,
+        "faces_seen": 5,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y"
+        ],
+        "warnings": [
+          "角点支撑仅 50%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "Y 方向有一侧几乎没有点（可见面 5/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_02_vggt_syn8",
+        "item": "item_03_green",
+        "pipeline": "3_cln_fixed",
+        "n_pts_lifted": 32346,
+        "snapped": true,
+        "gt_xyz": [
+          300.0,
+          200.0,
+          220.0
+        ],
+        "est_xyz": [
+          295.3,
+          182.1,
+          207.2
+        ],
+        "err_xyz": [
+          -4.7,
+          -17.9,
+          -12.8
+        ],
+        "bottom_z_est": 371.4,
+        "bottom_z_err": 11.4,
+        "faces_seen": 3,
+        "refined": false,
+        "trimmed_fallback": true,
+        "asym_axes": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "warnings": [
+          "角点支撑仅 50%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "X/Y/Z 方向有一侧几乎没有点（可见面 3/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_02_vggt_syn8",
+        "item": "item_04_yellow",
+        "pipeline": "1_raw_mask",
+        "n_pts_lifted": 23237,
+        "snapped": true,
+        "gt_xyz": [
+          220.0,
+          200.0,
+          140.0
+        ],
+        "est_xyz": [
+          322.0,
+          273.3,
+          155.0
+        ],
+        "err_xyz": [
+          102.0,
+          73.3,
+          15.0
+        ],
+        "bottom_z_est": 359.8,
+        "bottom_z_err": -0.2,
+        "faces_seen": 5,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y"
+        ],
+        "warnings": [
+          "角点支撑仅 38%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "Y 方向有一侧几乎没有点（可见面 5/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_02_vggt_syn8",
+        "item": "item_04_yellow",
+        "pipeline": "2_cln_vanilla",
+        "n_pts_lifted": 15905,
+        "snapped": true,
+        "gt_xyz": [
+          220.0,
+          200.0,
+          140.0
+        ],
+        "est_xyz": [
+          224.1,
+          176.0,
+          139.5
+        ],
+        "err_xyz": [
+          4.1,
+          -24.0,
+          -0.5
+        ],
+        "bottom_z_est": 368.1,
+        "bottom_z_err": 8.1,
+        "faces_seen": 5,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y"
+        ],
+        "warnings": [
+          "角点支撑仅 38%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "Y 方向有一侧几乎没有点（可见面 5/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_02_vggt_syn8",
+        "item": "item_04_yellow",
+        "pipeline": "3_cln_fixed",
+        "n_pts_lifted": 15905,
+        "snapped": true,
+        "gt_xyz": [
+          220.0,
+          200.0,
+          140.0
+        ],
+        "est_xyz": [
+          219.0,
+          187.5,
+          129.8
+        ],
+        "err_xyz": [
+          -1.0,
+          -12.5,
+          -10.2
+        ],
+        "bottom_z_est": 367.8,
+        "bottom_z_err": 7.8,
+        "faces_seen": 3,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "warnings": [
+          "X/Y/Z 方向有一侧几乎没有点（可见面 3/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_04_ma_syn8",
+        "item": "item_01_blue",
+        "pipeline": "1_raw_mask",
+        "n_pts_lifted": 43849,
+        "snapped": false,
+        "gt_xyz": [
+          240.0,
+          240.0,
+          280.0
+        ],
+        "est_xyz": [
+          1674.6,
+          568.5,
+          454.6
+        ],
+        "err_xyz": [
+          1434.6,
+          328.5,
+          174.6
+        ],
+        "bottom_z_est": -105.1,
+        "bottom_z_err": -125.1,
+        "faces_seen": 3,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "U",
+          "V",
+          "W"
+        ],
+        "warnings": [
+          "角点支撑仅 12%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "U/V/W 方向有一侧几乎没有点（可见面 3/6），该方向尺寸靠边界推断，可能偏小",
+          "未能吸附世界轴（偏转 8.7°），尺寸为局部轴长"
+        ]
+      },
+      {
+        "run": "A_run_04_ma_syn8",
+        "item": "item_01_blue",
+        "pipeline": "2_cln_vanilla",
+        "n_pts_lifted": 31464,
+        "snapped": true,
+        "gt_xyz": [
+          240.0,
+          240.0,
+          280.0
+        ],
+        "est_xyz": [
+          299.2,
+          222.3,
+          307.6
+        ],
+        "err_xyz": [
+          59.2,
+          -17.7,
+          27.6
+        ],
+        "bottom_z_est": 21.9,
+        "bottom_z_err": 1.9,
+        "faces_seen": 5,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y"
+        ],
+        "warnings": [
+          "角点支撑仅 25%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "Y 方向有一侧几乎没有点（可见面 5/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_04_ma_syn8",
+        "item": "item_01_blue",
+        "pipeline": "3_cln_fixed",
+        "n_pts_lifted": 31464,
+        "snapped": true,
+        "gt_xyz": [
+          240.0,
+          240.0,
+          280.0
+        ],
+        "est_xyz": [
+          275.9,
+          206.6,
+          285.6
+        ],
+        "err_xyz": [
+          35.9,
+          -33.4,
+          5.6
+        ],
+        "bottom_z_est": 29.9,
+        "bottom_z_err": 9.9,
+        "faces_seen": 5,
+        "refined": false,
+        "trimmed_fallback": true,
+        "asym_axes": [
+          "Y"
+        ],
+        "warnings": [
+          "角点支撑仅 25%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "Y 方向有一侧几乎没有点（可见面 5/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_04_ma_syn8",
+        "item": "item_02_orange",
+        "pipeline": "1_raw_mask",
+        "n_pts_lifted": 38024,
+        "snapped": false,
+        "gt_xyz": [
+          260.0,
+          240.0,
+          200.0
+        ],
+        "est_xyz": [
+          1778.2,
+          518.1,
+          366.4
+        ],
+        "err_xyz": [
+          1518.2,
+          278.1,
+          166.4
+        ],
+        "bottom_z_est": -296.2,
+        "bottom_z_err": -316.2,
+        "faces_seen": 3,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "U",
+          "V",
+          "W"
+        ],
+        "warnings": [
+          "角点支撑仅 12%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "U/V/W 方向有一侧几乎没有点（可见面 3/6），该方向尺寸靠边界推断，可能偏小",
+          "未能吸附世界轴（偏转 -11.9°），尺寸为局部轴长"
+        ]
+      },
+      {
+        "run": "A_run_04_ma_syn8",
+        "item": "item_02_orange",
+        "pipeline": "2_cln_vanilla",
+        "n_pts_lifted": 27081,
+        "snapped": true,
+        "gt_xyz": [
+          260.0,
+          240.0,
+          200.0
+        ],
+        "est_xyz": [
+          303.3,
+          230.4,
+          229.3
+        ],
+        "err_xyz": [
+          43.3,
+          -9.6,
+          29.3
+        ],
+        "bottom_z_est": 14.1,
+        "bottom_z_err": -5.9,
+        "faces_seen": 4,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y",
+          "Z"
+        ],
+        "warnings": [
+          "角点支撑仅 12%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "Y/Z 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_04_ma_syn8",
+        "item": "item_02_orange",
+        "pipeline": "3_cln_fixed",
+        "n_pts_lifted": 27081,
+        "snapped": true,
+        "gt_xyz": [
+          260.0,
+          240.0,
+          200.0
+        ],
+        "est_xyz": [
+          285.5,
+          188.0,
+          218.0
+        ],
+        "err_xyz": [
+          25.5,
+          -52.0,
+          18.0
+        ],
+        "bottom_z_est": 21.0,
+        "bottom_z_err": 1.0,
+        "faces_seen": 5,
+        "refined": false,
+        "trimmed_fallback": true,
+        "asym_axes": [
+          "Z"
+        ],
+        "warnings": [
+          "角点支撑仅 12%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "Z 方向有一侧几乎没有点（可见面 5/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_04_ma_syn8",
+        "item": "item_03_green",
+        "pipeline": "1_raw_mask",
+        "n_pts_lifted": 45099,
+        "snapped": true,
+        "gt_xyz": [
+          300.0,
+          200.0,
+          220.0
+        ],
+        "est_xyz": [
+          416.4,
+          1703.7,
+          273.6
+        ],
+        "err_xyz": [
+          116.4,
+          1503.7,
+          53.6
+        ],
+        "bottom_z_est": 364.6,
+        "bottom_z_err": 4.6,
+        "faces_seen": 4,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "X",
+          "Y"
+        ],
+        "warnings": [
+          "角点支撑仅 12%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "X/Y 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_04_ma_syn8",
+        "item": "item_03_green",
+        "pipeline": "2_cln_vanilla",
+        "n_pts_lifted": 32346,
+        "snapped": true,
+        "gt_xyz": [
+          300.0,
+          200.0,
+          220.0
+        ],
+        "est_xyz": [
+          355.3,
+          197.3,
+          229.8
+        ],
+        "err_xyz": [
+          55.3,
+          -2.7,
+          9.8
+        ],
+        "bottom_z_est": 372.3,
+        "bottom_z_err": 12.3,
+        "faces_seen": 5,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y"
+        ],
+        "warnings": [
+          "角点支撑仅 12%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "Y 方向有一侧几乎没有点（可见面 5/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_04_ma_syn8",
+        "item": "item_03_green",
+        "pipeline": "3_cln_fixed",
+        "n_pts_lifted": 32346,
+        "snapped": true,
+        "gt_xyz": [
+          300.0,
+          200.0,
+          220.0
+        ],
+        "est_xyz": [
+          321.0,
+          184.6,
+          214.0
+        ],
+        "err_xyz": [
+          21.0,
+          -15.4,
+          -6.0
+        ],
+        "bottom_z_est": 381.2,
+        "bottom_z_err": 21.2,
+        "faces_seen": 4,
+        "refined": false,
+        "trimmed_fallback": true,
+        "asym_axes": [
+          "X",
+          "Y"
+        ],
+        "warnings": [
+          "角点支撑仅 12%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "X/Y 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_04_ma_syn8",
+        "item": "item_04_yellow",
+        "pipeline": "1_raw_mask",
+        "n_pts_lifted": 23237,
+        "snapped": true,
+        "gt_xyz": [
+          220.0,
+          200.0,
+          140.0
+        ],
+        "est_xyz": [
+          310.7,
+          1738.6,
+          273.7
+        ],
+        "err_xyz": [
+          90.7,
+          1538.6,
+          133.7
+        ],
+        "bottom_z_est": 364.6,
+        "bottom_z_err": 4.6,
+        "faces_seen": 4,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "X",
+          "Y"
+        ],
+        "warnings": [
+          "角点支撑仅 12%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "X/Y 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_04_ma_syn8",
+        "item": "item_04_yellow",
+        "pipeline": "2_cln_vanilla",
+        "n_pts_lifted": 15905,
+        "snapped": true,
+        "gt_xyz": [
+          220.0,
+          200.0,
+          140.0
+        ],
+        "est_xyz": [
+          268.9,
+          192.8,
+          150.9
+        ],
+        "err_xyz": [
+          48.9,
+          -7.2,
+          10.9
+        ],
+        "bottom_z_est": 368.0,
+        "bottom_z_err": 8.0,
+        "faces_seen": 5,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y"
+        ],
+        "warnings": [
+          "角点支撑仅 0%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "Y 方向有一侧几乎没有点（可见面 5/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_04_ma_syn8",
+        "item": "item_04_yellow",
+        "pipeline": "3_cln_fixed",
+        "n_pts_lifted": 15905,
+        "snapped": true,
+        "gt_xyz": [
+          220.0,
+          200.0,
+          140.0
+        ],
+        "est_xyz": [
+          227.4,
+          170.5,
+          136.0
+        ],
+        "err_xyz": [
+          7.4,
+          -29.5,
+          -4.0
+        ],
+        "bottom_z_est": 375.1,
+        "bottom_z_err": 15.1,
+        "faces_seen": 5,
+        "refined": false,
+        "trimmed_fallback": true,
+        "asym_axes": [
+          "Y"
+        ],
+        "warnings": [
+          "角点支撑仅 0%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "Y 方向有一侧几乎没有点（可见面 5/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_08_da3large_syn8",
+        "item": "item_01_blue",
+        "pipeline": "1_raw_mask",
+        "n_pts_lifted": 41313,
+        "snapped": true,
+        "gt_xyz": [
+          240.0,
+          240.0,
+          280.0
+        ],
+        "est_xyz": [
+          281.9,
+          262.0,
+          311.8
+        ],
+        "err_xyz": [
+          41.9,
+          22.0,
+          31.8
+        ],
+        "bottom_z_est": 4.4,
+        "bottom_z_err": -15.6,
+        "faces_seen": 3,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "warnings": [
+          "角点支撑仅 25%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "X/Y/Z 方向有一侧几乎没有点（可见面 3/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_08_da3large_syn8",
+        "item": "item_01_blue",
+        "pipeline": "2_cln_vanilla",
+        "n_pts_lifted": 29548,
+        "snapped": true,
+        "gt_xyz": [
+          240.0,
+          240.0,
+          280.0
+        ],
+        "est_xyz": [
+          249.5,
+          226.4,
+          292.4
+        ],
+        "err_xyz": [
+          9.5,
+          -13.6,
+          12.4
+        ],
+        "bottom_z_est": 11.3,
+        "bottom_z_err": -8.7,
+        "faces_seen": 5,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y"
+        ],
+        "warnings": [
+          "角点支撑仅 50%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "Y 方向有一侧几乎没有点（可见面 5/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_08_da3large_syn8",
+        "item": "item_01_blue",
+        "pipeline": "3_cln_fixed",
+        "n_pts_lifted": 29548,
+        "snapped": true,
+        "gt_xyz": [
+          240.0,
+          240.0,
+          280.0
+        ],
+        "est_xyz": [
+          246.6,
+          232.2,
+          293.8
+        ],
+        "err_xyz": [
+          6.6,
+          -7.8,
+          13.8
+        ],
+        "bottom_z_est": 11.0,
+        "bottom_z_err": -9.0,
+        "faces_seen": 4,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "X",
+          "Y"
+        ],
+        "warnings": [
+          "X/Y 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_08_da3large_syn8",
+        "item": "item_02_orange",
+        "pipeline": "1_raw_mask",
+        "n_pts_lifted": 35804,
+        "snapped": true,
+        "gt_xyz": [
+          260.0,
+          240.0,
+          200.0
+        ],
+        "est_xyz": [
+          309.7,
+          295.6,
+          222.7
+        ],
+        "err_xyz": [
+          49.7,
+          55.6,
+          22.7
+        ],
+        "bottom_z_est": 6.6,
+        "bottom_z_err": -13.4,
+        "faces_seen": 4,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "X",
+          "Y"
+        ],
+        "warnings": [
+          "角点支撑仅 38%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "X/Y 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_08_da3large_syn8",
+        "item": "item_02_orange",
+        "pipeline": "2_cln_vanilla",
+        "n_pts_lifted": 25401,
+        "snapped": true,
+        "gt_xyz": [
+          260.0,
+          240.0,
+          200.0
+        ],
+        "est_xyz": [
+          272.3,
+          202.2,
+          210.1
+        ],
+        "err_xyz": [
+          12.3,
+          -37.8,
+          10.1
+        ],
+        "bottom_z_est": 14.1,
+        "bottom_z_err": -5.9,
+        "faces_seen": 4,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Z",
+          "Y"
+        ],
+        "warnings": [
+          "角点支撑仅 50%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "Z/Y 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_08_da3large_syn8",
+        "item": "item_02_orange",
+        "pipeline": "3_cln_fixed",
+        "n_pts_lifted": 25401,
+        "snapped": true,
+        "gt_xyz": [
+          260.0,
+          240.0,
+          200.0
+        ],
+        "est_xyz": [
+          273.8,
+          203.4,
+          205.7
+        ],
+        "err_xyz": [
+          13.8,
+          -36.6,
+          5.7
+        ],
+        "bottom_z_est": 13.1,
+        "bottom_z_err": -6.9,
+        "faces_seen": 4,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Z",
+          "Y"
+        ],
+        "warnings": [
+          "Z/Y 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_08_da3large_syn8",
+        "item": "item_03_green",
+        "pipeline": "1_raw_mask",
+        "n_pts_lifted": 42256,
+        "snapped": true,
+        "gt_xyz": [
+          300.0,
+          200.0,
+          220.0
+        ],
+        "est_xyz": [
+          328.0,
+          228.8,
+          240.3
+        ],
+        "err_xyz": [
+          28.0,
+          28.8,
+          20.3
+        ],
+        "bottom_z_est": 344.7,
+        "bottom_z_err": -15.3,
+        "faces_seen": 4,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "X",
+          "Y"
+        ],
+        "warnings": [
+          "角点支撑仅 50%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "X/Y 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_08_da3large_syn8",
+        "item": "item_03_green",
+        "pipeline": "2_cln_vanilla",
+        "n_pts_lifted": 30189,
+        "snapped": true,
+        "gt_xyz": [
+          300.0,
+          200.0,
+          220.0
+        ],
+        "est_xyz": [
+          298.1,
+          134.7,
+          226.7
+        ],
+        "err_xyz": [
+          -1.9,
+          -65.3,
+          6.7
+        ],
+        "bottom_z_est": 353.7,
+        "bottom_z_err": -6.3,
+        "faces_seen": 5,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y"
+        ],
+        "warnings": [
+          "Y 方向有一侧几乎没有点（可见面 5/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_08_da3large_syn8",
+        "item": "item_03_green",
+        "pipeline": "3_cln_fixed",
+        "n_pts_lifted": 30189,
+        "snapped": true,
+        "gt_xyz": [
+          300.0,
+          200.0,
+          220.0
+        ],
+        "est_xyz": [
+          304.7,
+          161.2,
+          228.8
+        ],
+        "err_xyz": [
+          4.7,
+          -38.8,
+          8.8
+        ],
+        "bottom_z_est": 352.5,
+        "bottom_z_err": -7.5,
+        "faces_seen": 4,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Z",
+          "Y"
+        ],
+        "warnings": [
+          "Z/Y 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_08_da3large_syn8",
+        "item": "item_04_yellow",
+        "pipeline": "1_raw_mask",
+        "n_pts_lifted": 21883,
+        "snapped": true,
+        "gt_xyz": [
+          220.0,
+          200.0,
+          140.0
+        ],
+        "est_xyz": [
+          265.6,
+          274.6,
+          156.6
+        ],
+        "err_xyz": [
+          45.6,
+          74.6,
+          16.6
+        ],
+        "bottom_z_est": 347.5,
+        "bottom_z_err": -12.5,
+        "faces_seen": 4,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "X",
+          "Y"
+        ],
+        "warnings": [
+          "角点支撑仅 25%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "X/Y 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_08_da3large_syn8",
+        "item": "item_04_yellow",
+        "pipeline": "2_cln_vanilla",
+        "n_pts_lifted": 14904,
+        "snapped": true,
+        "gt_xyz": [
+          220.0,
+          200.0,
+          140.0
+        ],
+        "est_xyz": [
+          227.8,
+          151.8,
+          144.9
+        ],
+        "err_xyz": [
+          7.8,
+          -48.2,
+          4.9
+        ],
+        "bottom_z_est": 355.0,
+        "bottom_z_err": -5.0,
+        "faces_seen": 4,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Z",
+          "Y"
+        ],
+        "warnings": [
+          "角点支撑仅 38%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "Z/Y 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_08_da3large_syn8",
+        "item": "item_04_yellow",
+        "pipeline": "3_cln_fixed",
+        "n_pts_lifted": 14904,
+        "snapped": true,
+        "gt_xyz": [
+          220.0,
+          200.0,
+          140.0
+        ],
+        "est_xyz": [
+          214.3,
+          176.2,
+          143.2
+        ],
+        "err_xyz": [
+          -5.7,
+          -23.8,
+          3.2
+        ],
+        "bottom_z_est": 355.2,
+        "bottom_z_err": -4.8,
+        "faces_seen": 4,
+        "refined": false,
+        "trimmed_fallback": true,
+        "asym_axes": [
+          "Y",
+          "Z"
+        ],
+        "warnings": [
+          "角点支撑仅 50%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "Y/Z 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_00_synthetic_gt",
+        "item": "item_01_blue",
+        "pipeline": "1_raw_mask",
+        "n_pts_lifted": 66441,
+        "snapped": true,
+        "gt_xyz": [
+          240.0,
+          240.0,
+          280.0
+        ],
+        "est_xyz": [
+          238.3,
+          236.4,
+          277.6
+        ],
+        "err_xyz": [
+          -1.7,
+          -3.6,
+          -2.4
+        ],
+        "bottom_z_est": 20.2,
+        "bottom_z_err": 0.2,
+        "faces_seen": 4,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "X",
+          "Y"
+        ],
+        "warnings": [
+          "X/Y 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_00_synthetic_gt",
+        "item": "item_01_blue",
+        "pipeline": "2_cln_vanilla",
+        "n_pts_lifted": 60863,
+        "snapped": true,
+        "gt_xyz": [
+          240.0,
+          240.0,
+          280.0
+        ],
+        "est_xyz": [
+          238.3,
+          207.4,
+          271.9
+        ],
+        "err_xyz": [
+          -1.7,
+          -32.6,
+          -8.1
+        ],
+        "bottom_z_est": 25.9,
+        "bottom_z_err": 5.9,
+        "faces_seen": 4,
+        "refined": false,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "X",
+          "Y"
+        ],
+        "warnings": [
+          "角点支撑仅 50%，判定为非方块（曲面/球），已跳过平面精修，改用极值（尺寸偏保守）",
+          "X/Y 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_00_synthetic_gt",
+        "item": "item_01_blue",
+        "pipeline": "3_cln_fixed",
+        "n_pts_lifted": 60863,
+        "snapped": true,
+        "gt_xyz": [
+          240.0,
+          240.0,
+          280.0
+        ],
+        "est_xyz": [
+          238.3,
+          222.6,
+          271.5
+        ],
+        "err_xyz": [
+          -1.7,
+          -17.4,
+          -8.5
+        ],
+        "bottom_z_est": 26.2,
+        "bottom_z_err": 6.2,
+        "faces_seen": 4,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y",
+          "Z"
+        ],
+        "warnings": [
+          "Y/Z 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_00_synthetic_gt",
+        "item": "item_02_orange",
+        "pipeline": "1_raw_mask",
+        "n_pts_lifted": 57554,
+        "snapped": true,
+        "gt_xyz": [
+          260.0,
+          240.0,
+          200.0
+        ],
+        "est_xyz": [
+          258.2,
+          237.1,
+          198.5
+        ],
+        "err_xyz": [
+          -1.8,
+          -2.9,
+          -1.5
+        ],
+        "bottom_z_est": 19.9,
+        "bottom_z_err": -0.1,
+        "faces_seen": 4,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y",
+          "Z"
+        ],
+        "warnings": [
+          "Y/Z 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_00_synthetic_gt",
+        "item": "item_02_orange",
+        "pipeline": "2_cln_vanilla",
+        "n_pts_lifted": 52396,
+        "snapped": true,
+        "gt_xyz": [
+          260.0,
+          240.0,
+          200.0
+        ],
+        "est_xyz": [
+          258.2,
+          206.9,
+          192.8
+        ],
+        "err_xyz": [
+          -1.8,
+          -33.1,
+          -7.2
+        ],
+        "bottom_z_est": 25.6,
+        "bottom_z_err": 5.6,
+        "faces_seen": 4,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y",
+          "Z"
+        ],
+        "warnings": [
+          "Y/Z 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_00_synthetic_gt",
+        "item": "item_02_orange",
+        "pipeline": "3_cln_fixed",
+        "n_pts_lifted": 52396,
+        "snapped": true,
+        "gt_xyz": [
+          260.0,
+          240.0,
+          200.0
+        ],
+        "est_xyz": [
+          258.2,
+          223.8,
+          192.5
+        ],
+        "err_xyz": [
+          -1.8,
+          -16.2,
+          -7.5
+        ],
+        "bottom_z_est": 25.8,
+        "bottom_z_err": 5.8,
+        "faces_seen": 4,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y",
+          "Z"
+        ],
+        "warnings": [
+          "Y/Z 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_00_synthetic_gt",
+        "item": "item_03_green",
+        "pipeline": "1_raw_mask",
+        "n_pts_lifted": 68245,
+        "snapped": true,
+        "gt_xyz": [
+          300.0,
+          200.0,
+          220.0
+        ],
+        "est_xyz": [
+          297.9,
+          192.0,
+          218.4
+        ],
+        "err_xyz": [
+          -2.1,
+          -8.0,
+          -1.6
+        ],
+        "bottom_z_est": 357.4,
+        "bottom_z_err": -2.6,
+        "faces_seen": 5,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y"
+        ],
+        "warnings": [
+          "Y 方向有一侧几乎没有点（可见面 5/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_00_synthetic_gt",
+        "item": "item_03_green",
+        "pipeline": "2_cln_vanilla",
+        "n_pts_lifted": 62480,
+        "snapped": true,
+        "gt_xyz": [
+          300.0,
+          200.0,
+          220.0
+        ],
+        "est_xyz": [
+          297.9,
+          168.5,
+          212.7
+        ],
+        "err_xyz": [
+          -2.1,
+          -31.5,
+          -7.3
+        ],
+        "bottom_z_est": 363.1,
+        "bottom_z_err": 3.1,
+        "faces_seen": 5,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y"
+        ],
+        "warnings": [
+          "Y 方向有一侧几乎没有点（可见面 5/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_00_synthetic_gt",
+        "item": "item_03_green",
+        "pipeline": "3_cln_fixed",
+        "n_pts_lifted": 62480,
+        "snapped": true,
+        "gt_xyz": [
+          300.0,
+          200.0,
+          220.0
+        ],
+        "est_xyz": [
+          297.9,
+          181.6,
+          213.1
+        ],
+        "err_xyz": [
+          -2.1,
+          -18.4,
+          -6.9
+        ],
+        "bottom_z_est": 362.7,
+        "bottom_z_err": 2.7,
+        "faces_seen": 4,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y",
+          "Z"
+        ],
+        "warnings": [
+          "Y/Z 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_00_synthetic_gt",
+        "item": "item_04_yellow",
+        "pipeline": "1_raw_mask",
+        "n_pts_lifted": 35237,
+        "snapped": true,
+        "gt_xyz": [
+          220.0,
+          200.0,
+          140.0
+        ],
+        "est_xyz": [
+          218.4,
+          192.5,
+          139.0
+        ],
+        "err_xyz": [
+          -1.6,
+          -7.5,
+          -1.0
+        ],
+        "bottom_z_est": 357.3,
+        "bottom_z_err": -2.7,
+        "faces_seen": 4,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y",
+          "Z"
+        ],
+        "warnings": [
+          "Y/Z 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_00_synthetic_gt",
+        "item": "item_04_yellow",
+        "pipeline": "2_cln_vanilla",
+        "n_pts_lifted": 31088,
+        "snapped": true,
+        "gt_xyz": [
+          220.0,
+          200.0,
+          140.0
+        ],
+        "est_xyz": [
+          218.4,
+          164.9,
+          133.4
+        ],
+        "err_xyz": [
+          -1.6,
+          -35.1,
+          -6.6
+        ],
+        "bottom_z_est": 362.9,
+        "bottom_z_err": 2.9,
+        "faces_seen": 5,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y"
+        ],
+        "warnings": [
+          "Y 方向有一侧几乎没有点（可见面 5/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      },
+      {
+        "run": "A_run_00_synthetic_gt",
+        "item": "item_04_yellow",
+        "pipeline": "3_cln_fixed",
+        "n_pts_lifted": 31088,
+        "snapped": true,
+        "gt_xyz": [
+          220.0,
+          200.0,
+          140.0
+        ],
+        "est_xyz": [
+          218.4,
+          182.3,
+          133.6
+        ],
+        "err_xyz": [
+          -1.6,
+          -17.7,
+          -6.4
+        ],
+        "bottom_z_est": 362.7,
+        "bottom_z_err": 2.7,
+        "faces_seen": 4,
+        "refined": true,
+        "trimmed_fallback": false,
+        "asym_axes": [
+          "Y",
+          "Z"
+        ],
+        "warnings": [
+          "Y/Z 方向有一侧几乎没有点（可见面 4/6），该方向尺寸靠边界推断，可能偏小"
+        ]
+      }
+    ],
+    "c4_performance_stress": [
+      {
+        "n_points": 2000,
+        "source": "item_03_green",
+        "vanilla_sec": 0.04,
+        "fixed_sec": 0.01,
+        "speedup": 4.0,
+        "vanilla_ok": true,
+        "fixed_ok": true
+      },
+      {
+        "n_points": 10000,
+        "source": "item_03_green",
+        "vanilla_sec": 0.252,
+        "fixed_sec": 0.032,
+        "speedup": 7.8,
+        "vanilla_ok": true,
+        "fixed_ok": true
+      },
+      {
+        "n_points": 30000,
+        "source": "item_03_green",
+        "vanilla_sec": 0.965,
+        "fixed_sec": 0.082,
+        "speedup": 11.8,
+        "vanilla_ok": true,
+        "fixed_ok": true
+      },
+      {
+        "n_points": 60000,
+        "source": "cabinet_roi",
+        "vanilla_sec": 1.81,
+        "fixed_sec": 0.288,
+        "speedup": 6.3,
+        "vanilla_ok": true,
+        "fixed_ok": true
+      },
+      {
+        "n_points": 120000,
+        "source": "cabinet_roi",
+        "vanilla_sec": 3.473,
+        "fixed_sec": 0.501,
+        "speedup": 6.9,
+        "vanilla_ok": true,
+        "fixed_ok": true
+      }
+    ],
+    "c5_fit_axis_scale_hazard": {
+      "A_run_02_vggt_syn8": {
+        "raw_cab_scales": [
+          0.9442,
+          0.4049,
+          1.5909
+        ],
+        "canonical_cab_scales_outer_bias": [
+          0.9453,
+          0.9113,
+          0.9516
+        ]
+      },
+      "A_run_04_ma_syn8": {
+        "raw_cab_scales": [
+          0.8877,
+          0.4088,
+          1.6195
+        ],
+        "canonical_cab_scales_outer_bias": [
+          0.8876,
+          0.7993,
+          0.9297
+        ]
+      },
+      "A_run_08_da3large_syn8": {
+        "raw_cab_scales": null,
+        "canonical_cab_scales_outer_bias": [
+          0.9047,
+          0.8045,
+          0.9117
+        ]
+      }
+    }
+  }
+}

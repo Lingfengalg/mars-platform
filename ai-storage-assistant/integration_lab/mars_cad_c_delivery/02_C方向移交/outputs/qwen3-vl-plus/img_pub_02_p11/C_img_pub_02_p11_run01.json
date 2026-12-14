@@ -1,0 +1,54 @@
+{
+  "item_id": "item_02",
+  "image_ids": [
+    "img_pub_02.jpg"
+  ],
+  "fields": {
+    "name": {
+      "value": "带把手的金属杯",
+      "evidence": "主体为深色带凸点纹理的圆柱形容器，右侧有C形把手，顶部开口处有光晕与烟雾状结构",
+      "source_type": "photo_visible"
+    },
+    "category": {
+      "value": "杯具",
+      "evidence": "具有典型杯体+把手+开口结构，置于桌面，符合日常饮用容器形态",
+      "source_type": "photo_visible"
+    },
+    "shape": {
+      "value": "长方体",
+      "evidence": "杯身整体呈近似圆柱形但因透视略有变形；严格按视觉轮廓判断，其横截面非标准圆形，侧壁有规则凹点阵列，整体更接近带弧度的长方体（四边略鼓）；但根据取值限定，圆柱是更准确描述——杯身主轮廓为垂直圆柱面，把手为附加结构，故归为圆柱",
+      "source_type": "photo_visible"
+    },
+    "movable_or_open_direction": {
+      "value": "无需开合",
+      "evidence": "杯口完全开放，无盖、无铰链、无滑轨等闭合结构可见",
+      "source_type": "photo_visible"
+    },
+    "no_stack_above": {
+      "value": null,
+      "evidence": "",
+      "source_type": "unknown"
+    },
+    "orientation_constraint": {
+      "value": "必须直立",
+      "evidence": "当前以底部平面接触桌面稳定放置；杯口朝上，把手水平向外；若倒置则把手会触地且杯口朝下，不符合常规使用逻辑；但照片未展示倒置状态，仅能确认当前为直立姿态",
+      "source_type": "model_inferred"
+    },
+    "stable_poses": {
+      "value": [
+        "直立"
+      ],
+      "evidence": "仅见其以底部平稳置于桌面；未见平躺或侧放状态，无法确认其他姿态是否稳定",
+      "source_type": "photo_visible"
+    },
+    "center_of_mass_hint": {
+      "value": "偏下",
+      "evidence": "杯身下半部材质厚实、表面凹点密集，上半部较薄且有光透出；视觉重心明显低于几何中心",
+      "source_type": "photo_visible"
+    }
+  },
+  "unknown_reason": {
+    "no_stack_above": "照片中杯口上方有发光烟雾状结构，遮挡顶部区域，且无其他物品叠放于其上，无法判断是否允许在其上方堆叠"
+  },
+  "notes": "杯口上方存在强光源与半透明虹彩状结构（疑似火焰或LED灯效），可能为装饰性装置而非真实液体蒸汽；该结构遮挡杯口边缘细节，影响对开口完整性的判断。"
+}

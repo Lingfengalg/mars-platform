@@ -1,0 +1,58 @@
+{
+  "item_id": "item_01",
+  "image_ids": [
+    "img_pub_01.jpg"
+  ],
+  "fields": {
+    "name": {
+      "value": "玻璃储物碗（带红色硅胶底座）",
+      "evidence": "画面中央为一叠透明玻璃碗，底部垫有三片红色圆形硅胶垫，垫上印有'glass'字样",
+      "source_type": "photo_visible"
+    },
+    "category": {
+      "value": "厨房容器",
+      "evidence": "透明玻璃材质、敞口碗状结构、叠放方式及硅胶底座设计符合厨房储物容器特征",
+      "source_type": "photo_visible"
+    },
+    "shape": {
+      "value": "长方体",
+      "evidence": "从正面看，碗口为圆角矩形轮廓，侧壁垂直，整体呈矮胖长方体形态（非标准圆柱，因口部为圆角矩形而非正圆）",
+      "source_type": "photo_visible"
+    },
+    "movable_or_open_direction": {
+      "value": "无需开合",
+      "evidence": "碗为敞口无盖设计，无可见铰链、卡扣或可动部件",
+      "source_type": "photo_visible"
+    },
+    "no_stack_above": {
+      "value": true,
+      "evidence": "最上方碗的开口朝上且无遮挡，表面平整，可稳定放置其他物品",
+      "source_type": "photo_visible"
+    },
+    "orientation_constraint": {
+      "value": "必须直立",
+      "evidence": "碗为敞口容器，侧放或倒置时内容物会洒出；当前堆叠状态仅支持直立摆放",
+      "source_type": "photo_visible"
+    },
+    "stable_poses": {
+      "value": [
+        "直立"
+      ],
+      "evidence": "仅直立姿态在图中呈现且结构合理；平躺或侧放会导致倾倒，图中未见此类支撑结构",
+      "source_type": "photo_visible"
+    },
+    "center_of_mass_hint": {
+      "value": "偏下",
+      "evidence": "碗壁厚度均匀，底部较厚且有红色硅胶垫增加底部质量，视觉上重心靠近底部",
+      "source_type": "photo_visible"
+    }
+  },
+  "unknown_reason": {
+    "movable_or_open_direction": "无开合结构故判定为无需开合，非因看不见",
+    "no_stack_above": "无",
+    "orientation_constraint": "无",
+    "stable_poses": "无",
+    "center_of_mass_hint": "无"
+  },
+  "notes": "红色硅胶垫共三层，每层均印有'glass'字样；玻璃碗共四只，自下而上尺寸递减，呈嵌套堆叠。所有判断均基于可见外形与结构，未推断内部容量或材质细节。"
+}

@@ -1,0 +1,10 @@
+﻿exp_id,method,weights,num_views,elapsed_sec,peak_vram_gb,pointmap_hw,corner_max_err_pct_of_width,corner_pass_lt_1pct,a4_aspect_ratio,a4_aspect_err_pct,verify_width_est_mm,verify_width_err_mm,verify_width_err_pct,verify_height_est_mm,verify_height_err_mm,verify_height_err_pct,raw_metric_width
+A_run_00_synthetic_gt,synthetic_raycast_gt,none,8,0.0,0.0,480x640,0.26,True,1.4192,0.35,874.0,6.0,0.68,706.0,4.0,0.57,880.8mm (GT)
+A_run_01_vggt_syn4,VGGT,facebook/VGGT-1B,4,71.44,5.7,392x518,1.036,False,1.4369,1.6,857.8,22.2,2.52,692.8,17.2,2.43,N/A (相对尺度)
+A_run_02_vggt_syn8,VGGT,facebook/VGGT-1B,8,14.89,6.73,392x518,0.434,True,1.4219,0.54,866.2,13.8,1.57,698.3,11.7,1.65,N/A (相对尺度)
+A_run_03_ma_syn4,MapAnything,facebook/map-anything-apache,4,159.08,6.26,392x518,2.288,False,1.3374,5.43,900.4,20.4,2.32,722.6,12.6,1.78,2318.4mm (163.5%)
+A_run_04_ma_syn8,MapAnything,facebook/map-anything-apache,8,31.45,7.95,392x518,3.326,False,1.3396,5.28,892.0,12.0,1.37,718.6,8.6,1.21,2396.2mm (172.3%)
+A_run_05_da3base_syn4,DepthAnything3,depth-anything/DA3-BASE,4,25.7,1.36,378x504,20.432,False,1.3972,1.21,882.9,2.9,0.34,721.2,11.2,1.57,N/A (相对尺度)
+A_run_06_da3base_syn8,DepthAnything3,depth-anything/DA3-BASE,8,4.58,2.22,378x504,18.526,False,1.3909,1.65,894.2,14.2,1.61,723.5,13.5,1.9,N/A (相对尺度)
+A_run_07_da3large_syn4,DepthAnything3,depth-anything/DA3-LARGE-1.1,4,55.41,3.04,378x504,2.158,False,1.4278,0.96,881.6,1.6,0.19,713.0,3.0,0.42,N/A (相对尺度)
+A_run_08_da3large_syn8,DepthAnything3,depth-anything/DA3-LARGE-1.1,8,6.18,4.54,378x504,2.351,False,1.4216,0.52,873.3,6.7,0.76,706.6,3.4,0.48,N/A (相对尺度)

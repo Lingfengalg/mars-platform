@@ -1,0 +1,30 @@
+{
+  "endpoints": {
+    "a4_corner_0_back_left": [
+      {"img": "img_001.jpg", "u": 280.79, "v": 373.36},
+      {"img": "img_002.jpg", "u": 315.08, "v": 377.16},
+      {"img": "img_003.jpg", "u": 255.30, "v": 362.64}
+    ],
+    "a4_corner_1_back_right": [
+      {"img": "img_001.jpg", "u": 356.04, "v": 373.76},
+      {"img": "img_002.jpg", "u": 381.74, "v": 365.18},
+      {"img": "img_003.jpg", "u": 322.96, "v": 372.45}
+    ],
+    "a4_corner_2_front_right": [
+      {"img": "img_001.jpg", "u": 363.73, "v": 431.21},
+      {"img": "img_002.jpg", "u": 437.11, "v": 418.79},
+      {"img": "img_003.jpg", "u": 276.60, "v": 420.20}
+    ],
+    "a4_corner_3_front_left": [
+      {"img": "img_001.jpg", "u": 269.23, "v": 430.57},
+      {"img": "img_002.jpg", "u": 358.46, "v": 436.69},
+      {"img": "img_003.jpg", "u": 196.49, "v": 405.29}
+    ]
+  },
+  "edges": [
+    ["a4_corner_0_back_left", "a4_corner_1_back_right"],
+    ["a4_corner_1_back_right", "a4_corner_2_front_right"],
+    ["a4_corner_2_front_right", "a4_corner_3_front_left"],
+    ["a4_corner_3_front_left", "a4_corner_0_back_left"]
+  ]
+}

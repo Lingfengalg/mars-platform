@@ -1,0 +1,18 @@
+{
+  "item_id": "item_01",
+  "image_ids": ["img_pub_01.jpg"],
+  "fields": {
+    "name": {"value": "玻璃储物碗", "evidence": "透明玻璃材质、带环形凸缘的碗状容器，叠放共四只；底部红色硅胶垫上印有'glass'字样，表明容器为玻璃制", "source_type": "photo_visible"},
+    "category": {"value": "厨房容器", "evidence": "用于盛放食物的透明玻璃碗，配有密封盖（红色硅胶垫），常见于食品储存场景", "source_type": "photo_visible"},
+    "shape": {"value": "圆柱", "evidence": "侧视轮廓为上下等径的直筒状，口部略外扩但整体近似圆柱体；横截面呈圆形", "source_type": "photo_visible"},
+    "movable_or_open_direction": {"value": "无需开合", "evidence": "照片中未显示盖子与碗体分离，红色部件为底座/密封垫而非可开启盖；碗体本身为敞口设计，无可见铰链、卡扣或旋钮结构", "source_type": "photo_visible"},
+    "no_stack_above": {"value": null, "evidence": "顶部碗的开口朝上，但无法判断其是否允许在其上方再叠放同类容器；未见顶部有凸起或凹槽限制叠放", "source_type": "unknown"},
+    "orientation_constraint": {"value": "必须直立", "evidence": "所有四只碗均以开口朝上的方式堆叠放置；若倒置则无法稳定堆叠且开口朝下不符合常规使用逻辑，但照片仅展示直立状态，未展示其他朝向可能性", "source_type": "model_inferred"},
+    "stable_poses": {"value": ["直立"], "evidence": "照片中四只碗仅以直立姿态堆叠；未见平躺、侧放或悬挂状态；因敞口且底部平坦，推测平躺可能不稳定，但照片未提供证据", "source_type": "photo_visible"},
+    "center_of_mass_hint": {"value": "偏下", "evidence": "碗壁厚度均匀，底部明显厚于侧壁（可见底部弧度较深、玻璃更厚实），重心倾向于靠近底部", "source_type": "photo_visible"}
+  },
+  "unknown_reason": {
+    "no_stack_above": "顶部碗开口朝上，但照片未展示其上方能否放置其他物品，也无结构特征（如凸缘高度、内壁台阶）可推断叠放限制"
+  },
+  "notes": "红色部件为硅胶底座/密封垫，非独立盖子；四只碗尺寸自上而下递增，呈嵌套堆叠；所有碗均为透明玻璃，无把手或装饰纹样。"
+}

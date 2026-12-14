@@ -1,0 +1,22 @@
+[project]
+name = "mars-platform"
+version = "0.2.0"
+description = "MARS 智能收纳基础应用框架（DA3-Large/VGGT + GroundingDINO/SAM2 + Role D标定 + L2/L2.5几何 + C物理属性 + 3D约束规划 + Three.js工作台）"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "pydantic>=2.9",
+    "numpy>=2.0",
+    "opencv-python-headless",
+    "ortools==9.15.6755",
+    "pillow>=10.0",
+    "python-multipart>=0.0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+

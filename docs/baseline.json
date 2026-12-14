@@ -1,0 +1,1267 @@
+{
+  "date": "2026-12-14",
+  "description": "Initial shared project files (Git blob IDs after redaction and normalization; excludes generated navigation, tools and collaboration files).",
+  "count": 315,
+  "files": [
+    {
+      "path": "ai-storage-assistant/.gitattributes",
+      "git_blob": "e17a2a746a26cfcb4c817cec591902c0e74898db"
+    },
+    {
+      "path": "ai-storage-assistant/.github/ISSUE_TEMPLATE/task.md",
+      "git_blob": "0c5c0df818866f10870aed5e14e71d6e77551eb4"
+    },
+    {
+      "path": "ai-storage-assistant/.github/pull_request_template.md",
+      "git_blob": "31e0ee2eb102a4f23647b9e853b3b5c30226b824"
+    },
+    {
+      "path": "ai-storage-assistant/.github/workflows/ci.yml",
+      "git_blob": "fa288806aa999357ce8c193a22e8afd9808e71ba"
+    },
+    {
+      "path": "ai-storage-assistant/.gitignore",
+      "git_blob": "f72263771886d23b4fb98b88bb93480ad6f04d18"
+    },
+    {
+      "path": "ai-storage-assistant/CONTRIBUTING.md",
+      "git_blob": "2154810088ce7a41184ad2487b77aea9278a41d0"
+    },
+    {
+      "path": "ai-storage-assistant/README.md",
+      "git_blob": "41a5e9d8f10a29df32c119d4b9fe666317ea07ee"
+    },
+    {
+      "path": "ai-storage-assistant/backend/app/__init__.py",
+      "git_blob": "38aa6a1323e187513469d50a105525032410013f"
+    },
+    {
+      "path": "ai-storage-assistant/backend/app/demo.py",
+      "git_blob": "de58ca37c12bff9805ba22c335b6b2537774e039"
+    },
+    {
+      "path": "ai-storage-assistant/backend/app/geometry.py",
+      "git_blob": "441635511a50772b9c00e3382a6c2d0536654b28"
+    },
+    {
+      "path": "ai-storage-assistant/backend/app/main.py",
+      "git_blob": "42b854e5939e95843a356b280f497b40d06c744e"
+    },
+    {
+      "path": "ai-storage-assistant/backend/app/models.py",
+      "git_blob": "57e023f0b6eb6d7698236488bf49a9b6fdfe438d"
+    },
+    {
+      "path": "ai-storage-assistant/backend/app/perception.py",
+      "git_blob": "dc2d5586ce182f90c7d859d319fd088853d9307d"
+    },
+    {
+      "path": "ai-storage-assistant/backend/app/planning.py",
+      "git_blob": "b2fd23a5cfa8a7343fc36f07129804b7a60fe6c4"
+    },
+    {
+      "path": "ai-storage-assistant/backend/app/rules.py",
+      "git_blob": "45626eecb28b7b19386f43b7d68324f7883b452e"
+    },
+    {
+      "path": "ai-storage-assistant/backend/app/store.py",
+      "git_blob": "8fddbc078b4a86f8c00cf665ce613854da469a9b"
+    },
+    {
+      "path": "ai-storage-assistant/backend/pyproject.toml",
+      "git_blob": "c26b638420f4abfc15c3148e7e5210f5238e8648"
+    },
+    {
+      "path": "ai-storage-assistant/backend/requirements-dev.lock",
+      "git_blob": "f708597fabfad8f6f27a4549999d513291baa1af"
+    },
+    {
+      "path": "ai-storage-assistant/backend/scripts/export_openapi.py",
+      "git_blob": "8b1ce87072bab408e562c6896e74fb01c5c28fa9"
+    },
+    {
+      "path": "ai-storage-assistant/backend/tests/conftest.py",
+      "git_blob": "494b01315a37b78471c2b16f43a70d714f0eba90"
+    },
+    {
+      "path": "ai-storage-assistant/backend/tests/test_api.py",
+      "git_blob": "f4782a23395d13d7c78a44df7d337082e7151e78"
+    },
+    {
+      "path": "ai-storage-assistant/backend/tests/test_compartments.py",
+      "git_blob": "3c81db73b44508b8cf64368e2f5ccc32bc57bce6"
+    },
+    {
+      "path": "ai-storage-assistant/backend/tests/test_contract.py",
+      "git_blob": "dd59bed0069fac81de9b5b5c0ee142928be5a444"
+    },
+    {
+      "path": "ai-storage-assistant/backend/tests/test_geometry.py",
+      "git_blob": "8be50a90df3b4f39a5889f9aa4f2789aa275d9fc"
+    },
+    {
+      "path": "ai-storage-assistant/backend/tests/test_rules_and_perception.py",
+      "git_blob": "4072449ace5020e881858b271ce16361de2485c2"
+    },
+    {
+      "path": "ai-storage-assistant/backend/tests/test_scene_library.py",
+      "git_blob": "6f228659826f7c04b2eebbc88a95e83ee7c3819a"
+    },
+    {
+      "path": "ai-storage-assistant/demo/.gitignore",
+      "git_blob": "b9b1744836dc7c66e5c043599cb736e7d3723a21"
+    },
+    {
+      "path": "ai-storage-assistant/demo/README.md",
+      "git_blob": "62e6f233ab34991958267f81fe1113641986ce73"
+    },
+    {
+      "path": "ai-storage-assistant/demo/app.py",
+      "git_blob": "2152f4a20999941df94b386e2ee3078b019a32cd"
+    },
+    {
+      "path": "ai-storage-assistant/demo/reconstruct.py",
+      "git_blob": "099c6bb8dd5a58c962427cc057ac3cac33c3808c"
+    },
+    {
+      "path": "ai-storage-assistant/demo/requirements-web.txt",
+      "git_blob": "6d017f415f74aefccf6fcc50fcb0a39ae2cfa6cd"
+    },
+    {
+      "path": "ai-storage-assistant/demo/templates/index.html",
+      "git_blob": "4ea92c369ec32bcff591d4517cc801adb063e385"
+    },
+    {
+      "path": "ai-storage-assistant/demo/test_web.py",
+      "git_blob": "4dec64d49d35e968a62753894e35846a318b08cc"
+    },
+    {
+      "path": "ai-storage-assistant/demo/tools/eval_cloud.py",
+      "git_blob": "9e3020dd0038dc87bb89360f582f06eb880d99e3"
+    },
+    {
+      "path": "ai-storage-assistant/demo/tools/plane_consistency.py",
+      "git_blob": "979f2c45e8a8c949ab6307ce1ebebdc12a59f0dc"
+    },
+    {
+      "path": "ai-storage-assistant/demo/tools/render_synthetic_cabinet.py",
+      "git_blob": "7b9338b2265ab12cf277090b5555462d1d5d92ad"
+    },
+    {
+      "path": "ai-storage-assistant/docs/architecture.md",
+      "git_blob": "32cfeccd3b3ea4c56ca241b75e8f784df4bea086"
+    },
+    {
+      "path": "ai-storage-assistant/docs/development.md",
+      "git_blob": "1f47856df05ee8facd8361dd06a087b6795e8988"
+    },
+    {
+      "path": "ai-storage-assistant/docs/initial-tasks.md",
+      "git_blob": "45f0c9290165b843ce7b8ce0a31a7e9962a0ce31"
+    },
+    {
+      "path": "ai-storage-assistant/docs/technical-guide.docx",
+      "git_blob": "614bf83f4d98821907542ce9abf34c340634fefa"
+    },
+    {
+      "path": "ai-storage-assistant/docs/technical-guide.html",
+      "git_blob": "a5d3a288c5155f46773ae20ecab1f5d1f0868469"
+    },
+    {
+      "path": "ai-storage-assistant/docs/technical-guide.md",
+      "git_blob": "ce0ab5409241bd6341bc80e76aa055560a8c0816"
+    },
+    {
+      "path": "ai-storage-assistant/docs/validation.md",
+      "git_blob": "1a1476a6f0e1b0131e0639c93a0d26c81101be1e"
+    },
+    {
+      "path": "ai-storage-assistant/docs/verification.md",
+      "git_blob": "b47024aaa2d67393f78b7d0a6304a7c5453a151b"
+    },
+    {
+      "path": "ai-storage-assistant/frontend/index.html",
+      "git_blob": "3602a6a06144bde78b6a2f93b33d950dda593b20"
+    },
+    {
+      "path": "ai-storage-assistant/frontend/package-lock.json",
+      "git_blob": "94ba344a85836aaceab624a00202361f4d049328"
+    },
+    {
+      "path": "ai-storage-assistant/frontend/package.json",
+      "git_blob": "4fc067d534a1197c2155bc6c8c9ae014df9b1afd"
+    },
+    {
+      "path": "ai-storage-assistant/frontend/src/App.tsx",
+      "git_blob": "f5b26b9990ac2905eb9b036a0629cefc2ad8f9bf"
+    },
+    {
+      "path": "ai-storage-assistant/frontend/src/api/client.ts",
+      "git_blob": "67b254681e79193018ca1a6d72915be9dca584fb"
+    },
+    {
+      "path": "ai-storage-assistant/frontend/src/api/schema.d.ts",
+      "git_blob": "27dc78dc31bbc80784b919767120feca21e852fc"
+    },
+    {
+      "path": "ai-storage-assistant/frontend/src/components/MobileCompanionView.tsx",
+      "git_blob": "5cf674e6404332a86300437d108838a212b89fc4"
+    },
+    {
+      "path": "ai-storage-assistant/frontend/src/components/NaturalLanguagePanel.tsx",
+      "git_blob": "88e4400d42a93bf5eedd87667b72818e9c4bc9e7"
+    },
+    {
+      "path": "ai-storage-assistant/frontend/src/components/PerceptionCandidatePanel.tsx",
+      "git_blob": "6fdd0469a3ccf1cb931cfaa4e8ddff25dbe10122"
+    },
+    {
+      "path": "ai-storage-assistant/frontend/src/components/SceneViewer.tsx",
+      "git_blob": "ffcd892f44f05b4629a21e123f54c9725564270c"
+    },
+    {
+      "path": "ai-storage-assistant/frontend/src/geometry.test.ts",
+      "git_blob": "64f3dc61a5c2f146522c81492e1f009ecb8122e3"
+    },
+    {
+      "path": "ai-storage-assistant/frontend/src/geometry.ts",
+      "git_blob": "b045dcac2bb178be50c735083c7f6c01127eabb4"
+    },
+    {
+      "path": "ai-storage-assistant/frontend/src/main.tsx",
+      "git_blob": "693ac2e709e33f704d5a6416ff5fe19ffd5ef977"
+    },
+    {
+      "path": "ai-storage-assistant/frontend/src/styles.css",
+      "git_blob": "cd94b107f645e133009f173f3cecbe745a80db54"
+    },
+    {
+      "path": "ai-storage-assistant/frontend/src/vite-env.d.ts",
+      "git_blob": "11f02fe2a0061d6e6e1f271b21da95423b448b32"
+    },
+    {
+      "path": "ai-storage-assistant/frontend/tsconfig.json",
+      "git_blob": "6c51f6cc122f900cb36a051b87f3e3274b6e81b7"
+    },
+    {
+      "path": "ai-storage-assistant/frontend/vite.config.ts",
+      "git_blob": "d45ee5b0aa21343b3a299fd77af03671eb814a3a"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/colab_suite/00_fetch_public_benchmarks.py",
+      "git_blob": "119d63143502f64dd95fab035dbc23ccfaea34cf"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/colab_suite/01_colab_recon_stress_test.py",
+      "git_blob": "6da7069e34a704ed1d85ade8b0b365cc63a2ef70"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/colab_suite/02_colab_seg_multiview_id_test.py",
+      "git_blob": "de65e3e2c4d1fd2ba2501fde6f23be1a4cbd4e5e"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/colab_suite/03_colab_vlm_local_benchmark.py",
+      "git_blob": "0d09ec2a5ab4ee4d9a8299602cb445446be35850"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/colab_suite/README_colab.md",
+      "git_blob": "032732990f85d5696f8d773a36acc77209270932"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/e2e_bridge_report.json",
+      "git_blob": "7faf2af2f2aeeb9b9885e0baed88dac5465b3153"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/l25_cabinet_fit.py",
+      "git_blob": "58b3a2b247aec52ee3fa13fe3cb76f1c4bc9371c"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/00_周报与说明/MARS_C方向_第2周周报.docx",
+      "git_blob": "19d82033f8cce76da39dc2f1849388d67ccb806c"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/00_周报与说明/MARS_点云转CAD_第2周周报.docx",
+      "git_blob": "aee157e5e4e622670a3eb63692744c3c06cfe935"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/00_周报与说明/交付说明.md",
+      "git_blob": "a2736d31fb5fd865011129c8b86a9d781aef7a30"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/01_点云转CAD/README.md",
+      "git_blob": "dac50dd4d8fbd6535ab9c8aad011ae6e3bec859e"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/01_点云转CAD/analyze_redwood.py",
+      "git_blob": "41a7c09e51b100fccdf37ec322b27d72c422b696"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/01_点云转CAD/bop_benchmark.csv",
+      "git_blob": "844943c193311430c8ce62572c792a3c2c9d0faa"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/01_点云转CAD/bop_benchmark.py",
+      "git_blob": "490ff598ee1a9b9ef6eada7b5d7c8191a4d59b25"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/01_点云转CAD/bop_benchmark_rerun.csv",
+      "git_blob": "b569842ef7e1db3aa9ea6f5a2536b12f98a734c9"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/01_点云转CAD/demo_calibrate.py",
+      "git_blob": "1cc7302cb1667f00857abad325a08f02857f2157"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/01_点云转CAD/demo_synthetic.py",
+      "git_blob": "076c37d44be63e691b5ca456b4225ac13c23978d"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/01_点云转CAD/l2_obb.py",
+      "git_blob": "f25cb96deea44e09ccbeacb588a10b4a717239b7"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/01_点云转CAD/mesh_utils.py",
+      "git_blob": "d9a1029c2ea6174e3bf32463b443a95c1e6d5ca3"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/01_点云转CAD/ply_io.py",
+      "git_blob": "00373e0b44d11eeec546a5ce270f3b4ce6056ac6"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/01_点云转CAD/redwood_samples/README.md",
+      "git_blob": "a00ca6f5aacc73a11c61c1531b0e85c689c02809"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/MARS_C方向_第1周周报.docx",
+      "git_blob": "439133acdf93b3118d8968b6dc913280f51fd6d7"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/MARS_C方向两周执行计划.docx",
+      "git_blob": "73151c34f7b4712335ad68d4021dd41096dc3ea3"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/MARS_C方向第一周交付包.docx",
+      "git_blob": "9ad9a07cd871731913cf4d88fe1084151ebd545d"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/README.md",
+      "git_blob": "506d5bd0f898ad7fd4ed8ac9df286d323d93b286"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/check_output.py",
+      "git_blob": "b5e70da8512664c1edf0b26cbbb306971844c6a1"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/make_score_sheet.py",
+      "git_blob": "3081470a1daa886b5689b33f454d3ff82e0395e3"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/offline_rehearsal.py",
+      "git_blob": "09e0788a81cfe15bc20d7a5d5ad274a4047fe741"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/outputs/qwen3-vl-plus/img_pub_01_p11/C_img_pub_01_p11_run01.json",
+      "git_blob": "1c8652986bbe077c0ba95f38cc1b0e63855ef5ac"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/outputs/qwen3-vl-plus/img_pub_01_p11/C_img_pub_01_p11_run01_raw.txt",
+      "git_blob": "a2aa5837a4618da4d6f7e229fcd5a5c5a4dc3896"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/outputs/qwen3-vl-plus/img_pub_01_pub/C_img_pub_01_pub_run01.json",
+      "git_blob": "9a7d9017fbfc835a3a7f3c62e485c0708a865209"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/outputs/qwen3-vl-plus/img_pub_01_pub/C_img_pub_01_pub_run01_raw.txt",
+      "git_blob": "e878442def676ede6c6cd3745f5bf2e7a8115ee7"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/outputs/qwen3-vl-plus/img_pub_02_p11/C_img_pub_02_p11_run01.json",
+      "git_blob": "bed874068ed7edf69b421eaab1f80fed57f0878e"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/outputs/qwen3-vl-plus/img_pub_02_p11/C_img_pub_02_p11_run01_raw.txt",
+      "git_blob": "7bf221cfc3ce31fe596d4c7a3a55c69efc48c9d6"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/outputs/qwen3-vl-plus/img_pub_02_pub/C_img_pub_02_pub_run01.json",
+      "git_blob": "921a01c150e48255a09729e2b13e6edd29f2d79e"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/outputs/qwen3-vl-plus/img_pub_02_pub/C_img_pub_02_pub_run01_raw.txt",
+      "git_blob": "bc96b3bf51c69e1b1fc5d2b8668acadfc034ba03"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/outputs/qwen3-vl-plus/img_pub_03_pub/C_img_pub_03_pub_run01.json",
+      "git_blob": "c294c6e2f01b4390b567e66d21a86b35a2bff5ff"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/outputs/qwen3-vl-plus/img_pub_03_pub/C_img_pub_03_pub_run01_raw.txt",
+      "git_blob": "fb1ca2f0ae4e6684cd82771a5a2700de211559c0"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/prompt_P1_1_strict.txt",
+      "git_blob": "61c98686e0eea52ca5152b4301bf1c5ee7af4019"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/prompt_P1_free.txt",
+      "git_blob": "ed473cf3a710c04be24ebe28205309d25c5d4a15"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/prompt_P2_candidates.txt",
+      "git_blob": "837755ba7727496a2700b78b975c76b7d1db4b03"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/prompt_item01.txt",
+      "git_blob": "7655a7501876c03489a704ae236043d59c6daa48"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/prompt_item02.txt",
+      "git_blob": "f1866a11025c0d2a42e280a6414a0aceb628f279"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/prompt_item03.txt",
+      "git_blob": "232a3f28ffb9ce35b468044ca01837d05db8e520"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/public_images/README.md",
+      "git_blob": "85dd22272f3978d86360ee6c0a2a74fa89e6f8cf"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/public_images/img_pub_01.jpg",
+      "git_blob": "473182864620f66469facd1b21ea863ad1338a19"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/public_images/img_pub_02.jpg",
+      "git_blob": "e4f999a792881c2b66333308ba8fd5d99fa763ea"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/public_images/img_pub_03.jpg",
+      "git_blob": "3a255d75e61e1212facdce3c61c4a970fc2bb3d0"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/public_images/manifest.csv",
+      "git_blob": "7a5b456e203fb12be12e67e3391c5b3bd0fd7e4c"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/records.csv",
+      "git_blob": "c99c0b4f8f9364bab237a77dd8b4567bede6291b"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/run_vlm.py",
+      "git_blob": "b4f279d850ed3178167e2303b970b6119f6f2a53"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/score_sheet.xlsx",
+      "git_blob": "c195435348fa96df628a0d524ecd11922a908491"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/mars_cad_c_delivery/02_C方向移交/vlm_schema.json",
+      "git_blob": "b59d47492899db291918ee92570a0953a4690cf5"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/pixel_to_3d_map.py",
+      "git_blob": "b160758c1e2d12cbcff8fadd99427e1c785d7966"
+    },
+    {
+      "path": "ai-storage-assistant/integration_lab/test_e2e_local_bridge.py",
+      "git_blob": "00f462b3b01c00bf66af3587c1c23cfe076956d6"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/README.md",
+      "git_blob": "878baf525e0fccd81791135ac39e9a5540947e73"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/data/dev_synthetic_cabinet/00_raw_images/img_001.jpg",
+      "git_blob": "74fa317a84ea55875076b50c608e4e482f2514ec"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/data/dev_synthetic_cabinet/00_raw_images/img_002.jpg",
+      "git_blob": "d22c46546bc3df47fe9c40e2b21cc162cca716cf"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/data/dev_synthetic_cabinet/00_raw_images/img_003.jpg",
+      "git_blob": "f136d50141ee8b7b32b4bb215697d5a4edc178e4"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/data/dev_synthetic_cabinet/00_raw_images/img_004.jpg",
+      "git_blob": "50cce3301e6f5d591cd733474e03f96d04b6ff3c"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/data/dev_synthetic_cabinet/00_raw_images/img_005.jpg",
+      "git_blob": "302f4307cf84cea1da2e2991916a1654186ced95"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/data/dev_synthetic_cabinet/00_raw_images/img_006.jpg",
+      "git_blob": "6c41793188d56a37633bc463bf39410a330c531b"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/data/dev_synthetic_cabinet/00_raw_images/img_007.jpg",
+      "git_blob": "6a6979b76a43eebec541a8365d975c66a7860175"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/data/dev_synthetic_cabinet/00_raw_images/img_008.jpg",
+      "git_blob": "b9f2075bf81437ff3113e1a145fbea4548b50c3e"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/data/dev_synthetic_cabinet/a4_endpoints_spec.json",
+      "git_blob": "4b044fcf68af1691aff38bc79786782c4fc07f60"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/data/dev_synthetic_cabinet/gt_landmarks.json",
+      "git_blob": "435351454de22bde4c9eaed732d849f04daad1c6"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/docs/A_候选方案评估表与第1周调研报告.docx",
+      "git_blob": "4699e3500e7ed73b2eae23006f7ccd30691be83f"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/docs/A_候选方案评估表与第1周调研报告.md",
+      "git_blob": "f37151e3d045f12a7891e2a72e085c787ba7e4f9"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/logs/corner_3d_check.csv",
+      "git_blob": "b2e82aeccd6ae6fde69dffaa356ee74a5778192c"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/logs/recon_comparison.csv",
+      "git_blob": "587b53730973430f7bc5762844b0e4c42b1b0387"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/logs/recon_run_log.csv",
+      "git_blob": "0f4bfc33e3e53cf5f6b9fbd91ecac322d8724284"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/logs/synthetic_benchmark_summary.csv",
+      "git_blob": "018d16758d6e046a7d7e52a3b09f3d5eff257ecf"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/logs_remote/corner_3d_check.csv",
+      "git_blob": "ca3e91abe1716d52c9e6219ded333a498b899a82"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/logs_remote/recon_comparison.csv",
+      "git_blob": "587b53730973430f7bc5762844b0e4c42b1b0387"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/logs_remote/recon_run_log.csv",
+      "git_blob": "0f4bfc33e3e53cf5f6b9fbd91ecac322d8724284"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_00_synthetic_gt/cloud.json",
+      "git_blob": "9c2e47c98a24c87acdfe9a2be1fe648d265f6b25"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_00_synthetic_gt/cloud.ply",
+      "git_blob": "680416d19004299bc054e38b533db4cabb3bf8d1"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_00_synthetic_gt/cloud_front_x_y.png",
+      "git_blob": "45b11b9407aec9b0b7ed749374cc5df04f01b03d"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_00_synthetic_gt/cloud_side_z_y.png",
+      "git_blob": "8a16a396d5291bbb1374e63bffa0b7d94099d94e"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_00_synthetic_gt/cloud_top_x_z.png",
+      "git_blob": "08101ec1ccf6c1d7b1664c5003a1a8e1f9dded51"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_00_synthetic_gt/corner_check_vis/cabinet_front_top_left_img_001.jpg.png",
+      "git_blob": "1ec62038906abc92295836ea9458c7653232f6d2"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_00_synthetic_gt/corner_check_vis/cabinet_front_top_left_img_002.jpg.png",
+      "git_blob": "83bd5e330fc113c625a4dadf32c2d10b9aba15d3"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_00_synthetic_gt/marker_endpoints_for_role_d.json",
+      "git_blob": "7d180e67a8ed90b2ffcdacdaa53a46aced3e033a"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_00_synthetic_gt/pointmaps.npz",
+      "git_blob": "ea251c8ae88b2a0e894a2aec052e36132f307091"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_00_synthetic_gt/preprocess_meta.json",
+      "git_blob": "fea2cfa22bfb371d61947160a5492052e608c623"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_00_synthetic_gt/run_meta.json",
+      "git_blob": "715c309a4ffef871363dcc208cf920982a0025b5"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_01_vggt_syn4/cloud.json",
+      "git_blob": "c7fe2691ef1e487cbe4c8d527f979c3c4579cbc2"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_01_vggt_syn4/cloud.ply",
+      "git_blob": "fb59959073d5929127e4db2772c28c174d04cd1b"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_01_vggt_syn4/cloud_front_x_y.png",
+      "git_blob": "13fe39473c4f5605f37e3a5eab986b3e591d4cef"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_01_vggt_syn4/cloud_side_z_y.png",
+      "git_blob": "c7d8bacccd89e6bc6900ac1a23d5a229445cd710"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_01_vggt_syn4/cloud_top_x_z.png",
+      "git_blob": "132ef2cf0b4a19ba64ba7a5b71a78f5b6dce360b"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_01_vggt_syn4/corner_check_vis/cabinet_front_top_left_img_001.jpg.png",
+      "git_blob": "ec2480404b9850479894308abb74e1f675dfb280"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_01_vggt_syn4/corner_check_vis/cabinet_front_top_left_img_002.jpg.png",
+      "git_blob": "f4f80ca6da664461d538f1766e54daaabfcbc769"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_01_vggt_syn4/pointmaps.npz",
+      "git_blob": "15b601abebb895f54a334e44d1047e6b18c0ae84"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_01_vggt_syn4/preprocess_meta.json",
+      "git_blob": "fccb4ff38bf104237381060e1a4f9046660f7944"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_01_vggt_syn4/run_meta.json",
+      "git_blob": "8acc20654c4dfab7095d3c02cfc7a047660a3f9a"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_02_vggt_syn8/cloud.json",
+      "git_blob": "668ffd751bafe9f4a8bba1b0b12f9656c6bee99a"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_02_vggt_syn8/cloud.ply",
+      "git_blob": "de60bb1cd792d3735af7be4491d8042c456e9c0a"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_02_vggt_syn8/cloud_front_x_y.png",
+      "git_blob": "7e02d7ce84e27cdf81bb26b83fff9d192a97e20d"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_02_vggt_syn8/cloud_side_z_y.png",
+      "git_blob": "64825e1b91166f178edb96c69b1c4187c7b0769a"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_02_vggt_syn8/cloud_top_x_z.png",
+      "git_blob": "dc1f4a6df16d81e631720c0ed4aafedf08b7d4b7"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_02_vggt_syn8/corner_check_vis/cabinet_front_top_left_img_001.jpg.png",
+      "git_blob": "ec2480404b9850479894308abb74e1f675dfb280"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_02_vggt_syn8/corner_check_vis/cabinet_front_top_left_img_002.jpg.png",
+      "git_blob": "f4f80ca6da664461d538f1766e54daaabfcbc769"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_02_vggt_syn8/marker_endpoints_for_role_d.json",
+      "git_blob": "b5876760db4851abf2d37f52106545becbfa652b"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_02_vggt_syn8/pointmaps.npz",
+      "git_blob": "14f87326d64304b7f6faa01945691ee666358494"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_02_vggt_syn8/preprocess_meta.json",
+      "git_blob": "00ea254ef5fb1f12aca0eb894fab7fef5a0fa048"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_02_vggt_syn8/run_meta.json",
+      "git_blob": "b9c7c8fd20c8ba8996ca169ccc253e3c322721bb"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_03_ma_syn4/cloud.json",
+      "git_blob": "1729f2d38611ad74b5c5270e5f0afd5c89a0a53f"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_03_ma_syn4/cloud.ply",
+      "git_blob": "5ca4c184da0e791fcf2ed9b7246bafd6fbc92568"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_03_ma_syn4/pointmaps.npz",
+      "git_blob": "af6cc56907332134e23e6380fdd1f8b8ab37c6e3"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_03_ma_syn4/preprocess_meta.json",
+      "git_blob": "fccb4ff38bf104237381060e1a4f9046660f7944"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_03_ma_syn4/run_meta.json",
+      "git_blob": "383d20f7091751d468658b3b892866cafacf4081"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_04_ma_syn8/cloud.json",
+      "git_blob": "ef83c165bc0cc8e4e6db918af6a41a9d507b9235"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_04_ma_syn8/cloud.ply",
+      "git_blob": "33ffa20f81301821edfd7156fd2b9566bbbc9dd9"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_04_ma_syn8/cloud_front_x_y.png",
+      "git_blob": "845da78d026799bd8c9a47534dc56aac624a4d4d"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_04_ma_syn8/cloud_side_z_y.png",
+      "git_blob": "0d60c17ff44d13bd88243ebeea7f26d275333fc8"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_04_ma_syn8/cloud_top_x_z.png",
+      "git_blob": "967304b4904a32a3ccb092a41a8ebf42437b9ec9"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_04_ma_syn8/pointmaps.npz",
+      "git_blob": "86b866c50e228dfd1756766018b5d4652dccba53"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_04_ma_syn8/preprocess_meta.json",
+      "git_blob": "00ea254ef5fb1f12aca0eb894fab7fef5a0fa048"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_04_ma_syn8/run_meta.json",
+      "git_blob": "b11bf1a1e58328c96e567249e189ebdbfbf6dae2"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_05_da3base_syn4/cloud.json",
+      "git_blob": "b678c493018775949732de8a78d7c3a2155654bd"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_05_da3base_syn4/cloud.ply",
+      "git_blob": "6f254f0ccbf08d827ceeae5dc4459a9e27e3889b"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_05_da3base_syn4/da3_cameras.npz",
+      "git_blob": "e4560c5503fc328ffef2ace8031d4cdaab57fce2"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_05_da3base_syn4/pointmaps.npz",
+      "git_blob": "1451e7ce132b56afd40c93798af589ebc81fd74b"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_05_da3base_syn4/preprocess_meta.json",
+      "git_blob": "4f6cbbe6fca6cb3a6cd1ec65ef8ac37cd2de205b"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_05_da3base_syn4/run_meta.json",
+      "git_blob": "de95f217cf9baba806539e8334787b20f63f0a2d"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_06_da3base_syn8/cloud.json",
+      "git_blob": "f631dfc36743b812157ecefc9de0b5f393ab51f8"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_06_da3base_syn8/cloud.ply",
+      "git_blob": "638811d87695f27d9df59fd78c6ae74989abaaa1"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_06_da3base_syn8/cloud_front_x_y.png",
+      "git_blob": "23a379e198180ac3ceb84a2befb1696e4acd9c3d"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_06_da3base_syn8/cloud_side_z_y.png",
+      "git_blob": "454f5710916ffd974afd567598bd19ea0468ffd8"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_06_da3base_syn8/cloud_top_x_z.png",
+      "git_blob": "70922c01cfac1d713245cbc71a1fa22e368b13b0"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_06_da3base_syn8/da3_cameras.npz",
+      "git_blob": "02f30114a18397893f6e99f3bc8c4722cd9a81ab"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_06_da3base_syn8/pointmaps.npz",
+      "git_blob": "ae0069d0e9936ba3bb53ce2396543df5640ce2c2"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_06_da3base_syn8/preprocess_meta.json",
+      "git_blob": "c4579c313a70f8cb766a264e3e900a38233c9db1"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_06_da3base_syn8/run_meta.json",
+      "git_blob": "63b6405524cc77eb6e8a019d85620669f989faea"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_07_da3large_syn4/cloud.json",
+      "git_blob": "028a41e56b15223a59e5f6eb488fc269b8329edf"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_07_da3large_syn4/cloud.ply",
+      "git_blob": "c2b6872a75bdaa12c20ae0d25928d8a1a7d0b128"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_07_da3large_syn4/da3_cameras.npz",
+      "git_blob": "c45f9622100872f54025ec8c26de7970aedbe50f"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_07_da3large_syn4/pointmaps.npz",
+      "git_blob": "538c066d482ab82a237dd7b23360ebab599952bd"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_07_da3large_syn4/preprocess_meta.json",
+      "git_blob": "4f6cbbe6fca6cb3a6cd1ec65ef8ac37cd2de205b"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_07_da3large_syn4/run_meta.json",
+      "git_blob": "6eab494a2594bd0d7927c0b1d5675167c2eafae9"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_08_da3large_syn8/cloud.json",
+      "git_blob": "fe84cc8ef15175681a238433863229ecf47fa148"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_08_da3large_syn8/cloud.ply",
+      "git_blob": "20beeba13b51ccfb384d1a46d673eacc7ddbbaa7"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_08_da3large_syn8/cloud_front_x_y.png",
+      "git_blob": "3771babf0f4f91b90e882c5563d694bf7b74b15a"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_08_da3large_syn8/cloud_side_z_y.png",
+      "git_blob": "77a6b82384e11490b50b55420c14245def27d763"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_08_da3large_syn8/cloud_top_x_z.png",
+      "git_blob": "01e012b58c2ff384835dc12b45f446366ff3ba36"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_08_da3large_syn8/da3_cameras.npz",
+      "git_blob": "ba49d46e7d8304b2d1af7899e89fc17aa439f845"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_08_da3large_syn8/pointmaps.npz",
+      "git_blob": "81428dca32a5f6455a8b94e3068d4ce8703a9c49"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_08_da3large_syn8/preprocess_meta.json",
+      "git_blob": "c4579c313a70f8cb766a264e3e900a38233c9db1"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/A_run_08_da3large_syn8/run_meta.json",
+      "git_blob": "9d5c123d18c5d08783afb6a9cf91c083b558d451"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/outputs/comparison_4models_8views.png",
+      "git_blob": "1bac8da1315e216bee5b4797ebac466b329e813a"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/scripts/check_4090d_env.sh",
+      "git_blob": "c3dc322daf43c76e54d7716ad5de822c180badf5"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/scripts/common_io.py",
+      "git_blob": "bacc36adf5a52768bc86fcc398f0f245d232b57f"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/scripts/gen_synthetic_dev_pack.py",
+      "git_blob": "58f6ea5423fa78d69168b9acead37e6232491c08"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/scripts/pixel_to_3d_check.py",
+      "git_blob": "5172e4bcb9e17e2ca3f1bbf356a7b2987b110fc3"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/scripts/run_da3_full.py",
+      "git_blob": "4a1b07484c7a640a0b021596f707340732b027b1"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/scripts/run_mapanything_full.py",
+      "git_blob": "cfb9e37588b580b4d83db6ab658d4e4ac4c48a26"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/scripts/run_vggt_full.py",
+      "git_blob": "ee6a571db50f6e087fc9a007f5af8806d8b06eea"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/scripts/setup_4090d_envs.sh",
+      "git_blob": "51b29a4da07251d07d308baad97623982b0706e2"
+    },
+    {
+      "path": "ai-storage-assistant/role_a_recon/scripts/summarize_comparison.py",
+      "git_blob": "b987a0124557ec184391a1f02354703606e02dda"
+    },
+    {
+      "path": "ai-storage-assistant/role_d_scale_calib/cad/MARS_SteppedBlock_120x80x75.stl",
+      "git_blob": "c792adb829a7545c8f7963f968d96447f9bf7d76"
+    },
+    {
+      "path": "ai-storage-assistant/role_d_scale_calib/cad/MARS_TriScale_120x95x75.stl",
+      "git_blob": "db4bcbbbb0702df17e42ed786d642b92b391c271"
+    },
+    {
+      "path": "ai-storage-assistant/role_d_scale_calib/docs/D_尺度标定物深度调研与最优方案设计.docx",
+      "git_blob": "e70605ca7ca33746861f7ca1afb854ff552b6a89"
+    },
+    {
+      "path": "ai-storage-assistant/role_d_scale_calib/docs/D_尺度标定物深度调研与最优方案设计.md",
+      "git_blob": "f13b49c1e927d7a24216310f02125c37f7cde00b"
+    },
+    {
+      "path": "ai-storage-assistant/role_d_scale_calib/docs/D_标定物方案草图与尺寸图.png",
+      "git_blob": "069743d2c0e6c5ce8d78f0b8351b7ddc86fc5899"
+    },
+    {
+      "path": "ai-storage-assistant/role_d_scale_calib/docs/sample_vggt8_scale_check.json",
+      "git_blob": "267a682b7bc97f8eebfc65cf20f15893b81535cc"
+    },
+    {
+      "path": "ai-storage-assistant/role_d_scale_calib/scripts/compute_scale_and_error.py",
+      "git_blob": "f28bae7586131ed071a79ce75908b89f5a17f5d9"
+    },
+    {
+      "path": "ai-storage-assistant/role_d_scale_calib/scripts/generate_calibration_stl_and_blueprint.py",
+      "git_blob": "195646c0ef58339a59c78e32081d8acf2a523dae"
+    },
+    {
+      "path": "ai-storage-assistant/scripts/dev.ps1",
+      "git_blob": "24fea5fa8023f4e7bc45c4703478611e952ffc0b"
+    },
+    {
+      "path": "ai-storage-assistant/shared/openapi.json",
+      "git_blob": "4c12acc9b1e9b438a9e7014cb578f358c0f101be"
+    },
+    {
+      "path": "mars-platform/README.md",
+      "git_blob": "e2f7f8974812df4811fd0da04d674e47d798cbdf"
+    },
+    {
+      "path": "mars-platform/backend/__init__.py",
+      "git_blob": "8cf644d3282c58ca9a6c1d00564c8135bfb1b095"
+    },
+    {
+      "path": "mars-platform/backend/main.py",
+      "git_blob": "eea93f56621c99ccbf64d234aec34be0448ac895"
+    },
+    {
+      "path": "mars-platform/backend/storage.py",
+      "git_blob": "759984faae4f28647feb3386d7a6fb5c14259e5b"
+    },
+    {
+      "path": "mars-platform/docs/MARS项目完整技术与工程交接文档（2026-12-14）.md",
+      "git_blob": "a70022425d7b1187491a2d416abcd768d246cb9b"
+    },
+    {
+      "path": "mars-platform/docs/scene_real_v1_gt_template.json",
+      "git_blob": "1bbd5098f4a3cb4359669767ffdf1d7ecdfa26b5"
+    },
+    {
+      "path": "mars-platform/frontend/app.js",
+      "git_blob": "c3beadd78038e5db7b1d5e9a73ba31be6427f8e6"
+    },
+    {
+      "path": "mars-platform/frontend/index.html",
+      "git_blob": "491db02f17e101402298133cda0c94fb66264614"
+    },
+    {
+      "path": "mars-platform/frontend/styles.css",
+      "git_blob": "24e9342a6d74ac19a77d901051f3550fe6733e7f"
+    },
+    {
+      "path": "mars-platform/frontend/vendor/three/OrbitControls.js",
+      "git_blob": "ca690bfa0acc298d2379514e097caa4b97f07f54"
+    },
+    {
+      "path": "mars-platform/frontend/vendor/three/three.core.js",
+      "git_blob": "0ee9b6d588348c3177b91d6093cfe8b167778db8"
+    },
+    {
+      "path": "mars-platform/frontend/vendor/three/three.module.js",
+      "git_blob": "4dc5bcedc5dc72dabb37a3da0a98bbaa05321a8a"
+    },
+    {
+      "path": "mars-platform/mars_core/__init__.py",
+      "git_blob": "f9f6fac3efd3f93bddea1413798f4f0959f61337"
+    },
+    {
+      "path": "mars-platform/mars_core/ingest_real_scene.py",
+      "git_blob": "dd7d448c7214230eebaf90af49632fc650fe9265"
+    },
+    {
+      "path": "mars-platform/mars_core/pipeline.py",
+      "git_blob": "7e1215a3f750c224ff1915956da29860da8cbead"
+    },
+    {
+      "path": "mars-platform/mars_core/schemas.py",
+      "git_blob": "84c20769cdddcb7c6d65c8f63e43a833f9e351a8"
+    },
+    {
+      "path": "mars-platform/mars_core/stage_a_recon.py",
+      "git_blob": "1c4506bbf53e48809e714a90b7aaa7dc7088f671"
+    },
+    {
+      "path": "mars-platform/mars_core/stage_b_segment.py",
+      "git_blob": "975bc467539683a6ff3e30e3f520a27287db8401"
+    },
+    {
+      "path": "mars-platform/mars_core/stage_c_vlm.py",
+      "git_blob": "1b81c17290a43607ab60577bab0771ad7088823a"
+    },
+    {
+      "path": "mars-platform/mars_core/stage_d_calibrate.py",
+      "git_blob": "f88092c7b20eede8389abfd221c0eb114e27b77a"
+    },
+    {
+      "path": "mars-platform/mars_core/stage_geom_l2_l25.py",
+      "git_blob": "31c1ec31395d78223fa95a187cdae8deedf74516"
+    },
+    {
+      "path": "mars-platform/mars_core/stage_planner.py",
+      "git_blob": "38f7b376c16a1745b5d1f0a3eaa7a23e4124ced0"
+    },
+    {
+      "path": "mars-platform/mars_core/stage_rules.py",
+      "git_blob": "1a03f67a1f2934d63b3ea57efca57aa3b4e270d3"
+    },
+    {
+      "path": "mars-platform/pyproject.toml",
+      "git_blob": "bae05b0d375d51f5295e4680f9416079dc14c531"
+    },
+    {
+      "path": "mars-platform/tests/test_mars_platform.py",
+      "git_blob": "63930a7d013e4699b22f1eebaabb3d1699b5e47f"
+    },
+    {
+      "path": "mars-tidybot-research/README.md",
+      "git_blob": "e81521e7f00c38aadc9683da3601bf799e903f81"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/01_TidyBot调研报告.md",
+      "git_blob": "4f36a0ccd9b372715d47804a947eac93281ff432"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/02_证据清单.md",
+      "git_blob": "15eef2dd39877c9557d82251e83357d9d3e8f6ac"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/03_最小验证材料.md",
+      "git_blob": "418fd8b31ae541fb3219ad6b40451abb6d3c1cd3"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/04_一页结论.md",
+      "git_blob": "a0a3919338287014faa89eb7ec2c185c82b8b50c"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/05_结合立项书的MARS对齐与落地对接方案.md",
+      "git_blob": "858812a43718062c173d50a2a03d59f1e9ee7c1a"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/06_现有原型仓库与TidyBot能力精准落地方案.md",
+      "git_blob": "31c706e986752bf47e394521347868fc0fc93efc"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/MARS_TidyBot调研与原型落地汇报.docx",
+      "git_blob": "1982a4b92b51b5ea981c064819cadfc377370e79"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/MARS今晚组会一站式总览（2026-12-02）.docx",
+      "git_blob": "79d36ca68c4aa5c99dd6baf323f7481a6254962a"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/MARS全链路大范围实测与跨模块排雷报告（2026-12-13）.docx",
+      "git_blob": "cde8f3c924d50ee55987c70eb04fd842575ee280"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/MARS组会与全组端到端联调推进方案（2026-12-13）.docx",
+      "git_blob": "7c261f5f7856b7a62c3eaf7a4ef4a7f47dd1d7c9"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/MARS组会材料_发给组员（2026-12-02）.docx",
+      "git_blob": "43766ad6b8be3133866b1a04a6b447722dfcd7c0"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/MARS组会材料_负责人主持用（2026-12-02）.docx",
+      "git_blob": "f1488b7d964d405c6caadeb63fab1a04ba3e9dc7"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/MARS项目全流程技术演进与模块深度重构全景汇总.md",
+      "git_blob": "f2c076d76e77a4352fb9330cf977898ae47dd404"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/MARS项目周报_20261130-20261206.docx",
+      "git_blob": "2fca8021235a6dc649ab2980522e37efc5cccc2a"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/MARS项目周报_20261130-20261206.md",
+      "git_blob": "7890b42b4cd781b807ae8ec21afbdcfa4a992922"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/MARS项目周报_20261207-20261213.docx",
+      "git_blob": "8fec1f71c056cf5ddd8cda85a906772751f156d9"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/MARS项目周报_20261207-20261213_完整新版.docx",
+      "git_blob": "aab3e262d2c778ecc90c4defab56b326e670881a"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/MARS项目完整技术与工程交接文档（2026-12-14）.docx",
+      "git_blob": "0a6f03245bf5781600be7afee7b9a0a7f960ef67"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/TidyBot可直接迁移模块与算法精简清单.md",
+      "git_blob": "b95ca789640e397662bd5472b5fff34586a6444a"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/下周任务详细安排（减负白话版）.md",
+      "git_blob": "252fe2e1fccd933d018453b7827b512cab8f1829"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/今晚组会控场手稿_负责人专用（2026-12-02）.docx",
+      "git_blob": "ad55f3c04935a39e7405d07b8fba02df7ee69a71"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/今晚组会控场手稿_负责人专用（2026-12-02）.md",
+      "git_blob": "afd136e5dddf22a56be976bf606c9e0f105613dd"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/今晚组会阅读版_发给全组同学（2026-12-02）.docx",
+      "git_blob": "70c4f3b30bb973c2d9b5c85b49c23eb6e8bf11c9"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/今晚组会阅读版_发给全组同学（2026-12-02）.md",
+      "git_blob": "4a2c5a39372403b951b90de451e138dfed0767c0"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/视觉攻坚任务具体要求（12月2日-12月9日）.docx",
+      "git_blob": "16d3a5d9e0aff40540b7364702f99cae607208ce"
+    },
+    {
+      "path": "mars-tidybot-research/deliverables/视觉攻坚任务具体要求（12月2日-12月9日）.md",
+      "git_blob": "6f6de9287a25a6a6914396aa93cd4367d8c9c781"
+    },
+    {
+      "path": "mars-tidybot-research/verification/build_benchmark_summary_20261213_docx.py",
+      "git_blob": "ba47e46d3b41fc964ae07f191f4797e3a3e61bb9"
+    },
+    {
+      "path": "mars-tidybot-research/verification/build_briefing_docx.py",
+      "git_blob": "e98f51d5e466ec966663abe54d7eb87d873e0492"
+    },
+    {
+      "path": "mars-tidybot-research/verification/build_handoff_20261214_docx.py",
+      "git_blob": "67b60eb2616532871989a9133a8e56f3e0e121f3"
+    },
+    {
+      "path": "mars-tidybot-research/verification/build_meeting_integration_plan_docx.py",
+      "git_blob": "713df5e01c418eb2fac6facf72a80442f2e14ad1"
+    },
+    {
+      "path": "mars-tidybot-research/verification/build_tonight_meeting_allinone_docx.py",
+      "git_blob": "a30d496e6b5c41182d3fe6da2de9b135ad9536a0"
+    },
+    {
+      "path": "mars-tidybot-research/verification/build_tonight_meeting_split_docx.py",
+      "git_blob": "0f2c64169dea6f63b2b77310aa8530261ab15dae"
+    },
+    {
+      "path": "mars-tidybot-research/verification/build_week2_report_docx.py",
+      "git_blob": "1235f5387b9efb30593204740e51c6dc6b0a0244"
+    },
+    {
+      "path": "mars-tidybot-research/verification/build_week2_report_v2_docx.py",
+      "git_blob": "1a36d0470c96586fdb738d92f7f917fbb50b4085"
+    },
+    {
+      "path": "mars-tidybot-research/verification/build_weekly_docx.py",
+      "git_blob": "1719af002b1308b0e97abec2778c991e0ce8fbe3"
+    },
+    {
+      "path": "mars-tidybot-research/verification/logs/mars_self_constructed_demo_log.txt",
+      "git_blob": "80f72a21fd757dc388e42fe09b9a1eeaa34d7c51"
+    },
+    {
+      "path": "mars-tidybot-research/verification/logs/official_attempts_log.txt",
+      "git_blob": "eef784bc4164f20a388e979d4740d1f7368f4b1f"
+    },
+    {
+      "path": "mars-tidybot-research/verification/logs/official_cache_benchmark_log.txt",
+      "git_blob": "f29a29a54860eac8073aa49c90c974e25830b77d"
+    },
+    {
+      "path": "mars-tidybot-research/verification/mars_rule_grounding_demo.py",
+      "git_blob": "582be118f3e140348260b631feeeb881017cecb4"
+    },
+    {
+      "path": "mars-tidybot-research/verification/meeting_figs_20261202/fig2_vggt_crosshair_vs_da3base_fail.png",
+      "git_blob": "783ee444b625412cc745e63b7227ed96a9d0a2d5"
+    },
+    {
+      "path": "mars-tidybot-research/verification/meeting_figs_20261202/fig4_3d_model_anything_preview.png",
+      "git_blob": "511dc08684e55c66a3e18490ac231173e16ba6ff"
+    },
+    {
+      "path": "mars-tidybot-research/verification/report_figs_20261213/dec02_d_image1.png",
+      "git_blob": "b67e87eb95a28cbedfdf72a17334fc72d004256a"
+    },
+    {
+      "path": "mars-tidybot-research/verification/report_figs_20261213/dec02_d_image2.png",
+      "git_blob": "155956b24841d09065f691d0fba12554ec2c610f"
+    },
+    {
+      "path": "mars-tidybot-research/verification/report_figs_20261213/dec13_1_image1.png",
+      "git_blob": "10fd3a334d0d1c20c8022db3c7395247acd8d444"
+    },
+    {
+      "path": "mars-tidybot-research/verification/report_figs_20261213/dec13_1_image2.png",
+      "git_blob": "b700703c9c99d23a930ceceeb17b41ecb42a1d3d"
+    },
+    {
+      "path": "mars-tidybot-research/verification/report_figs_20261213/dec13_1_image3.png",
+      "git_blob": "46d55690d7f09575c999e35bd17d96fb77957b9a"
+    },
+    {
+      "path": "mars-tidybot-research/verification/report_figs_20261213/dec13_1_image4.png",
+      "git_blob": "504b3263f3d00388272d649ec94319a3f1224e81"
+    },
+    {
+      "path": "mars-tidybot-research/verification/report_figs_20261213/dec13_1_media",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "mars-tidybot-research/verification/report_figs_20261213/dec13_4_image1.jpg",
+      "git_blob": "7302527fcdad43cc0067bfddaaf7e654f5ffac2c"
+    },
+    {
+      "path": "mars-tidybot-research/verification/report_figs_20261213/dec13_4_image2.jpg",
+      "git_blob": "e70f76322a6341c5754bb7c206848a46a0fa7783"
+    },
+    {
+      "path": "mars-tidybot-research/verification/report_figs_20261213/dec13_4_image3.jpg",
+      "git_blob": "d36ee5063826b1613eb25054ef215781d669ae9f"
+    },
+    {
+      "path": "mars-tidybot-research/verification/report_figs_20261213/fig_colab_benchmark_20261213.png",
+      "git_blob": "844c30aaf7a77bd6cd43bfc1d38f8280d8902e33"
+    },
+    {
+      "path": "mars-tidybot-research/verification/report_figs_20261213/fig_mars_mobile_pair.png",
+      "git_blob": "d83f0f600dcaa4832ee58ce6c64789ba13da7740"
+    },
+    {
+      "path": "mars-tidybot-research/verification/verify_benchmark_cache.py",
+      "git_blob": "1f8a3f974f43682ad58852522c0067346003304d"
+    },
+    {
+      "path": "reviews/MARS-review-20261214/MARS-review.html",
+      "git_blob": "925b12adb332aee36d5c02c9970258c55f0443f6"
+    },
+    {
+      "path": "reviews/MARS-review-20261214/MARS-review.md",
+      "git_blob": "c13139697ce596a674d9ae50a00e053a2aa90190"
+    },
+    {
+      "path": "reviews/MARS-review-20261214/observations.json",
+      "git_blob": "e1e3039ef0124af74b0a356fd501524a522fcd00"
+    },
+    {
+      "path": "reviews/MARS-review-20261214/review_probes.py",
+      "git_blob": "e1b6819774363b92ce4d2f0278b09a9b6da67cc3"
+    }
+  ]
+}

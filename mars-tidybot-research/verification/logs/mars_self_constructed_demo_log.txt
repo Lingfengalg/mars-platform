@@ -1,0 +1,131 @@
+=== 1. TidyBot 原生规则 Schema 投影（用于对照其表达能力边界） ===
+{
+  "schema_source": "TidyBot server/summarization.ipynb -> preferences/*.yml",
+  "categories": [
+    "路由器",
+    "工具盒",
+    "耳机"
+  ],
+  "placements": {
+    "路由器": "desk",
+    "工具盒": "desk",
+    "耳机": "desk"
+  },
+  "primitives": {
+    "路由器": "place",
+    "工具盒": "place",
+    "耳机": "place"
+  },
+  "lost_information": [
+    "路由器不可移动 (movable=False)",
+    "耳机高频使用 -> 优先前排易取区域",
+    "工具盒常开 -> 顶部需预留开盖净空且禁止上方堆叠",
+    "三维尺寸、桌面边界、碰撞与先搬动顺序"
+  ]
+}
+
+=== 2. MARS 结构化规则解析结果 ===
+[
+  {
+    "rule_id": "R1",
+    "object_id": "obj_router",
+    "constraint_type": "IMMOBILE",
+    "hardness": "HARD",
+    "source": "USER_CONFIRMED",
+    "params": {
+      "lock_pose": true
+    },
+    "raw_utterance": "路由器不要动"
+  },
+  {
+    "rule_id": "R2",
+    "object_id": "obj_headphones",
+    "constraint_type": "ACCESS_ZONE",
+    "hardness": "SOFT",
+    "source": "USER_CONFIRMED",
+    "params": {
+      "preferred_y_range": [
+        0.05,
+        0.25
+      ],
+      "weight": 0.9
+    },
+    "raw_utterance": "耳机每天使用"
+  },
+  {
+    "rule_id": "R3",
+    "object_id": "obj_toolbox",
+    "constraint_type": "CLEARANCE_ABOVE",
+    "hardness": "HARD",
+    "source": "USER_CONFIRMED",
+    "params": {
+      "min_clearance_z": 0.22,
+      "allow_stack_on_top": false
+    },
+    "raw_utterance": "盒盖要能打开，工具盒上方留空"
+  },
+  {
+    "rule_id": "R4",
+    "object_id": "obj_headphones",
+    "constraint_type": "PLACE_ON",
+    "hardness": "SOFT",
+    "source": "LLM_DRAFT",
+    "params": {
+      "target_support_id": "obj_toolbox"
+    },
+    "raw_utterance": "把耳机放到工具盒上面更省空间"
+  }
+]
+
+=== 3. 冲突检测与用户确认界面输出 ===
+[
+  {
+    "conflict_id": "C1",
+    "type": "PREFERENCE_VS_FUNCTIONAL_CLEARANCE",
+    "rule_a": {
+      "rule_id": "R4",
+      "hardness": "SOFT",
+      "source": "LLM_DRAFT",
+      "desc": "把耳机放到工具盒上面更省空间"
+    },
+    "rule_b": {
+      "rule_id": "R3",
+      "hardness": "HARD",
+      "source": "USER_CONFIRMED",
+      "desc": "盒盖要能打开，工具盒上方留空"
+    },
+    "explanation": "不能将 耳机 放在 工具盒 上方，否则违反“盒盖要能打开，工具盒上方留空”（需预留 0.22m 开盖净空）。",
+    "ui_options": [
+      "保留硬约束 R3（工具盒上方留空），拒绝/降级 R4，将耳机改放到桌面高频前排区",
+      "若确需临时叠放，将 R4 降级为可中断暂放（开盒前提示用户先移开耳机）"
+    ]
+  }
+]
+
+=== 4. 冲突消解后的可执行布局与搬动步骤 ===
+{
+  "desk_bounds_xy": [
+    1.2,
+    0.6
+  ],
+  "target_poses": {
+    "obj_router": [
+      0.98,
+      0.46
+    ],
+    "obj_toolbox": [
+      0.35,
+      0.42
+    ],
+    "obj_headphones": [
+      0.35,
+      0.14
+    ]
+  },
+  "steps": [
+    "步骤 1：先将 [耳机] 从后排 (0.38, 0.42) 拿起（或暂放前排空位），腾出后排位置。",
+    "步骤 2：将 [工具盒] 从前排 (0.35, 0.18) 移至后排 (0.35, 0.42)（上方预留 >=0.22m 开盖净空，不叠放任何物品）。",
+    "步骤 3：将 [耳机] 放置到前排易取区 (0.35, 0.14)。",
+    "保持不变：[路由器] 位于 (0.98, 0.46)（用户硬约束：固定不移动）。"
+  ]
+}

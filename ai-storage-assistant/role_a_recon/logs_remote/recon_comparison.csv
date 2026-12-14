@@ -1,0 +1,11 @@
+candidate,input_set,num_views,key_params,elapsed_sec,peak_vram_gb,missing_surfaces,corner_3d_dist_pct,plane_resid_pct,failure_cases,conclusion
+VGGT-1B,scene_v1,4,"mode=crop (518x518)",,,,,,,待实测
+VGGT-1B,scene_v1,6,"mode=crop (518x518)",,,,,,,待实测
+VGGT-1B,scene_v1,8,"mode=crop (518x518)",,,,,,,待实测
+DepthAnything3 (DA3-Large),scene_v1,4,"default (Apache 2.0)",,,,,,,待实测
+DepthAnything3 (DA3-Large),scene_v1,6,"default (Apache 2.0)",,,,,,,待实测
+DepthAnything3 (DA3-Large),scene_v1,8,"default (Apache 2.0)",,,,,,,待实测
+MapAnything (apache),scene_v1,4,"memory_efficient=True, metric_est_m",,,,,,,待实测
+MapAnything (apache),scene_v1,6,"memory_efficient=True, metric_est_m",,,,,,,待实测
+MapAnything (apache),scene_v1,8,"memory_efficient=True, metric_est_m",,,,,,,待实测
+COLMAP 4.0 (GLOMAP),scene_v1,6,"default SfM+MVS (optional baseline)",,,,,,,可选对照

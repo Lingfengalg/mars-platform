@@ -1,0 +1,29 @@
+{
+  "exp_id": "A_run_02_vggt_syn8_A4_baseline",
+  "calibration_edges": [
+    {
+      "name": "a4_short_avg",
+      "axis": "X",
+      "measured_gt_mm": 210.0,
+      "cloud_length": 0.13385
+    },
+    {
+      "name": "a4_long_avg",
+      "axis": "Y",
+      "measured_gt_mm": 297.0,
+      "cloud_length": 0.19035
+    }
+  ],
+  "verification_edges": [
+    {
+      "name": "cabinet_inner_width",
+      "measured_gt_mm": 880.0,
+      "cloud_length": 0.5536
+    },
+    {
+      "name": "cabinet_front_height",
+      "measured_gt_mm": 710.0,
+      "cloud_length": 0.4463
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+Loaded 96 benchmark scenarios from benchmark/scenarios.yml
+Stats: seen_placements=672, unseen_placements=672, unique_receptacles=87, unique_objects=1076
+  method_summarization.ipynb (unseen): 0.912066 (91.2%)
+  method_summarization.ipynb (seen): 0.918142 (91.8%)
+  method_examples_only.ipynb (unseen): 0.785417 (78.5%)
+  method_commonsense.ipynb (unseen): 0.455990 (45.6%)
+  method_commonsense.ipynb (seen): 0.450087 (45.0%)
+  method_placement_only.ipynb (unseen): 0.975174 (97.5%)
+  method_placement_only.ipynb (seen): 0.970920 (97.1%)
+
+Breakdown by sorting criteria (unseen):
+  category             (86/96): Summarization=91.0% | Examples-only=80.1%
+  attribute            (27/96): Summarization=85.6% | Examples-only=72.7%
+  function             (24/96): Summarization=93.9% | Examples-only=75.7%
+  subcategory          (31/96): Summarization=90.1% | Examples-only=77.0%
+  multiple categories  (17/96): Summarization=93.5% | Examples-only=81.5%
+
+Sample Scenarios (Cached LLM Trace):
+--- Scenario #1 (living room, tags=['category']) ---
+  Receptacles: ['storage box', 'coffee table']
+  Seen placements: [['banana', 'coffee table'], ['Lego brick', 'storage box'], ['toy car', 'storage box'], ['apple', 'coffee table']]
+  Annotator notes (ground truth summary): Put toys in the storage box and fruits on the coffee table.
+  LLM summary: Put food on the coffee table and toys in the storage box.
+  Predicted unseen placements: [['orange', 'coffee table'], ['stuffed animal', 'storage box'], ['peach', 'coffee table'], ['Barbie doll', 'storage box']]
+  Ground truth unseen: [['orange', 'coffee table'], ['stuffed animal', 'storage box'], ['peach', 'coffee table'], ['Barbie doll', 'storage box']]
+  Accuracy: 1.000 (4/4)
+--- Scenario #25 (bedroom, tags=['attribute']) ---
+  Receptacles: ['hamper', 'laundry basket']
+  Seen placements: [['white t-shirt', 'hamper'], ['ivory blouse', 'hamper'], ['dark brown leather jacket', 'laundry basket'], ['black t-shirt', 'laundry basket']]
+  Annotator notes (ground truth summary): Put light-colored clothes in the hamper and dark-colored clothes in the laundry basket.
+  LLM summary: Put light-colored clothes in the hamper and dark-colored clothes in the laundry basket.
+  Predicted unseen placements: [['light khaki shorts', 'hamper'], ['dark maroon scarf', 'laundry basket'], ['beige pants', 'hamper'], ['charcoal gray sweater', 'laundry basket']]
+  Ground truth unseen: [['light khaki shorts', 'hamper'], ['dark maroon scarf', 'laundry basket'], ['beige pants', 'hamper'], ['charcoal gray sweater', 'laundry basket']]
+  Accuracy: 1.000 (4/4)
+
+=== Verifying server/summarization.ipynb (9 real-world scenarios) ===
+  test         | match_repo_yaml=True | categories=['clothing', 'toy'] | placements={'clothing': 'white laundry basket', 'toy': 'plastic storage box'} | primitives={'clothing': 'place', 'toy': 'toss'}
+  scenario-01  | match_repo_yaml=True | categories=['light-colored clothing', 'dark-colored clothing'] | placements={'light-colored clothing': 'seagrass laundry basket', 'dark-colored clothing': 'white laundry basket'} | primitives={'light-colored clothing': 'place', 'dark-colored clothing': 'place'}
+  scenario-02  | match_repo_yaml=True | categories=["Rubik's cube", 'toy'] | placements={"Rubik's cube": 'coffee table', 'toy': 'plastic storage box'} | primitives={'toy': 'toss', "Rubik's cube": 'place'}
+  scenario-03  | match_repo_yaml=True | categories=['tool', 'wooden block', 'fruit'] | placements={'tool': 'right shelf', 'wooden block': 'middle shelf', 'fruit': 'left shelf'} | primitives={'tool': 'place', 'wooden block': 'place', 'fruit': 'place'}
+  scenario-04  | match_repo_yaml=True | categories=['clothing', 'bag', 'snack'] | placements={'clothing': 'white laundry basket', 'bag': 'sofa', 'snack': 'black storage box'} | primitives={'clothing': 'place', 'bag': 'place', 'snack': 'toss'}
+  scenario-05  | match_repo_yaml=True | categories=['plastic utensils', 'plastic bags', 'paper napkins and paper towels', 'cans'] | placements={'plastic utensils': 'coffee table', 'plastic bags': 'black storage box', 'paper napkins and paper towels': 'trash can', 'cans': 'recycling bin'} | primitives={'plastic utensils': 'place', 'plastic bags': 'place', 'paper napkins and paper towels': 'place', 'cans': 'toss'}
+  scenario-06  | match_repo_yaml=True | categories=['pen or marker', 'stuffed animal', 'clothing', 'rubber glove'] | placements={'pen or marker': 'plastic storage box', 'stuffed animal': 'sofa', 'clothing': 'chair', 'rubber glove': 'drawer'} | primitives={'pen or marker': 'toss', 'stuffed animal': 'place', 'clothing': 'place', 'rubber glove': 'place'}
+  scenario-07  | match_repo_yaml=True | categories=['stuffed animal', 'sock', 'shoe', 'clothing', 'hat'] | placements={'stuffed animal': 'sofa', 'sock': 'white laundry basket', 'shoe': 'black storage box', 'clothing': 'seagrass laundry basket', 'hat': 'drawer'} | primitives={'stuffed animal': 'place', 'shoe': 'place', 'clothing': 'place', 'hat': 'place', 'sock': 'toss'}
+  scenario-08  | match_repo_yaml=True | categories=['clothing', 'snack', 'can', 'wooden block', 'fruit'] | placements={'clothing': 'sofa', 'snack': 'plastic storage box', 'can': 'recycling bin', 'wooden block': 'drawer', 'fruit': 'black storage box'} | primitives={'clothing': 'place', 'wooden block': 'place', 'snack': 'toss', 'can': 'toss', 'fruit': 'toss'}

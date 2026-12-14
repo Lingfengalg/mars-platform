@@ -1,0 +1,1943 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AI 收纳辅助系统 · 开发 API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/scene": {
+      "get": {
+        "summary": "Read Scene",
+        "operationId": "read_scene_api_scene_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scene"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/scenes": {
+      "get": {
+        "summary": "List Scenes",
+        "operationId": "list_scenes_api_scenes_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SceneLibrary"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Scene",
+        "description": "Create a new inactive library scene by copying the active inventory.",
+        "operationId": "create_scene_api_scenes_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StructureRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateSceneResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/scenes/activate": {
+      "post": {
+        "summary": "Activate Scene",
+        "operationId": "activate_scene_api_scenes_activate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActivateSceneRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scene"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plans": {
+      "post": {
+        "summary": "Create Plan",
+        "operationId": "create_plan_api_plans_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/items": {
+      "post": {
+        "summary": "Create Item",
+        "operationId": "create_item_api_items_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateItemRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scene"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/items/{item_id}/attributes": {
+      "patch": {
+        "summary": "Update Item Attributes",
+        "operationId": "update_item_attributes_api_items__item_id__attributes_patch",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateItemAttributesRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scene"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rules/infer-draft": {
+      "post": {
+        "summary": "Create Rules Draft",
+        "operationId": "create_rules_draft_api_rules_infer_draft_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RuleDraftRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RuleDraftResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rules/confirm": {
+      "post": {
+        "summary": "Confirm Rules",
+        "operationId": "confirm_rules_api_rules_confirm_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmRulesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scene"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/perception/simulate-candidates": {
+      "post": {
+        "summary": "Simulate Perception",
+        "operationId": "simulate_perception_api_perception_simulate_candidates_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PerceptionSimulateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerceptionCandidateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inventory/events": {
+      "get": {
+        "summary": "Events",
+        "operationId": "events_api_inventory_events_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Inventory Event",
+        "operationId": "inventory_event_api_inventory_events_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InventoryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scene"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/items/{item_id}/movable": {
+      "patch": {
+        "summary": "Set Movable",
+        "operationId": "set_movable_api_items__item_id__movable_patch",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LockRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scene"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plans/{plan_id}/apply": {
+      "post": {
+        "summary": "Apply Plan",
+        "operationId": "apply_plan_api_plans__plan_id__apply_post",
+        "parameters": [
+          {
+            "name": "plan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Plan Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scene"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/perception/capabilities": {
+      "get": {
+        "summary": "Perception Capabilities",
+        "operationId": "perception_capabilities_api_perception_capabilities_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ActivateSceneRequest": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Version"
+          },
+          "request_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 8,
+            "title": "Request Id"
+          },
+          "scene_id": {
+            "type": "string",
+            "title": "Scene Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "request_id",
+          "scene_id"
+        ],
+        "title": "ActivateSceneRequest"
+      },
+      "ApplyRequest": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Version"
+          },
+          "request_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 8,
+            "title": "Request Id"
+          },
+          "execution_confirmed": {
+            "type": "boolean",
+            "const": true,
+            "title": "Execution Confirmed"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "request_id",
+          "execution_confirmed"
+        ],
+        "title": "ApplyRequest"
+      },
+      "ConfirmRulesRequest": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Version"
+          },
+          "request_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 8,
+            "title": "Request Id"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/PreferenceRule"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Rules"
+          },
+          "sync_item_attributes": {
+            "type": "boolean",
+            "title": "Sync Item Attributes",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "request_id",
+          "rules"
+        ],
+        "title": "ConfirmRulesRequest"
+      },
+      "CreateItemRequest": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Version"
+          },
+          "request_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 8,
+            "title": "Request Id"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 1,
+            "title": "Category"
+          },
+          "size": {
+            "$ref": "#/components/schemas/Size"
+          },
+          "placement": {
+            "$ref": "#/components/schemas/Placement"
+          },
+          "movable": {
+            "type": "boolean",
+            "title": "Movable",
+            "default": true
+          },
+          "allow_rotation": {
+            "type": "boolean",
+            "title": "Allow Rotation",
+            "default": true
+          },
+          "usage_freq": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Usage Freq",
+            "default": "medium"
+          },
+          "clearance_above_mm": {
+            "type": "integer",
+            "maximum": 2000.0,
+            "minimum": 0.0,
+            "title": "Clearance Above Mm",
+            "default": 0
+          },
+          "measurement_source": {
+            "type": "string",
+            "enum": [
+              "synthetic",
+              "manual",
+              "sensor",
+              "visual_est"
+            ],
+            "title": "Measurement Source",
+            "default": "manual"
+          },
+          "category_source": {
+            "type": "string",
+            "enum": [
+              "synthetic",
+              "manual",
+              "llm_draft",
+              "user_confirmed"
+            ],
+            "title": "Category Source",
+            "default": "user_confirmed"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "request_id",
+          "id",
+          "name",
+          "category",
+          "size",
+          "placement"
+        ],
+        "title": "CreateItemRequest"
+      },
+      "CreateSceneResponse": {
+        "properties": {
+          "scene": {
+            "$ref": "#/components/schemas/Scene"
+          },
+          "skipped_item_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Skipped Item Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scene",
+          "skipped_item_ids"
+        ],
+        "title": "CreateSceneResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "InventoryRequest": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Version"
+          },
+          "request_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 8,
+            "title": "Request Id"
+          },
+          "item_id": {
+            "type": "string",
+            "title": "Item Id"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "take",
+              "return"
+            ],
+            "title": "Action"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "request_id",
+          "item_id",
+          "action"
+        ],
+        "title": "InventoryRequest"
+      },
+      "Item": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "size": {
+            "$ref": "#/components/schemas/Size"
+          },
+          "placement": {
+            "$ref": "#/components/schemas/Placement"
+          },
+          "movable": {
+            "type": "boolean",
+            "title": "Movable",
+            "default": true
+          },
+          "allow_rotation": {
+            "type": "boolean",
+            "title": "Allow Rotation",
+            "default": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "stored",
+              "taken_out"
+            ],
+            "title": "Status",
+            "default": "stored"
+          },
+          "measurement_source": {
+            "type": "string",
+            "enum": [
+              "synthetic",
+              "manual",
+              "sensor",
+              "visual_est"
+            ],
+            "title": "Measurement Source",
+            "default": "synthetic"
+          },
+          "usage_freq": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Usage Freq",
+            "default": "medium"
+          },
+          "clearance_above_mm": {
+            "type": "integer",
+            "maximum": 2000.0,
+            "minimum": 0.0,
+            "title": "Clearance Above Mm",
+            "default": 0
+          },
+          "category_source": {
+            "type": "string",
+            "enum": [
+              "synthetic",
+              "manual",
+              "llm_draft",
+              "user_confirmed"
+            ],
+            "title": "Category Source",
+            "default": "synthetic"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "category",
+          "size",
+          "placement"
+        ],
+        "title": "Item"
+      },
+      "LockRequest": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Version"
+          },
+          "request_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 8,
+            "title": "Request Id"
+          },
+          "movable": {
+            "type": "boolean",
+            "title": "Movable"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "request_id",
+          "movable"
+        ],
+        "title": "LockRequest"
+      },
+      "MoveStep": {
+        "properties": {
+          "step_index": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Step Index"
+          },
+          "item_id": {
+            "type": "string",
+            "title": "Item Id"
+          },
+          "item_name": {
+            "type": "string",
+            "title": "Item Name"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "move_to_buffer",
+              "move_to_target"
+            ],
+            "title": "Action"
+          },
+          "from_desc": {
+            "type": "string",
+            "title": "From Desc"
+          },
+          "to_desc": {
+            "type": "string",
+            "title": "To Desc"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "step_index",
+          "item_id",
+          "item_name",
+          "action",
+          "from_desc",
+          "to_desc",
+          "reason"
+        ],
+        "title": "MoveStep"
+      },
+      "PerceptionCandidate": {
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "title": "Candidate Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "suggested_category": {
+            "type": "string",
+            "title": "Suggested Category"
+          },
+          "size": {
+            "$ref": "#/components/schemas/Size"
+          },
+          "suggested_placement": {
+            "$ref": "#/components/schemas/Placement"
+          },
+          "movable": {
+            "type": "boolean",
+            "title": "Movable",
+            "default": true
+          },
+          "usage_freq": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Usage Freq",
+            "default": "medium"
+          },
+          "clearance_above_mm": {
+            "type": "integer",
+            "maximum": 2000.0,
+            "minimum": 0.0,
+            "title": "Clearance Above Mm",
+            "default": 0
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "measurement_source": {
+            "type": "string",
+            "enum": [
+              "synthetic",
+              "manual",
+              "sensor",
+              "visual_est"
+            ],
+            "title": "Measurement Source",
+            "default": "visual_est"
+          },
+          "pose_yaw_deg": {
+            "type": "integer",
+            "title": "Pose Yaw Deg",
+            "default": 0
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "name",
+          "suggested_category",
+          "size",
+          "suggested_placement",
+          "confidence"
+        ],
+        "title": "PerceptionCandidate"
+      },
+      "PerceptionCandidateResponse": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "calibrated": {
+            "type": "boolean",
+            "title": "Calibrated"
+          },
+          "calibration_edge_mm": {
+            "type": "integer",
+            "title": "Calibration Edge Mm"
+          },
+          "extracted_categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Extracted Categories"
+          },
+          "ignored_static_regions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ignored Static Regions"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/PerceptionCandidate"
+            },
+            "type": "array",
+            "title": "Candidates"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "provider",
+          "calibrated",
+          "calibration_edge_mm",
+          "extracted_categories",
+          "ignored_static_regions",
+          "candidates"
+        ],
+        "title": "PerceptionCandidateResponse"
+      },
+      "PerceptionSimulateRequest": {
+        "properties": {
+          "preset": {
+            "type": "string",
+            "enum": [
+              "desk_three_items",
+              "supplement_stationery"
+            ],
+            "title": "Preset",
+            "default": "desk_three_items"
+          },
+          "calibration_edge_mm": {
+            "type": "integer",
+            "maximum": 2000.0,
+            "minimum": 10.0,
+            "title": "Calibration Edge Mm",
+            "default": 210
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PerceptionSimulateRequest"
+      },
+      "Placement": {
+        "properties": {
+          "shelf_id": {
+            "type": "string",
+            "title": "Shelf Id"
+          },
+          "column": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Column",
+            "default": 0
+          },
+          "x": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "X"
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Y"
+          },
+          "rotated": {
+            "type": "boolean",
+            "title": "Rotated",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "shelf_id",
+          "x",
+          "y"
+        ],
+        "title": "Placement"
+      },
+      "Plan": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "input_version": {
+            "type": "integer",
+            "title": "Input Version"
+          },
+          "algorithm": {
+            "type": "string",
+            "enum": [
+              "greedy-shelf-v1",
+              "cpsat-interface-v1"
+            ],
+            "title": "Algorithm",
+            "default": "greedy-shelf-v1"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "access_first",
+              "min_move"
+            ],
+            "title": "Mode",
+            "default": "access_first"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "FEASIBLE",
+              "NO_SOLUTION_FOUND"
+            ],
+            "title": "Status"
+          },
+          "placements": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Placement"
+            },
+            "type": "object",
+            "title": "Placements"
+          },
+          "unplaced_item_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unplaced Item Ids"
+          },
+          "moved_count": {
+            "type": "integer",
+            "title": "Moved Count"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/MoveStep"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "input_version",
+          "status",
+          "placements",
+          "unplaced_item_ids",
+          "moved_count",
+          "notes"
+        ],
+        "title": "Plan"
+      },
+      "PlanRequest": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Version"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "access_first",
+              "min_move"
+            ],
+            "title": "Mode",
+            "default": "access_first"
+          },
+          "algorithm": {
+            "type": "string",
+            "enum": [
+              "greedy-shelf-v1",
+              "cpsat-interface-v1"
+            ],
+            "title": "Algorithm",
+            "default": "greedy-shelf-v1"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version"
+        ],
+        "title": "PlanRequest"
+      },
+      "PreferenceRule": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "target_scope": {
+            "type": "string",
+            "enum": [
+              "item",
+              "category"
+            ],
+            "title": "Target Scope",
+            "default": "item"
+          },
+          "target_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Target Id"
+          },
+          "constraint_type": {
+            "type": "string",
+            "enum": [
+              "IMMOBILE",
+              "CLEARANCE_ABOVE",
+              "ACCESS_PREFERENCE",
+              "SHELF_PREFERENCE",
+              "FORBIDDEN_STACK"
+            ],
+            "title": "Constraint Type"
+          },
+          "hardness": {
+            "type": "string",
+            "enum": [
+              "HARD",
+              "SOFT"
+            ],
+            "title": "Hardness",
+            "default": "SOFT"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "LLM_DRAFT",
+              "USER_CONFIRMED",
+              "GEOMETRY_DERIVED"
+            ],
+            "title": "Source",
+            "default": "LLM_DRAFT"
+          },
+          "raw_text": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Raw Text"
+          },
+          "params": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Params"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "target_id",
+          "constraint_type",
+          "raw_text"
+        ],
+        "title": "PreferenceRule",
+        "description": "Structured storage rule derived from natural language or user confirmation."
+      },
+      "RuleConflict": {
+        "properties": {
+          "conflict_id": {
+            "type": "string",
+            "title": "Conflict Id"
+          },
+          "rule_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Rule Ids"
+          },
+          "item_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Item Ids"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "suggested_resolutions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Suggested Resolutions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "conflict_id",
+          "rule_ids",
+          "item_ids",
+          "reason",
+          "suggested_resolutions"
+        ],
+        "title": "RuleConflict"
+      },
+      "RuleDraftRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "example_placements": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Example Placements"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "RuleDraftRequest",
+        "description": "Natural language utterance + optional TidyBot-style few-shot placement examples."
+      },
+      "RuleDraftResponse": {
+        "properties": {
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "extracted_categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Extracted Categories"
+          },
+          "draft_rules": {
+            "items": {
+              "$ref": "#/components/schemas/PreferenceRule"
+            },
+            "type": "array",
+            "title": "Draft Rules"
+          },
+          "conflicts": {
+            "items": {
+              "$ref": "#/components/schemas/RuleConflict"
+            },
+            "type": "array",
+            "title": "Conflicts"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "cache_hit": {
+            "type": "boolean",
+            "title": "Cache Hit"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "summary",
+          "extracted_categories",
+          "draft_rules",
+          "conflicts",
+          "provider",
+          "cache_hit"
+        ],
+        "title": "RuleDraftResponse"
+      },
+      "Scene": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Version"
+          },
+          "unit": {
+            "type": "string",
+            "const": "mm",
+            "title": "Unit",
+            "default": "mm"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "synthetic",
+              "user"
+            ],
+            "title": "Source",
+            "default": "synthetic"
+          },
+          "shelves": {
+            "items": {
+              "$ref": "#/components/schemas/Shelf"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Shelves"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Items"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/PreferenceRule"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Rules"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "version",
+          "shelves",
+          "items"
+        ],
+        "title": "Scene"
+      },
+      "SceneLibrary": {
+        "properties": {
+          "active": {
+            "$ref": "#/components/schemas/Scene"
+          },
+          "library": {
+            "items": {
+              "$ref": "#/components/schemas/SceneSummary"
+            },
+            "type": "array",
+            "title": "Library"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "active",
+          "library"
+        ],
+        "title": "SceneLibrary"
+      },
+      "SceneSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "shelves": {
+            "type": "integer",
+            "title": "Shelves"
+          },
+          "columns": {
+            "type": "integer",
+            "title": "Columns"
+          },
+          "items": {
+            "type": "integer",
+            "title": "Items"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "version",
+          "shelves",
+          "columns",
+          "items",
+          "active"
+        ],
+        "title": "SceneSummary",
+        "description": "Bounded library entry; counts keep the list light even with many scenes."
+      },
+      "Shelf": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "size": {
+            "$ref": "#/components/schemas/Size"
+          },
+          "elevation": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Elevation"
+          },
+          "columns": {
+            "type": "integer",
+            "maximum": 4.0,
+            "minimum": 1.0,
+            "title": "Columns",
+            "default": 1
+          },
+          "divider": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Divider",
+            "default": 18
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "size",
+          "elevation"
+        ],
+        "title": "Shelf"
+      },
+      "Size": {
+        "properties": {
+          "width": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Width"
+          },
+          "depth": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Depth"
+          },
+          "height": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Height"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "width",
+          "depth",
+          "height"
+        ],
+        "title": "Size"
+      },
+      "StructureRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "rows": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Rows"
+          },
+          "columns": {
+            "type": "integer",
+            "maximum": 4.0,
+            "minimum": 1.0,
+            "title": "Columns"
+          },
+          "width": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Width"
+          },
+          "depth": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Depth"
+          },
+          "height": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Height"
+          },
+          "board": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Board",
+            "default": 18
+          },
+          "divider": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Divider",
+            "default": 18
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "rows",
+          "columns",
+          "width",
+          "depth",
+          "height"
+        ],
+        "title": "StructureRequest",
+        "description": "External cabinet dimensions in mm; the backend derives the shelf Scene."
+      },
+      "UpdateItemAttributesRequest": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Version"
+          },
+          "request_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 8,
+            "title": "Request Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 50,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Size"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "movable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Movable"
+          },
+          "allow_rotation": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allow Rotation"
+          },
+          "usage_freq": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usage Freq"
+          },
+          "clearance_above_mm": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clearance Above Mm"
+          },
+          "measurement_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "synthetic",
+                  "manual",
+                  "sensor",
+                  "visual_est"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measurement Source"
+          },
+          "category_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "synthetic",
+                  "manual",
+                  "llm_draft",
+                  "user_confirmed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Source"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "request_id"
+        ],
+        "title": "UpdateItemAttributesRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

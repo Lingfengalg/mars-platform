@@ -1,0 +1,9 @@
+﻿实验编号,时间,模型,Prompt版本,图片,耗时秒,原始输出路径,解析成功,字段数,unknown数,备注
+C_img_pub_01_pub_run01,2026-12-02 17:10:44,qwen3-vl-plus,P1,img_pub_01.jpg,13.5,outputs\qwen3-vl-plus\img_pub_01_pub\C_img_pub_01_pub_run01_raw.txt,是,8,0,
+C_img_pub_02_pub_run01,2026-12-02 17:11:14,qwen3-vl-plus,P1,img_pub_02.jpg,14.5,outputs\qwen3-vl-plus\img_pub_02_pub\C_img_pub_02_pub_run01_raw.txt,是,8,1,
+C_img_pub_03_pub_run01,2026-12-02 17:11:28,qwen3-vl-plus,P1,img_pub_03.jpg,13.6,outputs\qwen3-vl-plus\img_pub_03_pub\C_img_pub_03_pub_run01_raw.txt,是,8,1,
+C_img_pub_01_pub_run01,2026-12-02 17:12:14,qwen3-vl-plus,P1,img_pub_01.jpg,15.2,outputs\qwen3-vl-plus\img_pub_01_pub\C_img_pub_01_pub_run01_raw.txt,是,8,0,
+C_img_pub_02_pub_run01,2026-12-02 17:12:32,qwen3-vl-plus,P1,img_pub_02.jpg,16.9,outputs\qwen3-vl-plus\img_pub_02_pub\C_img_pub_02_pub_run01_raw.txt,是,8,1,
+C_img_pub_03_pub_run01,2026-12-02 17:12:46,qwen3-vl-plus,P1,img_pub_03.jpg,13.4,outputs\qwen3-vl-plus\img_pub_03_pub\C_img_pub_03_pub_run01_raw.txt,是,8,1,
+C_img_pub_01_p11_run01,2026-12-02 17:13:29,qwen3-vl-plus,P1.1,img_pub_01.jpg,14.7,outputs\qwen3-vl-plus\img_pub_01_p11\C_img_pub_01_p11_run01_raw.txt,是,8,1,
+C_img_pub_02_p11_run01,2026-12-02 17:13:45,qwen3-vl-plus,P1.1,img_pub_02.jpg,15.1,outputs\qwen3-vl-plus\img_pub_02_p11\C_img_pub_02_p11_run01_raw.txt,是,8,1,

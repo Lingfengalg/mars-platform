@@ -1,0 +1,22 @@
+=== 1. benchmark/benchmark.py ===
+exit_code=0
+=== 2. benchmark/openai_cache.py ===
+Traceback (most recent call last):
+  File "C:\Users\MARS_USER\.gemini\antigravity\scratch\mars-tidybot-research\sources\tidybot-main\benchmark\openai_cache.py", line 6, in <module>
+    import openai
+ModuleNotFoundError: No module named 'openai'
+exit_code=1
+=== 3. server/occupancy_map.py ===
+Traceback (most recent call last):
+  File "C:\Users\MARS_USER\.gemini\antigravity\scratch\mars-tidybot-research\sources\tidybot-main\server\occupancy_map.py", line 7, in <module>
+    from scipy.ndimage import distance_transform_edt
+ModuleNotFoundError: No module named 'scipy'
+exit_code=1
+=== 4. server/demo.py ===
+Traceback (most recent call last):
+  File "C:\Users\MARS_USER\.gemini\antigravity\scratch\mars-tidybot-research\sources\tidybot-main\server\demo.py", line 22, in <module>
+    from controller_server import ControllerServer
+  File "C:\Users\MARS_USER\.gemini\antigravity\scratch\mars-tidybot-research\sources\tidybot-main\server\controller_server.py", line 10, in <module>
+    import matplotlib.pyplot as plt
+ModuleNotFoundError: No module named 'matplotlib'
+exit_code=1

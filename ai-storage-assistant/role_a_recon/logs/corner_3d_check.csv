@@ -1,0 +1,4 @@
+﻿date,exp_id,method,units,landmark,img1,orig_uv1,pt3d_1,img2,orig_uv2,pt3d_2,distance_3d,ref_scale_val,distance_pct_of_ref,pass_lt_1pct
+2026-12-02,A_run_00_synthetic_gt,synthetic_raycast_gt,mm,cabinet_front_top_left,img_001.jpg,"[165.48, 110.44]","[-441.3197, 731.2396, 340.0]",img_002.jpg,"[170.78, 113.08]","[-439.2758, 730.2088, 340.0]",2.2891,880.0,0.2601,True
+2026-12-02,A_run_01_vggt_syn4,VGGT,relative,cabinet_front_top_left,img_001.jpg,"[165.48, 110.44]","[-0.2731, -0.2306, 0.9017]",img_002.jpg,"[170.78, 113.08]","[-0.2727, -0.2328, 0.9068]",0.0056,2.3256,0.2411,True
+2026-12-02,A_run_02_vggt_syn8,VGGT,relative,cabinet_front_top_left,img_001.jpg,"[165.48, 110.44]","[-0.2787, -0.2349, 0.9041]",img_002.jpg,"[170.78, 113.08]","[-0.2802, -0.236, 0.9044]",0.0019,2.445,0.0778,True

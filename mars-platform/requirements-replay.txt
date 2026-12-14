@@ -1,0 +1,12 @@
+# Versions of the direct dependencies on the 2026-12-14 Windows / Python 3.14.7 test machine.
+# CPU replay and app tests only; this is not a GPU environment or a full transitive lock.
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
+pydantic==2.14.4
+fastapi==0.168.0
+uvicorn==0.56.0
+pillow==13.0.0
+ortools==9.15.6755
+python-multipart==0.0.34
+pytest==9.2.0
+httpx==0.29.0

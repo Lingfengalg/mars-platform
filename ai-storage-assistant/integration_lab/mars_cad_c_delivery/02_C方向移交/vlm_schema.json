@@ -1,0 +1,64 @@
+{
+  "_说明": "MARS C 方向属性 JSON 结构。在团队 vlm_schema_example.json 基础上扩展了 5 个收纳属性字段。每个字段必须是对象，含 value / evidence / source_type 三件套。",
+  "_source_type_允许值": [
+    "photo_visible  —— 照片里直接看得见",
+    "model_inferred —— 模型根据常识推测，照片里看不见",
+    "unknown        —— 模型自己也无法判断"
+  ],
+  "_规则": [
+    "value 为 null 时，必须在 unknown_reason 里写一句话说明为什么看不见",
+    "禁止用 0、false、空字符串 代替 unknown",
+    "禁止输出毫米尺寸、重心坐标等需要测量或计算才能得到的数值",
+    "stable_poses 只能给定性描述，不给角度和坐标"
+  ],
+  "item_id": "item_01",
+  "image_ids": ["img_001"],
+  "prompt_version": "P1",
+  "model": "qwen3-vl-plus",
+  "fields": {
+    "name": {
+      "value": "带盖塑料收纳盒",
+      "evidence": "画面中央的方形容器，顶部有一条横向缝隙和凸起的卡扣",
+      "source_type": "photo_visible"
+    },
+    "category": {
+      "value": "收纳盒",
+      "evidence": "整体为长方体，带可开合的盖子",
+      "source_type": "photo_visible"
+    },
+    "shape": {
+      "value": "长方体",
+      "evidence": "可见三个面，棱边平直，各面接近矩形",
+      "source_type": "photo_visible"
+    },
+    "movable_or_open_direction": {
+      "value": "向上开盖",
+      "evidence": "盖子在上表面，缝隙在顶面，卡扣朝上",
+      "source_type": "photo_visible"
+    },
+    "no_stack_above": {
+      "value": true,
+      "evidence": "需要向上掀盖，上方留空才能打开",
+      "source_type": "model_inferred"
+    },
+    "orientation_constraint": {
+      "value": "必须直立",
+      "evidence": "盒盖朝上，倒置会导致内容物洒出",
+      "source_type": "model_inferred"
+    },
+    "stable_poses": {
+      "value": ["直立（底面着地）"],
+      "evidence": "底面平整且面积最大，侧放时接触面变窄",
+      "source_type": "model_inferred"
+    },
+    "center_of_mass_hint": {
+      "value": "偏下",
+      "evidence": "盒子看起来是空的或装少量轻物，重心靠近底部",
+      "source_type": "model_inferred"
+    }
+  },
+  "unknown_reason": {
+    "center_of_mass_hint": "看不到内部装了什么，无法判断实际重心"
+  },
+  "notes": "背面与底部完全不可见，尺寸未给出，按要求不推测。"
+}

@@ -1,0 +1,67 @@
+{
+  "description": "真实宿舍柜格实拍卷尺真值与物品清单模板（拍完 scene_real_v1 后直接改数字即可一键导入 mars-platform）",
+  "model_name": "DA3-LARGE-1.1 (真实宿舍 8 视角)",
+  "n_views": 8,
+  "cabinet_gt_mm": {
+    "inner_width_x": 450.0,
+    "inner_depth_y": 310.0,
+    "inner_height_z": 350.0,
+    "board_thickness_mm": 20.0
+  },
+  "cabinet_pred_mm": {
+    "inner_width_x": 452.0,
+    "inner_depth_y": 308.0,
+    "inner_height_z": 348.5
+  },
+  "items": [
+    {
+      "item_id": "real_01",
+      "name": "翻盖收纳盒",
+      "category": "收纳盒",
+      "shape": "长方体",
+      "movable_or_open_direction": "向上开盖",
+      "no_stack_above": true,
+      "orientation_constraint": "必须直立",
+      "dims_mm": [180.0, 140.0, 125.0],
+      "center_before_mm": [120.0, 200.0, 62.5],
+      "comp_id_before": "comp_01",
+      "access_frequency": "high",
+      "weight_class": "medium",
+      "movable": true,
+      "color_hex": "#1D6F8A"
+    },
+    {
+      "item_id": "real_02",
+      "name": "日常保温杯",
+      "category": "水杯",
+      "shape": "圆柱",
+      "movable_or_open_direction": "无需开合",
+      "no_stack_above": true,
+      "orientation_constraint": "必须直立",
+      "dims_mm": [78.0, 78.0, 190.0],
+      "center_before_mm": [260.0, 210.0, 95.0],
+      "comp_id_before": "comp_01",
+      "access_frequency": "high",
+      "weight_class": "light",
+      "movable": true,
+      "symmetry_completed": true,
+      "color_hex": "#D97742"
+    },
+    {
+      "item_id": "real_03",
+      "name": "固定理线插排",
+      "category": "电源插排",
+      "shape": "长方体",
+      "movable_or_open_direction": "无需开合",
+      "no_stack_above": true,
+      "orientation_constraint": "必须直立",
+      "dims_mm": [120.0, 65.0, 55.0],
+      "center_before_mm": [380.0, 265.0, 27.5],
+      "comp_id_before": "comp_01",
+      "access_frequency": "low",
+      "weight_class": "medium",
+      "movable": false,
+      "color_hex": "#475569"
+    }
+  ]
+}

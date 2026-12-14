@@ -1,0 +1,1105 @@
+{
+  "python": "3.14.7",
+  "deps": {
+    "numpy": "2.5.5",
+    "ortools": "9.15.6755",
+    "pydantic": "2.14.4",
+    "fastapi": "0.168.0"
+  },
+  "sha256": {
+    "../ai-storage-assistant/demo/tools/render_synthetic_cabinet.py": "3e5701dcb9743b91ea13c08794f1ca88c5db2aa179417f08f414359462561800",
+    "../ai-storage-assistant/integration_lab/l25_cabinet_fit.py": "dd231a3c1c80a45937ed2b48d85f50b27daabef2115a463708c3c385aa91094f",
+    "../ai-storage-assistant/integration_lab/mars_cad_c_delivery/01_点云转CAD/l2_obb.py": "f9e7ad8a07f5e06ce1295b26742e1a40c3a98a2a4f04eda230765f0364390e1e",
+    "../ai-storage-assistant/integration_lab/pixel_to_3d_map.py": "e4812a27c018183400ced6f996e2d5e599551f12abe776396e60cabc88fe4528",
+    "../ai-storage-assistant/integration_lab/test_e2e_local_bridge.py": "cd7c984f33fa5880e91a1a21fb872333ac0b1c1acda38bae0015af8b1c9e3bcd",
+    "backend/__init__.py": "88beb98895218e9ce37f7b10e011364ce81262fa656a52bc082096f2f8c93e43",
+    "backend/main.py": "001d57050c4582a674c4ce6786953dcfab571bbd1779bd133ba6e035f96e2060",
+    "backend/storage.py": "859de31dd3f3e75ed5f698b0426dba840dc9cc268806a9b62d9aa9d7000f7b5b",
+    "docs/scene_real_v1_gt_template.json": "116add66eff530e16e2f315d6d53158d509cb7b60b5fa6b058043448fb5d935d",
+    "frontend/app.js": "880ac2386ccaae73a5caa17a55c3dafe75686b43e5a99c42c3ff0f0cde1a64ee",
+    "mars_core/__init__.py": "3dcd380c35ad110ace102575299a163d5d597e3066d630729aeabfbaa80e64a6",
+    "mars_core/ingest_real_scene.py": "7b12fce6e7177ad25b420acc72a64771e4390f7d904202dad752e6cb5a0e0396",
+    "mars_core/pipeline.py": "3fbc54b8d0c216966aaf05324af95d668e799964cbae41c70a7821b95d692400",
+    "mars_core/schemas.py": "2da9e9f5264be4da0dee0873a96453c85831e73fdaa4a660433c98a66bc9d2f2",
+    "mars_core/stage_a_recon.py": "b033c8d69636e505fad10fe6a95726aad755c204543c9a824fc26b224ecea407",
+    "mars_core/stage_b_segment.py": "3434b61b02a3fb2367dfe45799099f7f7d20d6626632ec9faef9bd95f83d4645",
+    "mars_core/stage_c_vlm.py": "ec1fec3ee2f92cc937721440da0f267f062fc0f46461cffa95903a1f58365381",
+    "mars_core/stage_d_calibrate.py": "acde069be0e3be8be2c15f4eecb57ace60978ee4c5e0248480bbf6937cab0cec",
+    "mars_core/stage_geom_l2_l25.py": "2673feebf0c103e27ec863109338dd43f019d1bddde052d03f856a300e4d9452",
+    "mars_core/stage_planner.py": "87ea4396c2e249eaf44239e45e39c5ee59b8d09c32424376fa8cc3646c36ad83",
+    "mars_core/stage_rules.py": "e334f4b8cb6b985ab5d9e14c82743419a4bd355555347c9cdc692c7adf374b3d"
+  },
+  "observations": {
+    "D01_template": {
+      "raw_points": 0,
+      "n_views": 8,
+      "scale": 1000,
+      "method": "a4_2d",
+      "gt_pred": [
+        [
+          450,
+          452
+        ],
+        [
+          310,
+          308
+        ],
+        [
+          350,
+          348.5
+        ]
+      ],
+      "mre_pct": 0.51,
+      "passed_pct": 100,
+      "n_checks": 3,
+      "n_items": 3
+    },
+    "D02_manual_only": {
+      "raw_points": 0,
+      "n_views": 8,
+      "scale": 1000,
+      "method": "a4_2d",
+      "gt_pred": [
+        [
+          450,
+          450
+        ],
+        [
+          310,
+          310
+        ],
+        [
+          350,
+          350
+        ]
+      ],
+      "mre_pct": 0,
+      "passed_pct": 100,
+      "n_checks": 3,
+      "n_items": 3
+    },
+    "D03_bad_run_dir": {
+      "raw_points": 0,
+      "n_views": 8,
+      "scale": 1000,
+      "method": "a4_2d",
+      "gt_pred": [
+        [
+          450,
+          450
+        ],
+        [
+          310,
+          310
+        ],
+        [
+          350,
+          350
+        ]
+      ],
+      "mre_pct": 0,
+      "passed_pct": 100,
+      "n_checks": 3,
+      "n_items": 3
+    },
+    "D04_nonstandard_scale": {
+      "raw_points": 0,
+      "n_views": 8,
+      "scale": 500,
+      "method": "tri_arm_3d",
+      "gt_pred": [
+        [
+          450,
+          225
+        ],
+        [
+          310,
+          155
+        ],
+        [
+          350,
+          175
+        ]
+      ],
+      "mre_pct": 50,
+      "passed_pct": 0,
+      "n_checks": 3,
+      "n_items": 3
+    },
+    "D05_replay_da3large": {
+      "cabinet": [
+        882,
+        318.6,
+        711.2
+      ],
+      "mre_pct": 0.28,
+      "n_cloud": 2200,
+      "plan": {
+        "solver": "OR-Tools CP-SAT (最优解)",
+        "placed": 4,
+        "unplaced": [],
+        "collision": 0,
+        "checks": {
+          "三维零碰撞校验": true,
+          "层板净高与开盖净空": true,
+          "上方禁叠（no_stack_above）": true,
+          "固定不可动物品锁位": true,
+          "直立与防倒置锁轴": true,
+          "全部在库物品装入率": true
+        },
+        "lid_after": 100,
+        "util": [
+          24.6,
+          24.6
+        ],
+        "moves": [
+          "place_direct:item_03",
+          "place_direct:item_01",
+          "place_direct:item_02",
+          "place_direct:item_04"
+        ],
+        "peak": 0
+      }
+    },
+    "D05_replay_vggt": {
+      "cabinet": [
+        878.4,
+        317.8,
+        706.9
+      ],
+      "mre_pct": 0.44,
+      "n_cloud": 2200,
+      "plan": {
+        "solver": "OR-Tools CP-SAT (最优解)",
+        "placed": 4,
+        "unplaced": [],
+        "collision": 0,
+        "checks": {
+          "三维零碰撞校验": true,
+          "层板净高与开盖净空": true,
+          "上方禁叠（no_stack_above）": true,
+          "固定不可动物品锁位": true,
+          "直立与防倒置锁轴": true,
+          "全部在库物品装入率": true
+        },
+        "lid_after": 100,
+        "util": [
+          22.6,
+          22.6
+        ],
+        "moves": [
+          "place_direct:item_03",
+          "place_direct:item_01",
+          "place_direct:item_02",
+          "place_direct:item_04"
+        ],
+        "peak": 0
+      }
+    },
+    "D06_same_cloud_input_width_plus37": [
+      {
+        "item_width": 180,
+        "item_points": 0,
+        "mre": 0.28,
+        "checks": [
+          "柜格内宽 (X)",
+          "柜格内深 (Y)",
+          "柜格总净高 (Z)"
+        ]
+      },
+      {
+        "item_width": 217,
+        "item_points": 0,
+        "mre": 0.28,
+        "checks": [
+          "柜格内宽 (X)",
+          "柜格内深 (Y)",
+          "柜格总净高 (Z)"
+        ]
+      }
+    ],
+    "D07_A_run_08_da3large_syn8": {
+      "input": "A_run_08_da3large_syn8",
+      "scale": 1573.4898022738398,
+      "units": "mm",
+      "mask": "raycast GT, matched IDs, erode=2 q=.2 jump=28mm",
+      "rows": {
+        "item_01_blue": {
+          "gt": [
+            240,
+            240,
+            280
+          ],
+          "raw_dims": [
+            225.1,
+            212.6,
+            228.4
+          ],
+          "yaw": 13.1,
+          "envelope": [
+            267.4,
+            258.1,
+            228.4
+          ],
+          "envelope_error": [
+            27.4,
+            18.1,
+            -51.6
+          ],
+          "unreliable": [
+            "Y"
+          ],
+          "n": 15350,
+          "same_points": {
+            "lab_yaw": null,
+            "lab_snapped": true,
+            "lab_envelope": [
+              246.5,
+              232.2,
+              293.8
+            ],
+            "lab_error": [
+              6.5,
+              -7.8,
+              13.8
+            ]
+          }
+        },
+        "item_02_orange": {
+          "gt": [
+            260,
+            240,
+            200
+          ],
+          "raw_dims": [
+            260.7,
+            192.1,
+            183.3
+          ],
+          "yaw": 0,
+          "envelope": [
+            260.7,
+            192.1,
+            183.3
+          ],
+          "envelope_error": [
+            0.7,
+            -47.9,
+            -16.7
+          ],
+          "unreliable": [
+            "Y"
+          ],
+          "n": 15354,
+          "same_points": {
+            "lab_yaw": null,
+            "lab_snapped": true,
+            "lab_envelope": [
+              273.8,
+              203.3,
+              205.6
+            ],
+            "lab_error": [
+              13.8,
+              -36.7,
+              5.6
+            ]
+          }
+        },
+        "item_03_green": {
+          "gt": [
+            300,
+            200,
+            220
+          ],
+          "raw_dims": [
+            276.2,
+            144.3,
+            200.5
+          ],
+          "yaw": 0,
+          "envelope": [
+            276.2,
+            144.3,
+            200.5
+          ],
+          "envelope_error": [
+            -23.8,
+            -55.7,
+            -19.5
+          ],
+          "unreliable": [
+            "Y"
+          ],
+          "n": 16864,
+          "same_points": {
+            "lab_yaw": null,
+            "lab_snapped": true,
+            "lab_envelope": [
+              304.7,
+              161.2,
+              228.8
+            ],
+            "lab_error": [
+              4.7,
+              -38.8,
+              8.8
+            ]
+          }
+        },
+        "item_04_yellow": {
+          "gt": [
+            220,
+            200,
+            140
+          ],
+          "raw_dims": [
+            194.4,
+            174.2,
+            119.7
+          ],
+          "yaw": 0,
+          "envelope": [
+            194.4,
+            174.2,
+            119.7
+          ],
+          "envelope_error": [
+            -25.6,
+            -25.8,
+            -20.3
+          ],
+          "unreliable": [
+            "Y"
+          ],
+          "n": 11852,
+          "same_points": {
+            "lab_yaw": null,
+            "lab_snapped": true,
+            "lab_envelope": [
+              214.2,
+              176.2,
+              143.2
+            ],
+            "lab_error": [
+              -5.8,
+              -23.8,
+              3.2
+            ]
+          }
+        }
+      },
+      "app": {
+        "n": 12,
+        "mae_xyz": [
+          19.38,
+          36.88,
+          27.02
+        ],
+        "mae": 27.76,
+        "max_abs": 55.7
+      },
+      "lab": {
+        "n": 12,
+        "mae_xyz": [
+          7.7,
+          26.78,
+          7.85
+        ],
+        "mae": 14.11,
+        "max_abs": 38.8
+      }
+    },
+    "D07_A_run_02_vggt_syn8": {
+      "input": "A_run_02_vggt_syn8",
+      "scale": 1602.6873100002308,
+      "units": "mm",
+      "mask": "raycast GT, matched IDs, erode=2 q=.2 jump=28mm",
+      "rows": {
+        "item_01_blue": {
+          "gt": [
+            240,
+            240,
+            280
+          ],
+          "raw_dims": [
+            229.3,
+            158.5,
+            247.7
+          ],
+          "yaw": 24.4,
+          "envelope": [
+            274.3,
+            239.1,
+            247.7
+          ],
+          "envelope_error": [
+            34.3,
+            -0.9,
+            -32.3
+          ],
+          "unreliable": [],
+          "n": 9769,
+          "same_points": {
+            "lab_yaw": null,
+            "lab_snapped": true,
+            "lab_envelope": [
+              237,
+              220.5,
+              276.7
+            ],
+            "lab_error": [
+              -3,
+              -19.5,
+              -3.3
+            ]
+          }
+        },
+        "item_02_orange": {
+          "gt": [
+            260,
+            240,
+            200
+          ],
+          "raw_dims": [
+            251.2,
+            212.9,
+            168.6
+          ],
+          "yaw": -20.2,
+          "envelope": [
+            309.3,
+            286.5,
+            168.6
+          ],
+          "envelope_error": [
+            49.3,
+            46.5,
+            -31.4
+          ],
+          "unreliable": [],
+          "n": 11031,
+          "same_points": {
+            "lab_yaw": null,
+            "lab_snapped": true,
+            "lab_envelope": [
+              250.8,
+              223.6,
+              191.3
+            ],
+            "lab_error": [
+              -9.2,
+              -16.4,
+              -8.7
+            ]
+          }
+        },
+        "item_03_green": {
+          "gt": [
+            300,
+            200,
+            220
+          ],
+          "raw_dims": [
+            291.4,
+            182.3,
+            202.3
+          ],
+          "yaw": 0,
+          "envelope": [
+            291.4,
+            182.3,
+            202.3
+          ],
+          "envelope_error": [
+            -8.6,
+            -17.7,
+            -17.7
+          ],
+          "unreliable": [
+            "Y"
+          ],
+          "n": 9404,
+          "same_points": {
+            "lab_yaw": null,
+            "lab_snapped": true,
+            "lab_envelope": [
+              294.8,
+              182.1,
+              207.2
+            ],
+            "lab_error": [
+              -5.2,
+              -17.9,
+              -12.8
+            ]
+          }
+        },
+        "item_04_yellow": {
+          "gt": [
+            220,
+            200,
+            140
+          ],
+          "raw_dims": [
+            194.8,
+            227,
+            103
+          ],
+          "yaw": -19.7,
+          "envelope": [
+            259.9,
+            279.4,
+            103
+          ],
+          "envelope_error": [
+            39.9,
+            79.4,
+            -37
+          ],
+          "unreliable": [
+            "Y"
+          ],
+          "n": 9442,
+          "same_points": {
+            "lab_yaw": null,
+            "lab_snapped": true,
+            "lab_envelope": [
+              218.9,
+              187.5,
+              129.8
+            ],
+            "lab_error": [
+              -1.1,
+              -12.5,
+              -10.2
+            ]
+          }
+        }
+      },
+      "app": {
+        "n": 12,
+        "mae_xyz": [
+          33.02,
+          36.12,
+          29.6
+        ],
+        "mae": 32.92,
+        "max_abs": 79.4
+      },
+      "lab": {
+        "n": 12,
+        "mae_xyz": [
+          4.62,
+          16.58,
+          8.75
+        ],
+        "mae": 9.98,
+        "max_abs": 19.5
+      }
+    },
+    "V01_pixel_outside": [
+      0,
+      377,
+      true
+    ],
+    "V02_one_face_only": {
+      "ok": true,
+      "dims_mm": [
+        174,
+        5,
+        118
+      ],
+      "center_mm": [
+        91,
+        0,
+        60
+      ],
+      "yaw_deg": 0,
+      "snapped": true,
+      "is_curved_skipped": false,
+      "unreliable_axes": [],
+      "symmetry_completed": false,
+      "point_count": 3626
+    },
+    "V03_same_clusters_reverse_order": [
+      [
+        [
+          0,
+          40
+        ],
+        [
+          100
+        ],
+        [
+          5
+        ]
+      ],
+      [
+        [
+          0,
+          5
+        ],
+        [
+          100,
+          40
+        ]
+      ]
+    ],
+    "V04_one_vote": {
+      "votes": 1,
+      "result": "圆柱"
+    },
+    "V05_tie": [
+      {
+        "votes": 3,
+        "result": "圆柱"
+      },
+      {
+        "votes": 3,
+        "result": "其他"
+      }
+    ],
+    "R01_马克杯每天用放最前排": [
+      [
+        "item_02",
+        "PREFER_FRONT",
+        null,
+        null
+      ]
+    ],
+    "R01_马克杯不要放前排": [
+      [
+        "item_02",
+        "PREFER_FRONT",
+        null,
+        null
+      ]
+    ],
+    "R01_马克杯不需要固定": [
+      [
+        "item_02",
+        "IMMOBILE",
+        null,
+        null
+      ]
+    ],
+    "R01_药品盒上方留空12": [
+      [
+        "item_01",
+        "LID_CLEARANCE",
+        30,
+        null
+      ]
+    ],
+    "R01_药品盒上方留空12厘米": [
+      [
+        "item_01",
+        "LID_CLEARANCE",
+        120,
+        null
+      ]
+    ],
+    "R01_药品盒上方留空500毫米": [
+      [
+        "item_01",
+        "LID_CLEARANCE",
+        400,
+        null
+      ]
+    ],
+    "R01_路由器不要动": [
+      [
+        "item_05",
+        "IMMOBILE",
+        null,
+        null
+      ]
+    ],
+    "R01_马克杯放上层，同时放下层": [
+      [
+        "item_02",
+        "PREFER_TOP_COMP",
+        null,
+        null
+      ],
+      [
+        "item_02",
+        "PREFER_BOTTOM",
+        null,
+        null
+      ]
+    ],
+    "R01_吉他不要动": [
+      [
+        null,
+        "IMMOBILE",
+        null,
+        null
+      ]
+    ],
+    "P01_fixed_z": {
+      "before": [
+        380,
+        265,
+        120
+      ],
+      "after": [
+        [
+          380,
+          262.5,
+          27.5
+        ]
+      ],
+      "width": 120,
+      "cabinet_width": 452,
+      "plan": {
+        "solver": "OR-Tools CP-SAT (最优解)",
+        "placed": 1,
+        "unplaced": [],
+        "collision": 0,
+        "checks": {
+          "三维零碰撞校验": true,
+          "层板净高与开盖净空": true,
+          "上方禁叠（no_stack_above）": true,
+          "固定不可动物品锁位": true,
+          "直立与防倒置锁轴": true,
+          "全部在库物品装入率": true
+        },
+        "lid_after": 100,
+        "util": [
+          0.9,
+          0.9
+        ],
+        "moves": [
+          "keep_fixed:real_03"
+        ],
+        "peak": 0
+      }
+    },
+    "P02_oversize_fixed": {
+      "before": [
+        226,
+        150,
+        27.5
+      ],
+      "after": [
+        [
+          235,
+          152.5,
+          27.5
+        ]
+      ],
+      "width": 470,
+      "cabinet_width": 452,
+      "plan": {
+        "solver": "OR-Tools CP-SAT (最优解)",
+        "placed": 1,
+        "unplaced": [],
+        "collision": 0,
+        "checks": {
+          "三维零碰撞校验": true,
+          "层板净高与开盖净空": true,
+          "上方禁叠（no_stack_above）": true,
+          "固定不可动物品锁位": true,
+          "直立与防倒置锁轴": true,
+          "全部在库物品装入率": true
+        },
+        "lid_after": 100,
+        "util": [
+          3.5,
+          3.5
+        ],
+        "moves": [
+          "keep_fixed:real_03"
+        ],
+        "peak": 0
+      }
+    },
+    "P03_gap": {
+      "requested": 12,
+      "actual": 10,
+      "plan": {
+        "solver": "OR-Tools CP-SAT (最优解)",
+        "placed": 2,
+        "unplaced": [],
+        "collision": 0,
+        "checks": {
+          "三维零碰撞校验": true,
+          "层板净高与开盖净空": true,
+          "上方禁叠（no_stack_above）": true,
+          "固定不可动物品锁位": true,
+          "直立与防倒置锁轴": true,
+          "全部在库物品装入率": true
+        },
+        "lid_after": 100,
+        "util": [
+          31.2,
+          31.2
+        ],
+        "moves": [
+          "move_to_buffer:b0",
+          "place_direct:b1",
+          "place_from_buffer:b0"
+        ],
+        "peak": 1
+      }
+    },
+    "P04_unplaced_lid": {
+      "clear_height": 348.5,
+      "required": 375,
+      "plan": {
+        "solver": "OR-Tools CP-SAT (最优解)",
+        "placed": 0,
+        "unplaced": [
+          "real_01"
+        ],
+        "collision": 0,
+        "checks": {
+          "三维零碰撞校验": true,
+          "层板净高与开盖净空": true,
+          "上方禁叠（no_stack_above）": true,
+          "固定不可动物品锁位": true,
+          "直立与防倒置锁轴": true,
+          "全部在库物品装入率": false
+        },
+        "lid_after": 100,
+        "util": [
+          0,
+          0
+        ],
+        "moves": [],
+        "peak": 0
+      },
+      "text": [
+        "1. 当前在库物品均已处于合理位置，无需调整。"
+      ]
+    },
+    "P05_non_lid_with_explicit_clearance": {
+      "plan": {
+        "solver": "OR-Tools CP-SAT (最优解)",
+        "placed": 2,
+        "unplaced": [],
+        "collision": 0,
+        "checks": {
+          "三维零碰撞校验": true,
+          "层板净高与开盖净空": true,
+          "上方禁叠（no_stack_above）": true,
+          "固定不可动物品锁位": true,
+          "直立与防倒置锁轴": true,
+          "全部在库物品装入率": true
+        },
+        "lid_after": 100,
+        "util": [
+          2.1,
+          2.1
+        ],
+        "moves": [
+          "place_direct:real_01",
+          "place_direct:top"
+        ],
+        "peak": 0
+      },
+      "placement": [
+        {
+          "item_id": "real_01",
+          "comp_id": "comp_01",
+          "center_mm": [
+            50,
+            255,
+            50
+          ],
+          "dims_mm": [
+            80,
+            80,
+            100
+          ],
+          "rotated_90": false,
+          "fixed_in_place": false,
+          "lid_clearance_mm": 70,
+          "zone": "back",
+          "stacked_on": null,
+          "move_instruction": "主柜格左侧靠后稳放位"
+        },
+        {
+          "item_id": "top",
+          "comp_id": "comp_01",
+          "center_mm": [
+            50,
+            255,
+            131
+          ],
+          "dims_mm": [
+            80,
+            80,
+            60
+          ],
+          "rotated_90": false,
+          "fixed_in_place": false,
+          "lid_clearance_mm": 0,
+          "zone": "back",
+          "stacked_on": "real_01",
+          "move_instruction": "主柜格左侧靠后稳放位"
+        }
+      ]
+    },
+    "P06_step_generator_direct": {
+      "before_x": [
+        [
+          25,
+          75
+        ],
+        [
+          225,
+          275
+        ]
+      ],
+      "goal_x": [
+        [
+          10,
+          60
+        ],
+        [
+          70,
+          120
+        ]
+      ],
+      "actions": [
+        [
+          "move_to_buffer",
+          "b"
+        ]
+      ],
+      "peak": 1
+    },
+    "P07_draft_only": {
+      "confirmed": 0,
+      "planned": 6,
+      "strats": {
+        "balanced": {
+          "solver": "OR-Tools CP-SAT (最优解)",
+          "placed": 6,
+          "unplaced": [],
+          "collision": 0,
+          "checks": {
+            "三维零碰撞校验": true,
+            "层板净高与开盖净空": true,
+            "上方禁叠（no_stack_above）": true,
+            "固定不可动物品锁位": true,
+            "直立与防倒置锁轴": true,
+            "全部在库物品装入率": true
+          },
+          "lid_after": 100,
+          "util": [
+            12.8,
+            12.8
+          ],
+          "moves": [
+            "keep_fixed:item_06",
+            "place_direct:item_02",
+            "place_direct:item_03",
+            "place_direct:item_05",
+            "move_to_buffer:item_01",
+            "place_direct:item_04",
+            "place_from_buffer:item_01"
+          ],
+          "peak": 1
+        },
+        "compact": {
+          "solver": "OR-Tools CP-SAT (最优解)",
+          "placed": 6,
+          "unplaced": [],
+          "collision": 0,
+          "checks": {
+            "三维零碰撞校验": true,
+            "层板净高与开盖净空": true,
+            "上方禁叠（no_stack_above）": true,
+            "固定不可动物品锁位": true,
+            "直立与防倒置锁轴": true,
+            "全部在库物品装入率": true
+          },
+          "lid_after": 100,
+          "util": [
+            12.8,
+            12.8
+          ],
+          "moves": [
+            "keep_fixed:item_06",
+            "move_to_buffer:item_01",
+            "move_to_buffer:item_04",
+            "place_direct:item_03",
+            "place_from_buffer:item_04",
+            "place_direct:item_02",
+            "place_direct:item_05",
+            "place_from_buffer:item_01"
+          ],
+          "peak": 2
+        },
+        "easy_access": {
+          "solver": "OR-Tools CP-SAT (最优解)",
+          "placed": 6,
+          "unplaced": [],
+          "collision": 0,
+          "checks": {
+            "三维零碰撞校验": true,
+            "层板净高与开盖净空": true,
+            "上方禁叠（no_stack_above）": true,
+            "固定不可动物品锁位": true,
+            "直立与防倒置锁轴": true,
+            "全部在库物品装入率": true
+          },
+          "lid_after": 100,
+          "util": [
+            12.8,
+            12.8
+          ],
+          "moves": [
+            "keep_fixed:item_06",
+            "place_direct:item_02",
+            "place_direct:item_03",
+            "place_direct:item_04",
+            "place_direct:item_01",
+            "place_direct:item_05"
+          ],
+          "peak": 0
+        }
+      }
+    },
+    "P08_dim_validation": [
+      -10,
+      0,
+      10
+    ],
+    "S01_delete_lock": {
+      "movable_before_draft_confirm_delete": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "final_lock": true
+    },
+    "S02_rename_drops_plan_params": [
+      135,
+      65
+    ],
+    "S03_undo": {
+      "latest": "add_rule",
+      "undone": "已撤回「复核后的杯子：名称→复核后的杯子」",
+      "draft_still_present": true
+    },
+    "S04_rerun": {
+      "before_after": [
+        [
+          "lent",
+          2
+        ],
+        [
+          "stored",
+          1
+        ]
+      ],
+      "last_ledger_action": "lend"
+    }
+  }
+}
