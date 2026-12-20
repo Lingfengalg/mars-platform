@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>手机采集 · MARS</title>
+  <link rel="stylesheet" href="/static/phone.css">
+  <script type="module" src="/static/phone.js"></script>
+</head>
+<body>
+  <header><strong><i></i>MARS</strong><span>空间采集</span><small id="connection">正在配对…</small></header>
+  <main>
+    <section id="pair" hidden>
+      <div>
+        <h2>用手机扫码拍摄</h2>
+        <p>让手机和这台电脑连接同一个可信 Wi-Fi，用系统相机扫码。电脑会同步显示处理进度。</p>
+        <p id="address"></p>
+        <p>仅限本次会话 · 请勿分享二维码</p>
+      </div>
+      <img id="code" alt="手机配对二维码">
+    </section>
+    <section id="capture">
+      <span class="kicker">01 &nbsp; / &nbsp; 现场采集</span>
+      <h1>围着物堆，拍一圈</h1>
+      <p>把一张白色 A4 纸平铺在物堆旁，和物品底部同一平面。纸和背景要有反差，至少 3 张能看清四角。</p>
+      <div class="guide">
+        <svg viewBox="0 0 164 114" role="img" aria-label="相机在不同方位对准中间的物品">
+          <ellipse cx="82" cy="57" rx="69" ry="43" fill="none" stroke="#729ca3" stroke-dasharray="4 4"/>
+          <g fill="#147b73">
+            <circle cx="82" cy="14" r="4"/><circle cx="131" cy="27" r="4"/>
+            <circle cx="151" cy="57" r="4"/><circle cx="131" cy="87" r="4"/>
+            <circle cx="33" cy="27" r="4"/><circle cx="13" cy="57" r="4"/><circle cx="33" cy="87" r="4"/>
+            <rect x="71" y="94" width="22" height="14" rx="3"/><path d="M76 95l2-4h8l2 4z"/>
+          </g>
+          <circle cx="82" cy="101" r="4" fill="#fff"/>
+          <path d="M50 48l24-10 21 10-22 11z" fill="#e5b574"/>
+          <path d="M50 48v19l23 11V59z" fill="#d1914c"/><path d="M73 59l22-11v19L73 78z" fill="#aa6930"/>
+          <path d="M100 37h9v10q6 3 6 9v15q-10 5-21 0V56q0-6 6-9z" fill="#257977"/>
+          <path d="M82 76l14-6 18 8-14 7z" fill="white" stroke="#99b6b4"/>
+        </svg>
+        <div><b>建议 8–12 张</b><p>后置 1×，方向一致。绕行拍侧面，再从斜上方拍缝隙。保持物堆不动。</p></div>
+      </div>
+      <label for="area">分析范围 · 以画面中心附近为准</label>
+      <select id="area"><option value="desk">小范围 &nbsp; 1.2 × 0.96 m</option><option value="floor">大范围 &nbsp; 2.4 × 1.92 m</option></select>
+      <div class="actions">
+        <button id="camera" disabled>拍一张</button><button id="gallery" disabled>从相册选取</button>
+        <input hidden id="shot" type="file" accept="image/*" capture="environment">
+        <input hidden id="files" type="file" multiple accept="image/jpeg,image/png,image/heic,image/heif,image/webp">
+      </div>
+      <div id="thumbs"></div>
+      <div id="summary">已选 0 张 · 至少 4 张</div>
+      <button id="start" class="primary" disabled>上传至推理节点并分析</button>
+    </section>
+    <section id="progress" hidden>
+      <span class="kicker">02 &nbsp; / &nbsp; 远端分析</span>
+      <h1 id="title"></h1>
+      <progress id="meter" max="6"></progress>
+      <p id="tip"></p>
+      <a class="primary" id="review" hidden>查看物品与遮挡空间 →</a>
+      <button id="download" hidden>下载 RGB-D 数据包</button>
+      <button id="clear" hidden>清除本批，重新采集</button>
+    </section>
+    <p role="alert" id="error"></p>
+    <footer>原图经配对电脑发送至指定 SSH 推理节点。处理结束后清理临时原图，结果含照片预览，清除本批后移除。未看见的区域不算可用空位。</footer>
+  </main>
+</body>
+</html>

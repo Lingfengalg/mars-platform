@@ -10,3 +10,4 @@ ortools==9.15.6755
 python-multipart==0.0.34
 pytest==9.2.0
 httpx==0.29.0
+fast-simplification==0.2.0

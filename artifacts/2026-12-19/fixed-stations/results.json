@@ -1,0 +1,467 @@
+{
+  "input": "synthetic fixed_stations.csv",
+  "physical_tests": 0,
+  "models": [
+    {
+      "profile": "drawers",
+      "mm": [
+        820.0,
+        500.0,
+        798.0
+      ],
+      "triangles": 288,
+      "envelope_parts": 12,
+      "facets": 88,
+      "smaller_than_box_pct": 19.131,
+      "outside_vertices": 0
+    },
+    {
+      "profile": "archive",
+      "mm": [
+        291.0,
+        214.0,
+        221.0
+      ],
+      "triangles": 112,
+      "envelope_parts": 1,
+      "facets": 8,
+      "smaller_than_box_pct": 0.003,
+      "outside_vertices": 0
+    },
+    {
+      "profile": "archive",
+      "mm": [
+        324.0,
+        213.0,
+        196.0
+      ],
+      "triangles": 112,
+      "envelope_parts": 1,
+      "facets": 8,
+      "smaller_than_box_pct": 0.003,
+      "outside_vertices": 0
+    },
+    {
+      "profile": "archive",
+      "mm": [
+        260.0,
+        185.0,
+        176.0
+      ],
+      "triangles": 112,
+      "envelope_parts": 1,
+      "facets": 8,
+      "smaller_than_box_pct": 0.003,
+      "outside_vertices": 0
+    },
+    {
+      "profile": "spanner",
+      "mm": [
+        235.0,
+        48.0,
+        10.0
+      ],
+      "triangles": 200,
+      "envelope_parts": 3,
+      "facets": 28,
+      "smaller_than_box_pct": 45.42,
+      "outside_vertices": 0
+    }
+  ],
+  "runs": [
+    {
+      "strategy": "balanced",
+      "uses": "one_per_station",
+      "audit": "BLOCKED",
+      "execution_authorized": false,
+      "fixed": [
+        "共享资料架",
+        "茶水抽屉柜",
+        "阅读书桌"
+      ],
+      "fixed_changed_or_in_steps": [],
+      "fixed_joins": 1,
+      "front_before": [
+        "马克杯"
+      ],
+      "front_after": [],
+      "placed": 15,
+      "original_count": 15,
+      "steps": 13,
+      "buffer_peak": 1,
+      "metrics": {
+        "before": {
+          "loose_small": 10,
+          "grouped": 3,
+          "in_lane": 3,
+          "elevated": 1,
+          "stacked": 0
+        },
+        "after": {
+          "loose_small": 6,
+          "grouped": 14,
+          "in_lane": 0,
+          "elevated": 5,
+          "stacked": 0
+        }
+      },
+      "top_after": [],
+      "total_g": 0,
+      "rating_g": 22000.0,
+      "levels": {
+        "lower": {
+          "group": "共用层架",
+          "load_g": 0,
+          "limit_g": 12000.0,
+          "height_mm": 120.0,
+          "clear_mm": 347.0,
+          "items": []
+        },
+        "middle": {
+          "group": "共用层架",
+          "load_g": 0,
+          "limit_g": 8500.0,
+          "height_mm": 485.0,
+          "clear_mm": 947.0,
+          "items": []
+        }
+      },
+      "failures": [
+        {
+          "code": "BUFFER_CAPACITY",
+          "required": 1
+        }
+      ],
+      "review": []
+    },
+    {
+      "strategy": "balanced",
+      "uses": "by_level",
+      "audit": "PREVIEW",
+      "execution_authorized": false,
+      "fixed": [
+        "共享资料架",
+        "茶水抽屉柜",
+        "阅读书桌"
+      ],
+      "fixed_changed_or_in_steps": [],
+      "fixed_joins": 1,
+      "front_before": [
+        "马克杯"
+      ],
+      "front_after": [],
+      "placed": 15,
+      "original_count": 15,
+      "steps": 11,
+      "buffer_peak": 0,
+      "metrics": {
+        "before": {
+          "loose_small": 10,
+          "grouped": 4,
+          "in_lane": 3,
+          "elevated": 1,
+          "stacked": 0
+        },
+        "after": {
+          "loose_small": 0,
+          "grouped": 14,
+          "in_lane": 0,
+          "elevated": 11,
+          "stacked": 0
+        }
+      },
+      "top_after": [],
+      "total_g": 8580.0,
+      "rating_g": 22000.0,
+      "levels": {
+        "lower": {
+          "group": "工具维修",
+          "load_g": 4710.0,
+          "limit_g": 12000.0,
+          "height_mm": 120.0,
+          "clear_mm": 347.0,
+          "items": [
+            "电工工具箱",
+            "配件盒",
+            "梅开扳手"
+          ]
+        },
+        "middle": {
+          "group": "资料归档",
+          "load_g": 3870.0,
+          "limit_g": 8500.0,
+          "height_mm": 485.0,
+          "clear_mm": 947.0,
+          "items": [
+            "参考资料",
+            "测量记录",
+            "打印手册"
+          ]
+        }
+      },
+      "failures": [],
+      "review": []
+    },
+    {
+      "strategy": "easy_access",
+      "uses": "one_per_station",
+      "audit": "BLOCKED",
+      "execution_authorized": false,
+      "fixed": [
+        "共享资料架",
+        "茶水抽屉柜",
+        "阅读书桌"
+      ],
+      "fixed_changed_or_in_steps": [],
+      "fixed_joins": 1,
+      "front_before": [
+        "马克杯"
+      ],
+      "front_after": [],
+      "placed": 15,
+      "original_count": 15,
+      "steps": 13,
+      "buffer_peak": 1,
+      "metrics": {
+        "before": {
+          "loose_small": 10,
+          "grouped": 3,
+          "in_lane": 3,
+          "elevated": 1,
+          "stacked": 0
+        },
+        "after": {
+          "loose_small": 6,
+          "grouped": 14,
+          "in_lane": 0,
+          "elevated": 5,
+          "stacked": 0
+        }
+      },
+      "top_after": [],
+      "total_g": 0,
+      "rating_g": 22000.0,
+      "levels": {
+        "lower": {
+          "group": "共用层架",
+          "load_g": 0,
+          "limit_g": 12000.0,
+          "height_mm": 120.0,
+          "clear_mm": 347.0,
+          "items": []
+        },
+        "middle": {
+          "group": "共用层架",
+          "load_g": 0,
+          "limit_g": 8500.0,
+          "height_mm": 485.0,
+          "clear_mm": 947.0,
+          "items": []
+        }
+      },
+      "failures": [
+        {
+          "code": "BUFFER_CAPACITY",
+          "required": 1
+        }
+      ],
+      "review": []
+    },
+    {
+      "strategy": "easy_access",
+      "uses": "by_level",
+      "audit": "PREVIEW",
+      "execution_authorized": false,
+      "fixed": [
+        "共享资料架",
+        "茶水抽屉柜",
+        "阅读书桌"
+      ],
+      "fixed_changed_or_in_steps": [],
+      "fixed_joins": 1,
+      "front_before": [
+        "马克杯"
+      ],
+      "front_after": [],
+      "placed": 15,
+      "original_count": 15,
+      "steps": 11,
+      "buffer_peak": 0,
+      "metrics": {
+        "before": {
+          "loose_small": 10,
+          "grouped": 4,
+          "in_lane": 3,
+          "elevated": 1,
+          "stacked": 0
+        },
+        "after": {
+          "loose_small": 0,
+          "grouped": 14,
+          "in_lane": 0,
+          "elevated": 11,
+          "stacked": 0
+        }
+      },
+      "top_after": [],
+      "total_g": 8580.0,
+      "rating_g": 22000.0,
+      "levels": {
+        "lower": {
+          "group": "工具维修",
+          "load_g": 4710.0,
+          "limit_g": 12000.0,
+          "height_mm": 120.0,
+          "clear_mm": 347.0,
+          "items": [
+            "电工工具箱",
+            "配件盒",
+            "梅开扳手"
+          ]
+        },
+        "middle": {
+          "group": "资料归档",
+          "load_g": 3870.0,
+          "limit_g": 8500.0,
+          "height_mm": 485.0,
+          "clear_mm": 947.0,
+          "items": [
+            "参考资料",
+            "测量记录",
+            "打印手册"
+          ]
+        }
+      },
+      "failures": [],
+      "review": []
+    },
+    {
+      "strategy": "compact",
+      "uses": "one_per_station",
+      "audit": "PREVIEW",
+      "execution_authorized": false,
+      "fixed": [
+        "共享资料架",
+        "茶水抽屉柜",
+        "阅读书桌"
+      ],
+      "fixed_changed_or_in_steps": [],
+      "fixed_joins": 1,
+      "front_before": [
+        "马克杯"
+      ],
+      "front_after": [],
+      "placed": 15,
+      "original_count": 15,
+      "steps": 12,
+      "buffer_peak": 0,
+      "metrics": {
+        "before": {
+          "loose_small": 10,
+          "grouped": 3,
+          "in_lane": 3,
+          "elevated": 1,
+          "stacked": 0
+        },
+        "after": {
+          "loose_small": 6,
+          "grouped": 10,
+          "in_lane": 0,
+          "elevated": 5,
+          "stacked": 0
+        }
+      },
+      "top_after": [],
+      "total_g": 0,
+      "rating_g": 22000.0,
+      "levels": {
+        "lower": {
+          "group": "共用层架",
+          "load_g": 0,
+          "limit_g": 12000.0,
+          "height_mm": 120.0,
+          "clear_mm": 347.0,
+          "items": []
+        },
+        "middle": {
+          "group": "共用层架",
+          "load_g": 0,
+          "limit_g": 8500.0,
+          "height_mm": 485.0,
+          "clear_mm": 947.0,
+          "items": []
+        }
+      },
+      "failures": [],
+      "review": []
+    },
+    {
+      "strategy": "compact",
+      "uses": "by_level",
+      "audit": "PREVIEW",
+      "execution_authorized": false,
+      "fixed": [
+        "共享资料架",
+        "茶水抽屉柜",
+        "阅读书桌"
+      ],
+      "fixed_changed_or_in_steps": [],
+      "fixed_joins": 1,
+      "front_before": [
+        "马克杯"
+      ],
+      "front_after": [],
+      "placed": 15,
+      "original_count": 15,
+      "steps": 11,
+      "buffer_peak": 0,
+      "metrics": {
+        "before": {
+          "loose_small": 10,
+          "grouped": 4,
+          "in_lane": 3,
+          "elevated": 1,
+          "stacked": 0
+        },
+        "after": {
+          "loose_small": 0,
+          "grouped": 14,
+          "in_lane": 0,
+          "elevated": 11,
+          "stacked": 0
+        }
+      },
+      "top_after": [],
+      "total_g": 8580.0,
+      "rating_g": 22000.0,
+      "levels": {
+        "lower": {
+          "group": "工具维修",
+          "load_g": 4710.0,
+          "limit_g": 12000.0,
+          "height_mm": 120.0,
+          "clear_mm": 347.0,
+          "items": [
+            "电工工具箱",
+            "配件盒",
+            "梅开扳手"
+          ]
+        },
+        "middle": {
+          "group": "资料归档",
+          "load_g": 3870.0,
+          "limit_g": 8500.0,
+          "height_mm": 485.0,
+          "clear_mm": 947.0,
+          "items": [
+            "参考资料",
+            "测量记录",
+            "打印手册"
+          ]
+        }
+      },
+      "failures": [],
+      "review": []
+    }
+  ]
+}

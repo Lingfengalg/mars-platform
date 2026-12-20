@@ -1,47 +1,59 @@
-# MARS · 多模态感知与三维重建智能收纳系统
+# MARS · 开放空间智能收纳
 
-北京邮电大学雏雁计划 · 2026 年 11 月至 2027 年 4 月 · 团队私有协作仓库
+北邮雏雁计划｜2026-12-20 工程交接版
 
-**当前目标：用一组真实柜格数据验证物品级尺寸、可执行规划与人工复核。** 当前基线能回放合成柜的模型点云、规划给定几何的布局；不能把预设物品和人工输入当作全自动实拍结果。
+**把散落和叠放的物品分类、放稳、取出来。** 桌子、层架、柜体可以同时出现在同一个空间。已有重型家具固定在原位；只安排可搬的散件。柜格是一个子场景，不是整个系统的边界。
 
-## 从这里接手
+[系统架构与数据契约](docs/system-architecture.md) · [本轮五人分工](team/2026-12-21-real-scenes.md) · [实拍实验](artifacts/2026-12-20/real-occlusion/RESULT.md) · [手机与远端部署](artifacts/2026-12-20/phone-scan/RESULT.md) · [Issues](https://github.com/Lingfengalg/mars-platform/issues)
 
-1. [Agent 协作规则与六条铁律](AGENTS.md) · [交接文档](mars-platform/docs/MARS项目完整技术与工程交接文档（2026-12-14）.md)
-2. [本次独立技术评审](reviews/MARS-review-20261214/MARS-review.md) · [35 条验证记录](reviews/MARS-review-20261214/observations.json)
-3. [12/21–27 五人任务与验收](team/2026-12-21.md) · [团队 Issues](https://github.com/Lingfengalg/mars-platform/issues) · [成果模板](artifacts/TEMPLATE.md)
-4. [历史报告全文检索](docs/word-index.md) · [归档清单与来源边界](docs/archive.md) · [初始项目文件索引](docs/baseline.json)
+> 本次为经负责人确认的公开代码与汇总结果。不要在仓库、PR 或 Issue 中粘贴设备地址、账号、口令、密钥、原图、账本或带预览的模型包。此处不提供公共推理服务。
 
-**给新 Agent 的首条消息：** 请先读根目录 AGENTS.md、README、当前 team 任务、交接文档和实测评审。核对所在版本及输入来源，先报告你理解的任务与验收条件，再执行我本次指定的一项工作；完成后按协作规则提交可共享成果并返回远端链接。
+## 现在能做什么
 
-## 仓库地图
+|入口|实现|边界|
+|---|---|---|
+|开放空间工作台|盘点表、固定家具、区域、台面与分层承托；对比原位、候选位置和搬移顺序|输入是人工记录或已核实的几何，不是从照片直接布置房间|
+|物品建模|直接造型、低面多面体包络、着地姿态和接触面；导出模型|扳手平放，按压瓶取泵头完全回弹高度；尺寸和承重仍需核验|
+|手机采集|手机扫描电脑二维码 → 4–12 张同一场景照片 → SSH 远端重建与实例分件 → 返回点云、身份线索和空间切片|需独立配置远端 GPU 和同平面白色 A4 参照；失败要求补拍，不写库存|
+|遮挡复核|对照前后遮挡、单视角与多视角，区分看见的面、通视、未知和冲突|遮挡不表示承托；未知不是空位，通视也不等于可放置|
 
-| 目录 | 内容 |
-|---|---|
-| [mars-platform](mars-platform/) | 主应用：FastAPI、Three.js、统一契约、规划器、SQLite 及 tests。请从这个子目录运行应用。 |
-| [ai-storage-assistant](ai-storage-assistant/) | 旧原型和同级依赖；含 [联调](ai-storage-assistant/integration_lab/)、[A 点云](ai-storage-assistant/role_a_recon/)、[D 标定](ai-storage-assistant/role_d_scale_calib/)、[CAD 与 C 交付](ai-storage-assistant/integration_lab/mars_cad_c_delivery/) |
-| [mars-tidybot-research](mars-tidybot-research/) | 研究材料、会议、周报与历史验证脚本。外部源码、论文及缓存用来源索引代替。 |
-| [reviews](reviews/) | 独立评审、可复跑探针及当次观察，保留历史口径 |
-| [team](team/) / [artifacts](artifacts/) | 当前分工与持续归档；实验说明与机器可读数据一起提交 |
+## 实拍检验：目前还不能自动判空
 
-## 从零运行 CPU 回放
+在远端 RTX 4090 D 上对 **19 个真实场景、152 张图**运行了 DA3-LARGE-1.1 和 Mask R-CNN。每场景按时序均匀抽 8 帧；输入模型的是 RGB，首帧传感器深度单独定标。真实场景没有指定 A4，因此这不是手机端到端精度。
 
-请先让负责人给你的 GitHub 账号授权。Windows PowerShell 示例，使用 Python 3.14，保留两个同级项目目录：
+|公开实拍集|分件命中 / 有效观测|其中重遮挡命中|未拟合工作面|融合冲突|
+|---|---:|---:|---:|---:|
+|HOPEv2 Vicon|261 / 1154|6 / 141|3 / 7|4 / 4|
+|YCB-V|214 / 440|3 / 14|1 / 12|11 / 11|
+|合计|475 / 1594（29.8%）|9 / 155（5.8%）|4 / 19|15 / 15|
+
+每件物品在每个机位各计一次；可见掩码至少 80 像素，IoU ≥ 0.50 才匹配；重遮挡指可见面积不足画内完整投影的一半。拒绝融合的场景仍计入分母。YCB-V 遮挡方向关系命中 57 / 272，模型提出 705 条。以上不是类别准确率。详见[逐帧记录](artifacts/2026-12-20/real-occlusion/scores.json)与[计分实现](artifacts/2026-12-20/real-occlusion/evaluate.py)。
+
+## 第一次运行
+
+在本发布分支的仓库根目录启动。保留同级 `ai-storage-assistant`，其中的 `pixel_to_3d_map.py` 参与三维反查。Windows PowerShell 示例：
 
 ```powershell
-gh repo clone Lingfengalg/mars-platform MARS
-cd MARS/mars-platform
+cd mars-platform
 py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-replay.txt
 .\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider
-.\.venv\Scripts\python.exe -B ..\reviews\MARS-review-20261214\review_probes.py .
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8088
+.\.venv\Scripts\python.exe -B -m uvicorn backend.main:app --host 127.0.0.1 --port 8097
 ```
 
-浏览 [本地工作台](http://127.0.0.1:8088)。首次运行生成自己的本地库。POSIX 系统将虚拟环境解释器换为 .venv/bin/python。上述依赖为本机测试版本快照，不是全平台锁文件；本次使用已有专属环境在仓库副本跑通，未在新机器上安装。GPU 推理与历史 Word 生成是独立环境。
+- [工作台](http://127.0.0.1:8097/) · [原位家具和层架](http://127.0.0.1:8097/?scene=scene_shared_stations&view=after&panel=support&station=1) · [扳手包络及接触面](http://127.0.0.1:8097/?scene=scene_shared_stations&profile=spanner&focus=1&envelope=1&contact=1)。
+- [遮挡复核](http://127.0.0.1:8097/static/occlusion.html) 默认打开合成教学样本。选择“导入 RGB-D”可看已有配准包。**要看真实数据**，按[实拍说明](artifacts/2026-12-20/real-occlusion/RESULT.md)复跑，在本机打开 `local_only/bop-real/review/index.html`，不要把预览页提交。
+- [电脑扫码入口](http://127.0.0.1:8098/) 须单独启动。见[应用运行说明](mars-platform/README.md)，不要把带台账的 8097 端口暴露给局域网。
+- 实测在已有 CPU 环境通过 214 项测试。依赖文件是环境快照；不是新机器全平台保证，也不代表实物收纳通过。
 
-## 目前不能忽视的限制
+## 工程地图
 
-- `scene_real_v1_gt_template.json` 有预填预测例值。仅凭模板得到的 0.51% 不是实拍成绩。点云路径错误可能静默回退，缺预测时可能得到 0% 误差。
-- 当前几何入口仍用合成 A4 端点和双层柜假设。物品识别、真实标定、遮挡复核没有自动端到端验收。
-- 规划存在固定件、上方留空、未放置、搬移未完成等反例。阶段性最优或零碰撞不等于真人可执行。先读评审第 2、3、8、15 章。
-- 不要用正式库存试验重跑或撤回；测试使用临时库。勿用公开链接分享本仓库数据，勿提交个人凭据或未脱敏原图。
+|想了解|代码与证据|
+|---|---|
+|真实模型与外形|[建模](artifacts/2026-12-19/object-twins/RESULT.md) · [低面与姿态](artifacts/2026-12-19/open-space/RESULT.md) · [小容器多面体排布](artifacts/2026-12-19/support-packing/RESULT.md)|
+|空间规划与取放|[固定家具](artifacts/2026-12-19/anchors/RESULT.md) · [层架](artifacts/2026-12-19/tiered-space/RESULT.md) · [贴邻操作区](artifacts/2026-12-19/fixed-stations/RESULT.md)|
+|多视角证据|[采集和遮挡](mars-platform/mars_vision/) · [RGB-D 包格式与合成对照](artifacts/2026-12-19/occlusion/RESULT.md) · [实拍代码](artifacts/2026-12-20/real-occlusion/)|
+|验证和变更|[预检](mars-platform/mars_preflight/README.md) · [应用测试](mars-platform/tests/) · [工程评审](reviews/MARS-review-20261214/MARS-review.md) · [成果模板](artifacts/TEMPLATE.md)|
+|历史与协作|[团队规则](AGENTS.md) · [交接第二章](mars-platform/docs/MARS项目完整技术与工程交接文档（2026-12-14）.md) · [归档说明](docs/archive.md) · [检索](docs/word-index.md)|
+
+旧的手工模板、合成柜回放和预填日志只作历史对照；不以模板成绩、求解器返回值或单测数代替实拍与真人执行验收。

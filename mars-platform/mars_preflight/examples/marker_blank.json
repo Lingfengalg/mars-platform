@@ -1,0 +1,12 @@
+{
+  "marker_id": "tri_01",
+  "units": "mm",
+  "cooled": null,
+  "flat": null,
+  "grooves_ok": null,
+  "readings_mm": {
+    "X": [null, null, null],
+    "Y": [null, null, null],
+    "Z": [null, null, null]
+  }
+}
