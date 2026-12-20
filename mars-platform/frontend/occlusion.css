@@ -1,0 +1,52 @@
+body { color:#162c3b; background:#f1f5f6; }
+header,nav,.bar,.heading,#modes,#slice label,#legend { display:flex; align-items:center; gap:14px; }
+header { background:white; min-height:64px; padding:12px 3vw; border-bottom:1px solid #d8e2e5; flex-wrap:wrap; }
+h1,h2,h3,p { margin:0; }
+h1 { font-size:19px; padding-left:18px; border-left:1px solid #d1dfe3; }
+h2 { font-size:17px; }
+h3 { font-size:14px; margin:4px 0 9px; }
+#source, #total, .caption, details, aside p, #legend { color:#576d78; font-size:13px; }
+nav { margin-left:auto; }
+a,button { color:#0e5a75; text-decoration:none; font:inherit; font-weight:600; }
+button { background:none; padding:6px 8px; border:0; cursor:pointer; border-radius:6px; }
+button:hover, a:hover { color:#0b4354; background:#eaf1f4; }
+button:disabled { opacity:.5; cursor:wait; }
+input { accent-color:#0c6476; }
+main { max-width:1490px; margin:0 auto; display:grid; grid-template-columns:minmax(0, 1fr) clamp(330px,29vw,395px); gap:20px; padding:22px 3vw; }
+#status { max-width:1400px; margin:20px auto 0; padding:10px 3vw; color:#805025; }
+section, aside { min-width:0; align-self:start; border-radius:12px; background:white; border:1px solid #d8e2e5; overflow:hidden; }
+.bar, .heading { justify-content:space-between; padding:14px 18px; }
+#modes { background:#edf3f5; border-radius:8px; padding:3px; gap:2px; }
+#modes button { padding:7px 14px; color:#4d6371; font-size:13px; }
+#modes button[aria-pressed=true] { color:#0e5a75; background:#fff; box-shadow:0 1px 3px #23475025; }
+.bar label { font-size:13px; display:flex; align-items:center; gap:5px; }
+.screen { background:#e8eeef; position:relative; display:grid; place-items:center; }
+canvas { display:block; width:100%; height:auto; max-height:clamp(300px,54vh,690px); object-fit:contain; cursor:crosshair; }
+#viewTitle { position:absolute; top:12px; left:14px; background:#fffe; color:#24404d; font-size:12px; padding:5px 10px; border-radius:5px; pointer-events:none; }
+.caption { padding:12px 18px 8px; line-height:1.6; }
+#views { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); padding:6px 16px 14px; gap:6px; }
+#views button { padding:3px; border:2px solid transparent; font-size:12px; color:#4d6371; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#views button[aria-pressed=true], #choices button[aria-pressed=true] { border-color:#14778b; color:#0e5a75; background:#e8f5f6; }
+#views img { width:100%; aspect-ratio:1.6; display:block; border-radius:3px; object-fit:cover; margin-bottom:4px; }
+#choices { display:grid; grid-template-columns:repeat(4, 1fr); padding:0 16px 14px; gap:6px; max-height:195px; overflow:auto; }
+#choices button, #relations button { border:1px solid #dbe5e8; font-size:13px; font-variant-numeric:tabular-nums; }
+#choices button { display:flex; align-items:center; justify-content:center; gap:6px; background:#fafcfc; }
+#choices button.faint { border-style:dashed; color:#738792; }
+i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; }
+aside>div:not(:first-child):not(#choices), details { border-top:1px solid #e1e9ec; padding:14px 18px; }
+aside p, details p { line-height:1.7; margin:6px 0; }
+aside button.link { padding:3px 0; text-align:left; font-size:13px; }
+#relations button { margin:0 6px 5px 0; }
+#target h2 { color:#0e5a75; font-size:18px; }
+#target em { font-size:12px; font-style:normal; font-weight:500; margin-left:10px; color:#99601b; }
+summary { cursor:pointer; }
+#slice { padding:12px 18px 0; }
+#slice input { flex:auto; min-width:70px; }
+#legend { flex-wrap:wrap; gap:5px 12px; margin-top:8px; font-size:12px; }
+.meter { display:flex; height:11px; margin:8px 0; border-radius:3px; overflow:hidden; }
+@media(max-width:940px) { main { grid-template-columns:minmax(0,1fr); gap:12px; } #source { order:4; width:100%; } #choices { grid-template-columns:repeat(6,1fr); } }
+@media(max-width:600px) {
+  header {gap:9px;} nav {width:100%;} nav .primary-btn {margin-left:auto;}
+  .bar {flex-wrap:wrap; gap:8px; padding:10px;} #modes button { padding:6px 9px; }
+  #views,#choices { grid-template-columns:repeat(4,1fr); } main {padding:10px;} #viewTitle {top:5px; left:6px; padding:3px 6px; font-size:11px;}
+}

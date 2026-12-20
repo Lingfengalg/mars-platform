@@ -1,0 +1,206 @@
+{
+  "synthetic_only": true,
+  "grid_mm": 5,
+  "seed": 5211,
+  "cases": [
+    {
+      "bounds_mm": [
+        235,
+        64,
+        110
+      ],
+      "input": [
+        [
+          "spanner",
+          [
+            235,
+            48,
+            10
+          ],
+          [
+            0,
+            16
+          ]
+        ],
+        [
+          "case",
+          [
+            50,
+            22,
+            12
+          ],
+          [
+            90,
+            0
+          ]
+        ]
+      ],
+      "gap_mm": 10,
+      "status": "PREVIEW",
+      "placed": 2,
+      "errors": [],
+      "steps_replayed": 1,
+      "buffer_peak": 0,
+      "centers_mm": [
+        [
+          117.5,
+          40.0,
+          5.0
+        ],
+        [
+          100.0,
+          11.0,
+          6.0
+        ]
+      ],
+      "aabb_gap_mm": -6.0,
+      "poly_gap_mm": 10.3676,
+      "fixed_unchanged": true
+    },
+    {
+      "bounds_mm": [
+        235,
+        64,
+        110
+      ],
+      "input": [
+        [
+          "spanner",
+          [
+            235,
+            48,
+            10
+          ],
+          [
+            0,
+            16
+          ]
+        ],
+        [
+          "case",
+          [
+            50,
+            22,
+            12
+          ],
+          [
+            90,
+            0
+          ]
+        ]
+      ],
+      "gap_mm": 12,
+      "status": "BLOCKED",
+      "placed": 1,
+      "errors": [
+        "FINAL_MISMATCH",
+        "UNPLACED"
+      ],
+      "steps_replayed": 0,
+      "buffer_peak": 0
+    },
+    {
+      "bounds_mm": [
+        180,
+        180,
+        200
+      ],
+      "input": [
+        [
+          "cylinder",
+          [
+            100,
+            100,
+            75
+          ],
+          [
+            0.17,
+            79.6
+          ]
+        ],
+        [
+          "cylinder",
+          [
+            100,
+            100,
+            75
+          ],
+          [
+            80,
+            0
+          ]
+        ]
+      ],
+      "gap_mm": 16,
+      "status": "PREVIEW",
+      "placed": 2,
+      "errors": [],
+      "steps_replayed": 0,
+      "buffer_peak": 0,
+      "centers_mm": [
+        [
+          50.17,
+          129.6,
+          37.5
+        ],
+        [
+          130.0,
+          50.0,
+          37.5
+        ]
+      ],
+      "aabb_gap_mm": -20.17,
+      "poly_gap_mm": 16.1415,
+      "fixed_unchanged": true
+    },
+    {
+      "bounds_mm": [
+        180,
+        180,
+        200
+      ],
+      "input": [
+        [
+          "cylinder",
+          [
+            100,
+            100,
+            75
+          ],
+          [
+            0.17,
+            79.6
+          ]
+        ],
+        [
+          "cylinder",
+          [
+            100,
+            100,
+            75
+          ],
+          [
+            80,
+            0
+          ]
+        ]
+      ],
+      "gap_mm": 16.2,
+      "status": "BLOCKED",
+      "placed": 1,
+      "errors": [
+        "FINAL_MISMATCH",
+        "UNPLACED"
+      ],
+      "steps_replayed": 0,
+      "buffer_peak": 0
+    }
+  ],
+  "pairwise": {
+    "pairs": 432,
+    "box_admitted": 278,
+    "poly_admitted": 302,
+    "false_pass_vs_poly": 0,
+    "false_reject_vs_poly": 0
+  }
+}

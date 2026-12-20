@@ -1,0 +1,12 @@
+{
+  "capture_id": null,
+  "run_id": null,
+  "units": null,
+  "calibration": {
+    "method": "a4_2d",
+    "scale_mm_per_unit": null,
+    "edge_ids": ["a4.X", "a4.Y"]
+  },
+  "boxes": {"cabinet": [null, null, null], "item_01": [null, null, null]},
+  "review_axes": {"item_01": ["Y"]}
+}

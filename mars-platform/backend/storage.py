@@ -16,6 +16,10 @@ from typing import Any, Iterator
 from mars_core.schemas import LedgerEvent, SceneState
 
 
+class SceneConflict(Exception):
+    """另一个写入已完成，或指定场景已经存在。"""
+
+
 def _now() -> str:
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
@@ -61,11 +65,15 @@ class MarsStore:
                     detail TEXT NOT NULL,
                     borrower TEXT,
                     prev_item_json TEXT,
+                    prev_state_json TEXT,
                     created_at TEXT NOT NULL,
                     reverted INTEGER NOT NULL DEFAULT 0
                 )
                 """
             )
+            columns = {r["name"] for r in con.execute("PRAGMA table_info(ledger_events)")}
+            if "prev_state_json" not in columns:
+                con.execute("ALTER TABLE ledger_events ADD COLUMN prev_state_json TEXT")
             con.execute(
                 """
                 CREATE TABLE IF NOT EXISTS app_config (
@@ -86,6 +94,7 @@ class MarsStore:
                 "title": r["title"],
                 "model_name": st["recon"]["model_name"],
                 "n_items": len(st["items"]),
+                "kind": "space" if st.get("space") else "cabinet",
                 "confirmed_items": sum(1 for i in st["items"] if i["review_status"] == "confirmed"),
                 "updated_at": r["updated_at"],
             })
@@ -98,8 +107,11 @@ class MarsStore:
             return None
         return SceneState.model_validate_json(row["state_json"])
 
-    def save_scene(self, state: SceneState) -> None:
+    def save_scene(self, state: SceneState, *, create_only: bool = False) -> None:
         with self._conn() as con:
+            con.execute("BEGIN IMMEDIATE")
+            if create_only and con.execute("SELECT 1 FROM scenes WHERE scene_id=?", (state.scene_id,)).fetchone():
+                raise SceneConflict("场景已存在，请使用新编号")
             con.execute(
                 """
                 INSERT INTO scenes(scene_id, title, state_json, updated_at)
@@ -112,36 +124,26 @@ class MarsStore:
                 (state.scene_id, state.title, state.model_dump_json(), _now()),
             )
 
-    def add_ledger_event(
-        self,
-        scene_id: str,
-        item_id: str,
-        action: str,
-        detail: str,
-        prev_item_snapshot: dict[str, Any] | None = None,
-        borrower: str | None = None,
-    ) -> LedgerEvent:
-        ts = _now()
-        prev_json = json.dumps(prev_item_snapshot, ensure_ascii=False) if prev_item_snapshot is not None else None
+    def commit_change(self, state: SceneState, item_id: str, action: str, detail: str,
+                      *, borrower: str | None = None) -> None:
+        """在锁外完成规划，短事务内比较版本、写入状态和逆操作；不单独提交事件。"""
+        current_rev = state.revision
+        updated = state.model_copy(update={"revision": current_rev + 1}).model_dump_json()
         with self._conn() as con:
-            cur = con.execute(
-                """
-                INSERT INTO ledger_events(scene_id, item_id, action, detail, borrower, prev_item_json, created_at, reverted)
-                VALUES(?, ?, ?, ?, ?, ?, ?, 0)
-                """,
-                (scene_id, item_id, action, detail, borrower, prev_json, ts),
+            con.execute("BEGIN IMMEDIATE")
+            row = con.execute("SELECT state_json FROM scenes WHERE scene_id=?", (state.scene_id,)).fetchone()
+            if not row or json.loads(row["state_json"]).get("revision", 0) != current_rev:
+                raise SceneConflict("场景已变化，请刷新后重试")
+            ts = _now()
+            con.execute("UPDATE scenes SET state_json=?, updated_at=? WHERE scene_id=?",
+                        (updated, ts, state.scene_id))
+            con.execute(
+                """INSERT INTO ledger_events
+                   (scene_id, item_id, action, detail, borrower, prev_state_json, created_at)
+                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                (state.scene_id, item_id, action, detail, borrower, row["state_json"], ts),
             )
-            eid = int(cur.lastrowid)
-        return LedgerEvent(
-            event_id=eid,
-            scene_id=scene_id,
-            item_id=item_id,
-            action=action,  # type: ignore[arg-type]
-            detail=detail,
-            borrower=borrower,
-            created_at=ts,
-            reverted=False,
-        )
+        state.revision = current_rev + 1
 
     def list_ledger(self, scene_id: str, limit: int = 40) -> list[LedgerEvent]:
         with self._conn() as con:
@@ -169,23 +171,29 @@ class MarsStore:
             for r in rows
         ]
 
-    def undo_last_event(self, scene_id: str) -> tuple[bool, str, dict[str, Any] | None]:
+    def undo_last_event(self, scene_id: str, expected_revision: int | None = None) -> tuple[str, SceneState]:
+        """严格逆序；遇到旧版不可逆记录明确停止，绝不跨过它回滚另一事件。"""
         with self._conn() as con:
+            con.execute("BEGIN IMMEDIATE")
+            current = con.execute("SELECT state_json FROM scenes WHERE scene_id=?", (scene_id,)).fetchone()
+            if current is None:
+                raise SceneConflict("场景不存在")
+            revision = json.loads(current["state_json"]).get("revision", 0)
+            if expected_revision is not None and revision != expected_revision:
+                raise SceneConflict("场景已变化，请刷新确认要撤回的记录")
             row = con.execute(
-                """
-                SELECT event_id, item_id, action, detail, prev_item_json
-                FROM ledger_events
-                WHERE scene_id = ? AND reverted = 0 AND prev_item_json IS NOT NULL
-                ORDER BY event_id DESC
-                LIMIT 1
-                """,
+                """SELECT event_id, detail, prev_state_json FROM ledger_events
+                   WHERE scene_id=? AND reverted=0 ORDER BY event_id DESC LIMIT 1""",
                 (scene_id,),
             ).fetchone()
-            if not row:
-                return False, "当前没有可撤回的操作记录", None
-            con.execute("UPDATE ledger_events SET reverted = 1 WHERE event_id = ?", (row["event_id"],))
-            prev_item = json.loads(row["prev_item_json"])
-            return True, f"已撤回「{row['detail']}」", prev_item
+            if not row or not row["prev_state_json"]:
+                raise ValueError("无可撤回操作，或最近的旧记录没有完整快照")
+            previous = SceneState.model_validate_json(row["prev_state_json"])
+            previous.revision = revision + 1
+            con.execute("UPDATE ledger_events SET reverted=1 WHERE event_id=?", (row["event_id"],))
+            con.execute("UPDATE scenes SET state_json=?,updated_at=? WHERE scene_id=?",
+                        (previous.model_dump_json(), _now(), scene_id))
+            return f"已撤回「{row['detail']}」", previous
 
     def get_config(self, key: str, default: str = "") -> str:
         with self._conn() as con:
