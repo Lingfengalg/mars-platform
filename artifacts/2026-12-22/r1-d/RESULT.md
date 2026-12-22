@@ -3,8 +3,8 @@
 - 日期 / 人员 / 关联 Issue：2026-12-22 / 耿東轩 / #10
 - 输入类型：公开实拍冻结预测的 CPU 回放；非新模型、非手机 A4 现场验收
 - 基线版本 / 数据批次 / 模型参数 / 代码变更：d015e24；HOPE 43/44/45、YCB-V 52 与对照 HOPE 42、YCB-V 51；DA3-LARGE-1.1（use_ray_pose=True，448）+ Mask R-CNN v2 的冻结预测；无模型/阈值修改；新增诊断脚本 `diagnose_candidates.py`。
-- 可共享的交付路径与说明：`artifacts/2026-12-22/r1-d/`；本目录只含聚合统计、脚本与本说明，不含原图、掩码、点图、设备配置或权重。
-- 复现命令、环境、输入来源：在 R1-D 包目录运行 `python -B -X utf8 run.py --verify`、`python -B -X utf8 run.py --focus --out <new-dir>`；再用 `python r1d_diagnose.py --package <R1-D package> --out <new-dir>` 生成诊断 CSV。CPU、Python 3.13.5；包建议 3.14；本机 6 组基线分数与包内 baseline 完全一致。
+- 可共享的交付路径与说明：`artifacts/2026-12-22/r1-d/`；含 `calibration_cases.csv`（6 组重点）、`a4_control.csv`（HOPE 41 缺 A4 的软件控制）、`per_view.csv`、`candidate_diagnostics.csv`、`diagnose_candidates.py` 与本说明；不含原图、掩码、点图、设备配置或权重。
+- 复现命令、环境、输入来源：在 R1-D 包目录运行 `python -B -X utf8 run.py --verify`、`python -B -X utf8 run.py --focus --out <new-dir>`；再用 `python diagnose_candidates.py --package <R1-D package> --out <new-dir>` 生成诊断 CSV。CPU、Python 3.13.5；包建议 3.14；本机 6 组基线分数与包内 baseline 完全一致。
 - 验证结果与分母（通过 / 失败 / 未执行）：
   - 文件/预测校验：98 个文件、19 份预测 SHA-256、152 帧通过。
   - 重点 6 组：4 组 `score_below_threshold` 复现，2 组通过对照 `accepted_not_verified` 复现；6/6 基线分数一致。
