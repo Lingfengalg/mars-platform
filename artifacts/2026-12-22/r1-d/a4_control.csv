@@ -1,0 +1,2 @@
+﻿scene,method,expected,actual,physical_phone,height_error_mm
+hope_000041,"frozen DA3, CPU register",reject_missing_A4,未能在不同角度确认同一张 A4。把一张白色 A4 平铺在物堆旁同一深色平面，不要挡角；从左右斜上方各补拍，让四角在至少 3 张里完整可见。,NOT_TESTED,NA
