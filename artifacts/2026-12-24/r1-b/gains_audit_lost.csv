@@ -1,0 +1,3 @@
+﻿scene,view0,frame_id,gt_index0,visible_px,full_px,heavy,base_iou,cand_best_iou
+hope_000041,1,8,6,778,814,0,0.5585,0.3485
+hope_000042,6,45,26,344,525,0,0.5037,0.4079
