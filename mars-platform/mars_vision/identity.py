@@ -74,7 +74,7 @@ def _overlaps(layers, count, noise):
 def _edges(parts, votes, relaxed):
     edges = []
     for a, b in combinations(parts.values(), 2):
-        if a.frame == b.frame or a.level != b.level:
+        if a.frame == b.frame:
             continue
         i, j = a.idx, b.idx
         forward, back = int(votes[i, j]), int(votes[j, i])
