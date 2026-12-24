@@ -1,0 +1,3 @@
+﻿scene,view0,frame_id,gt_index0,visible_px,full_px,heavy,base_label,cand_label,base_iou,cand_iou,base_vs_cand_mask_iou,base_mask_px,cand_mask_px,intersection_px
+hope_000041,1,8,15,1129,1331,0,72,59,0.5823,0.5356,0.4155,659,1586,659
+hope_000041,6,49,15,1592,2069,0,72,59,0.5386,0.6748,0.4229,899,2126,899
