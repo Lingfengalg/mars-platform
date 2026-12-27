@@ -1,0 +1,17 @@
+split,scene,variant,plane_refused,eligible,heavy,count,hit,heavy_hit
+icbin,icbin_000001,frozen,0,143,50,95,68,3
+icbin,icbin_000001,S2,0,143,50,173,84,10
+icbin,icbin_000001,S3,0,143,50,172,78,5
+icbin,icbin_000001,T3,0,143,50,156,71,3
+icbin,icbin_000002,frozen,0,40,3,21,7,1
+icbin,icbin_000002,S2,0,40,3,74,15,1
+icbin,icbin_000002,S3,0,40,3,93,16,1
+icbin,icbin_000002,T3,0,40,3,87,9,1
+icbin,icbin_000003,frozen,0,146,63,73,54,4
+icbin,icbin_000003,S2,0,146,63,136,74,10
+icbin,icbin_000003,S3,0,146,63,134,72,9
+icbin,icbin_000003,T3,0,146,63,133,62,8
+lmo,lmo_000002,frozen,0,58,7,97,9,0
+lmo,lmo_000002,S2,0,58,7,195,16,0
+lmo,lmo_000002,S3,0,58,7,233,17,0
+lmo,lmo_000002,T3,0,58,7,229,26,0

@@ -1,0 +1,17 @@
+scene,variant,refusal
+icbin_000001,frozen,none
+icbin_000001,S2,none
+icbin_000001,S3,none
+icbin_000001,T3,none
+icbin_000002,frozen,none
+icbin_000002,S2,none
+icbin_000002,S3,none
+icbin_000002,T3,none
+icbin_000003,frozen,fragment_limit_480
+icbin_000003,S2,none
+icbin_000003,S3,none
+icbin_000003,T3,fragment_limit_480
+lmo_000002,frozen,none
+lmo_000002,S2,none
+lmo_000002,S3,fragment_limit_480
+lmo_000002,T3,none

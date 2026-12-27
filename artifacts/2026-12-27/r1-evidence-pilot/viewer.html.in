@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>MARS｜实拍分件复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1520px;background:#f1f5f7;color:#163143;font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif;padding:28px 3vw}
+header,nav,.controls,.tools,.pane div,.item{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,.pane div{justify-content:space-between}
+header{border-top:5px solid #12405a;padding:15px 0 0}small,.light{color:#506477}small{font-size:13px}.tag{font-size:12px;letter-spacing:1.5px;color:#176558;font-weight:bold}
+h1{font-size:clamp(22px,2.2vw,31px);margin:2px 0 12px;letter-spacing:.3px}h2{font-size:20px;margin:0}
+button,select{border-radius:6px;border:1px solid #b6c6cf;color:#14384a;background:white;min-height:39px;padding:7px 14px;font:inherit;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:#146256}button.on,button[aria-pressed=true]{background:#12475f;color:white;border-color:#12475f}button:focus-visible,select:focus-visible{outline:3px solid #ecac50}
+section{background:#fff;border:1px solid #d4dfe5;border-radius:10px;padding:16px 18px;margin:13px 0}nav{border-bottom:1px solid #dce6ec;padding-bottom:13px}
+.controls{margin:14px 0 0}.controls select{flex:1;min-width:240px}.tools{gap:12px;font-size:14px}.tools label{cursor:pointer}
+input{accent-color:#14596a;width:16px;height:16px;vertical-align:-3px}#position{min-width:52px;text-align:center}#pill{padding:3px 9px;border-radius:4px;font-weight:bold;background:#e7f5ef;color:#156551}#pill.loss{color:#9c372b;background:#fbe9e3}
+.item{margin:7px 0 12px}.legend{display:inline-block;vertical-align:-2px;border-radius:2px;width:13px;height:13px;background:#00e8dc;border:1px solid #17887e;margin-right:5px}
+.legend.two{background:#ffae35;border-color:#af6607}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:13px}
+.pane{background:#f5f8fa;border:1px solid #d3dfe6;border-radius:6px;overflow:hidden}.pane div{padding:10px 11px}.pane strong{font-size:16px}.pane canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#1b3346}
+.hit{font-weight:bold;color:#08614c}.miss{font-weight:bold;color:#a04630}p{margin:7px 0 0}footer{font-size:13px;color:#516779}
+@media(max-width:920px){.grid{grid-template-columns:1fr}.controls select{flex-basis:100%;min-width:0}section{padding:12px}body{padding:12px}button{padding:6px 9px}nav{gap:6px}.tools{gap:9px}}
+</style></head><body>
+<header><div><div class="tag">MARS　／　R1　·　2026.12.27</div><h1>实拍分件复核</h1></div><small>内部资料　·　含真实图像，仅限本地查看</small></header>
+<section><nav id="filters" aria-label="筛选案例"></nav>
+<div class="controls"><select id="case" aria-label="选择场景和物品"></select><button id="prev">← 上一例</button><span id="position"></span><button id="next">下一例 →</button></div></section>
+<section>
+<div class="item"><span id="pill"></span><h2 id="title"></h2><span id="detail" class="light"></span></div>
+<div class="tools"><label><input type="checkbox" checked id="gt"><i class="legend"></i>可见真值</label><label><input type="checkbox" checked id="pred"><i class="legend two"></i>关联后轮廓</label>
+<label><input type="checkbox" id="zoom">局部放大</label><button id="clean" aria-pressed="false">只看原图</button></div>
+<div class="grid" id="views"></div>
+<p id="meaning"></p><small>三列是同一张照片。青线只描出物品的可见部分，橙线是预测轮廓；完全重合处用双色交替。局部放大以可见真值为中心，仅便于事后复核。</small>
+</section>
+<footer>按物品 × 机位计数。可见面积至少 80 像素，轮廓交并比（IoU）至少 0.50，一对一匹配。未命中时展示重叠最高的候选；没有交集或被拒绝则不画预测。GT 编号从 0 起，不跨机位推定同一身份。<br>
+当前为诊断样例，不是准确率统计。保留 S2 全部丢失和重遮挡新增命中，另取每组首个普通新增和首个重遮挡未命中。独立工作面标注涉及的 6 组均不展示。无定位上传、外部资源或模型推理。</footer>
+<script>
+"use strict";
+const data=__DATA__, q=id=>document.getElementById(id);
+const labels={loss:'原命中丢失',hard_gain:'重遮挡找回',hard_miss:'重遮挡仍漏',gain:'其他新增'};
+const modes=['S0','S2','T3'], tips=['原方案','低分候选','原方案 + SAM 点提议'];
+const panels=modes.map((mode,i)=>{
+ const pane=document.createElement('div');pane.className='pane';pane.innerHTML='<div><strong>'+mode+' · '+tips[i]+'</strong><span></span></div><canvas></canvas><div><b></b><small></small></div>';q('views').append(pane);return pane});
+let key='loss',chosen=0,subset=[],clean=false,version=0;
+const fmt=e=>e.scene.replace('hopeval_','HOPE 开发 ').replace('hope_','HOPE ').replace('ycbv_','YCB-V ').replace('icbin_','IC-BIN ').replace('lmo_','LM-O ').replace(/ 0+([1-9])/,' $1')+' · 帧 '+e.frame+' · GT '+e.gt0;
+function change(k){
+ key=k;chosen=0;subset=data.events.filter(x=>x.event===key);
+ for(const b of q('filters').children)b.setAttribute('aria-pressed',String(b.dataset.k===k));
+ q('case').replaceChildren(...subset.map((e,i)=>new Option(fmt(e),i)));draw();
+}
+for(const [k,text] of Object.entries(labels)){
+ const btn=document.createElement('button');btn.textContent=text+'  '+data.events.filter(e=>e.event===k).length;btn.dataset.k=k;btn.onclick=()=>change(k);q('filters').append(btn)
+}
+function unpack(str,size){let raw=atob(str);return Uint8Array.from({length:size},(_,i)=>(raw.charCodeAt(i>>3)>>(7-(i&7)))&1)}
+function edge(mask,i,w,h){return mask[i] && (i<w||i>=w*(h-1)||i%w===0||i%w===w-1||!mask[i-1]||!mask[i+1]||!mask[i-w]||!mask[i+w])}
+async function draw(){
+ const token=++version,e=subset[chosen];if(!e)return;
+ q('case').selectedIndex=chosen;q('position').textContent=(chosen+1)+' / '+subset.length;
+ q('pill').textContent=labels[key];q('pill').className=key;q('title').textContent=fmt(e);
+ q('detail').textContent='可见 '+e.visible_px+' / '+e.full_px+' 像素 · '+(e.heavy?'重遮挡':'普通遮挡');
+ q('meaning').textContent=e.S0_refused?'原方案在关联阶段拒绝了整组，新增命中不全是边界改善。':({loss:'对照青线，看看新增候选是否切走了原本正确的物品。',hard_gain:'原方案未能匹配，这个机位加入低分候选后找回了重遮挡物品。',hard_miss:'两种主方案都未通过匹配。检查是否切碎、粘连，或根本没有提议。',gain:'原方案未匹配，S2 新增命中。单个机位找回不代表已确认物品身份。'}[key]);
+ const image=new Image();image.src='data:image/png;base64,'+data.images[e.image];await image.decode();if(version!==token)return;
+ const w=image.width,h=image.height, [gt,...pred]=e.masks.map(s=>unpack(s,w*h));
+ let sx=0,sy=0,cw=w,ch=h;
+ if(q('zoom').checked){
+ let x1=w,x2=0,y1=h,y2=0;for(let i=0;i<w*h;i++)if(gt[i]){const x=i%w,y=Math.floor(i/w);x1=Math.min(x,x1);x2=Math.max(x,x2);y1=Math.min(y,y1);y2=Math.max(y,y2)}
+ cw=Math.min(w,Math.max(120,Math.ceil(Math.max(x2-x1,(y2-y1)*w/h)*1.65)));ch=Math.min(h,Math.ceil(cw*h/w));
+ sx=Math.max(0,Math.min(w-cw,Math.round((x2+x1-cw)/2)));sy=Math.max(0,Math.min(h-ch,Math.round((y2+y1-ch)/2)));
+ }
+ panels.forEach((p,j)=>{
+ const m=modes[j],ok=e[m+'_hit'],refused=e[m+'_refused'],can=p.querySelector('canvas'),status=p.querySelector('span');
+ status.textContent=refused?'整组拒绝':(ok?'命中':'未命中');status.className=ok?'hit':'miss';
+ p.querySelector('b').textContent=refused?'无输出':'IoU '+e[m+'_iou'].toFixed(3);
+ p.querySelector('small').textContent=e[m+'_track']?'轨迹 '+e[m+'_track']:'无对应轨迹';
+ can.width=cw;can.height=ch;can.setAttribute('aria-label',m+' '+fmt(e));
+ const ctx=can.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,sx,sy,cw,ch,0,0,cw,ch);
+ if(clean)return;
+ const pic=ctx.getImageData(0,0,cw,ch),rgb=pic.data,showG=q('gt').checked,showP=q('pred').checked;
+ for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){
+ const i=(y+sy)*w+x+sx,b=(y*cw+x)*4,g=showG&&edge(gt,i,w,h),o=showP&&edge(pred[j],i,w,h);
+ if(g||o){
+ const useG=g&&(!o||(x+y)%5<3);rgb[b]=useG?0:255;rgb[b+1]=useG?255:165;rgb[b+2]=useG?228:18;
+ }else if(showP&&pred[j][i]){rgb[b]=.8*rgb[b]+51;rgb[b+1]=.8*rgb[b+1]+30;rgb[b+2]*=.8}
+ }
+ ctx.putImageData(pic,0,0)
+ })
+}
+function step(d){chosen=(chosen+d+subset.length)%subset.length;draw()}
+q('prev').onclick=()=>step(-1);q('next').onclick=()=>step(1);q('case').onchange=e=>{chosen=+e.target.value;draw()};
+for(const id of ['gt','pred','zoom'])q(id).onchange=draw;
+q('clean').onclick=()=>{clean=!clean;q('clean').setAttribute('aria-pressed',String(clean));q('clean').textContent=clean?'恢复轮廓':'只看原图';draw()};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+change(key);
+</script></body></html>

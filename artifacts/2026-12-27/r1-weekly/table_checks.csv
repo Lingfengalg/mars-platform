@@ -1,0 +1,15 @@
+reference,replay,verified_rows,match
+15/baseline_stage_counts.csv,baseB/stage_counts.csv,152,exact_fields
+15/cand_no_level19_summary.csv,testB/cand_no_level19_summary.csv,19,exact_fields
+15/gains_audit.csv,testB/gains_audit.csv,48,exact_fields
+15/gains_audit_lost.csv,testB/gains_audit_lost.csv,2,exact_fields
+15/gains_audit_low_overlap.csv,testB/gains_audit_low_overlap.csv,2,exact_fields
+15/gains_audit_redflags.csv,testB/gains_audit_redflags.csv,1,exact_fields
+14/calibration_cases.csv,baseD/calibration_cases.csv,6,subset
+14/per_view.csv,baseD/per_view.csv,48,subset
+14/a4_control.csv,baseD/a4_control.csv,1,subset
+14/candidate_diagnostics.csv,testD/candidate_diagnostics.csv,6,exact_fields
+14/candidate_diagnostics.csv,testD19/candidate_diagnostics.csv,6,subset
+16/edge_attribution.csv,testP/edge_attribution.csv,705,exact_fields
+16/leave_one_view.csv,testP/leave_one_view.csv,18,exact_fields
+16/two_source_comparison.csv,testP/two_source_comparison.csv,15,exact_fields
