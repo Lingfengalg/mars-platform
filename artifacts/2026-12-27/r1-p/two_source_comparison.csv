@@ -1,0 +1,16 @@
+﻿theta_deg,bucket,n,correct,precision,recall_of_272
+5,single_source,230,8,0.0348,0.0294
+5,multi_no_parallax,66,6,0.0909,0.0221
+5,multi_parallax,409,43,0.1051,0.1581
+10,single_source,230,8,0.0348,0.0294
+10,multi_no_parallax,149,11,0.0738,0.0404
+10,multi_parallax,326,38,0.1166,0.1397
+15,single_source,230,8,0.0348,0.0294
+15,multi_no_parallax,191,11,0.0576,0.0404
+15,multi_parallax,284,38,0.1338,0.1397
+20,single_source,230,8,0.0348,0.0294
+20,multi_no_parallax,222,15,0.0676,0.0551
+20,multi_parallax,253,34,0.1344,0.125
+30,single_source,230,8,0.0348,0.0294
+30,multi_no_parallax,309,27,0.0874,0.0993
+30,multi_parallax,166,22,0.1325,0.0809

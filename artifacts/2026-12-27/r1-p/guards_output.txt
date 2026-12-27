@@ -1,0 +1,1 @@
+﻿4/4 checks: single, partial duplicate, no valid depth, 15 archived conflicts. No physical free-space labels.

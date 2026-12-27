@@ -1,0 +1,30 @@
+{
+  "n_predicted": 705,
+  "n_labelled": 272,
+  "attribution": {
+    "both_unmapped": 340,
+    "back_only_unmapped": 282,
+    "no_matching_annotation": 2,
+    "front_only_unmapped": 23,
+    "correct": 57,
+    "reverse": 1
+  },
+  "precision_full": 0.080851,
+  "recall_full": 0.209559,
+  "both_mapped_n": 60,
+  "both_mapped_correct": 57,
+  "conditional_precision": 0.95,
+  "labelled_coverable": 174,
+  "needs_review_n": 90,
+  "multi_parallax_theta10": {
+    "kept": 326,
+    "correct": 38,
+    "precision": 0.116564,
+    "recall": 0.139706,
+    "lost_true": 19
+  },
+  "missed_reasons": {
+    "unrecalled": 202,
+    "no stable reference plane": 13
+  }
+}
