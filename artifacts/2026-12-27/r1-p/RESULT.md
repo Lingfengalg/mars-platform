@@ -68,11 +68,14 @@
 ### 1.3 漏检（未命中的标注边）
 
 - 共 215 条 = 272 − 57；`unrecalled` 202 条 + `no stable reference plane` 13 条（YCB-V 52 工作面被拒）。
+- **逐条明细已随 PR 提交：`missed.csv`**（215 行，列：`scene,view0,frame_id,front_gt0,back_gt0,front_obj,back_obj,reason`）。
+- 条件召回分母的明细也在：`labelled_edges.csv`（272 行标注方向边）、`other7_map.csv`（324 行逐机位映射），可独立复算 174 / 215。
 
 ### 1.4 证据偏薄、建议人工核对
 
 - 定义：`support_px ≤ 49`（压在 40 px 门槛上），或「单来源且 support_px ≤ 59」。
 - 命中 **90 条**，其中 correct 3 条。已在 `edge_attribution.csv` 的 `needs_review` 列标注，供人工抽查，**未删除**。
+- 取值是字符串 `"yes"` / `""`（不是 1/0 布尔）；字段说明见 `FIELDS.md`。
 
 ---
 
@@ -221,9 +224,16 @@ python attribution_and_support.py <R1-P目录> <out目录>
 |---|---|
 | `attribution_and_support.py` | 逐边归因 + 来源视差 + 留一视角，一次跑完 |
 | `edge_attribution.csv` | 705 行，含 `attribution` / `n_sources` / `max_source_parallax_deg` / `sources` / `needs_review` |
+| `edge_errors.csv` | 705 行，基线 12 列 + 追加归因列（`manual_check` 填 needs_review，`reason` 填 attribution） |
 | `two_source_comparison.csv` | θ=5–30° 三桶对照 |
-| `leave_one_view.csv` | HOPE 41 与 YCB-V 49 的 18 行（另含完整行） |
+| `leave_one_view.csv` | HOPE 41 与 YCB-V 49 的 18 行（2 行完整 + 16 行留一视角） |
+| `review_cases.csv` | 31 行：15 条完整基线（含 13 个其它场景）+ 2 场景 ×8 条留一视角；18 行有 Δ 列 |
+| `missed.csv` | 215 条漏掉的标注边，含 reason（回应复核意见 1） |
+| `labelled_edges.csv` | 272 条标注方向边（条件召回分母来源） |
+| `other7_map.csv` | 324 行逐机位身份映射（复算 174 用） |
+| `source_support.csv` | 1854 行逐来源支持：来源机位、支持像素、深度差 P10/P50/P90（回应复核意见 2） |
 | `summary_stats.json` | 所有汇总数字 |
+| `FIELDS.md` | 字段口径与取值域（含 needs_review 是 "yes"/"" 字符串） |
 
 ---
 
@@ -255,4 +265,23 @@ python attribution_and_support.py <R1-P目录> <out目录>
 | 复核人复跑 | @Pod-du 尚未复跑；PR 仍为 draft | **待办** |
 
 **注**：`edge_errors.csv`（705 行，含 attribution / n_sources / 视差 / needs_review）与
-`review_cases.csv`（31 行基线 + 18 行 Δ）已按 Issue 点名的文件名一并提交。
+`review_cases.csv` 已按 Issue 点名的文件名一并提交。
+**行数更正（回应复核意见 3）**：`review_cases.csv` 共 **31 行** = 15 条 `removed_view0=-1` 的完整基线
+（2 个复核场景 + 13 个其它场景）+ **16 条**留一视角（HOPE 41 与 YCB-V 49 各 8 条）。
+18 行的是 `leave_one_view.csv`（其中 2 行是 `-1` 完整行 + 16 行留一视角），此前"31 行基线 + 18 行 Δ"的写法有误。
+
+---
+
+## 9. 回应复核意见（@Pod-du，2026-12-27）
+
+| # | 复核意见 | 处理 |
+|---|---|---|
+| 1 | 缺 215 条漏标注明细与 174 的复算依据 | 已补交 `missed.csv`（215）、`labelled_edges.csv`（272）、`other7_map.csv`（324），见 1.3 与第 6 节文件表 |
+| 2 | 缺逐来源支持像素/深度差分布 | 已补交 `source_support.csv`（1854 行：`source_view0`、`support_px`、`delta_p10_mm`、`delta_p50_mm`、`delta_p90_mm`） |
+| 3 | `review_cases.csv` 行数说明有误 | 已更正（31 = 15 完整基线 + 16 留一视角；18 行是 `leave_one_view.csv`） |
+| 4 | verify/guards 未能独立复跑 | 数据包 173 MB 属受控材料（不上传 GitHub/网盘），由郭瑞鑫私下把 `R1-P-郭瑞鑫.zip` 发给复核人；本 PR 仍只含派生表与脚本 |
+| 5 | `needs_review` 取值是 `"yes"`/空字符串 | 已在 `FIELDS.md` 写明取值域，避免按布尔列读取得 0 |
+
+**保留的分歧 / 立场**：同意复核意见——8.72% 规则是按"19 组不搜阈值"约定下不能算已验收的探索性假设；
+本 PR 不把它写进验收结论，验收结论仍为：基线 57/705 = 8.09%、57/272 = 20.96%，以及"映射缺失是主因"。
+PR 保持 draft，等复核人对补齐材料确认、并有独立数据验证后再讨论采用。
