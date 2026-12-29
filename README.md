@@ -4,6 +4,8 @@
 
 **把散落和叠放的物品分类、放稳、取出来。** 桌子、层架、柜体可以同时出现在同一个空间。已有重型家具固定在原位；只安排可搬的散件。柜格是一个子场景，不是整个系统的边界。
 
+**R2 · 12/28–1/3**　[本周分工与各人下载](team/2026-12-28.md) · [五个独立实验包](https://github.com/Lingfengalg/mars-platform/releases/tag/r2-2026-12-29) · [五题轻量合集](https://github.com/Lingfengalg/mars-platform/releases/download/r2-2026-12-29/MARS-R2-all-lite.zip) · [合并与复核记录](artifacts/2026-12-29/r2-distribution/RESULT.md)
+
 [系统架构与数据契约](docs/system-architecture.md) · [R1 五人分工（历史）](team/2026-12-21-real-scenes.md) · [实拍实验](artifacts/2026-12-20/real-occlusion/RESULT.md) · [手机与远端部署](artifacts/2026-12-20/phone-scan/RESULT.md) · [Issues](https://github.com/Lingfengalg/mars-platform/issues)
 
 > 本次为经负责人确认的公开代码与汇总结果。不要在仓库、PR 或 Issue 中粘贴设备地址、账号、口令、密钥、原图、账本或带预览的模型包。此处不提供公共推理服务。
