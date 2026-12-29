@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>MARS 工作面独立标注</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153449;background:#f0f4f4;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{max-width:1210px;margin:auto;padding:24px}header,section,.bar,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{margin-bottom:20px}.brand{font:700 13px/1.5 Arial,sans-serif;color:#006967;letter-spacing:.14em}
+h1,h2,p{margin:0}h1{font-size:25px}h2{font-size:17px}small,.note{color:#536b79;font-size:13px}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+button{color:#193e52;border:1px solid #c9d8da;background:white;border-radius:8px;cursor:pointer;padding:9px 13px;font:inherit}
+button:hover:not(:disabled){border-color:#02706c;background:#e1f0ec;color:#125f5a}
+button:focus-visible{outline:3px solid #3d83c1}button:disabled{cursor:default;opacity:.55}
+button[aria-pressed=true],.solid{background:#006967;color:white;border-color:#006967}
+nav button{display:flex;justify-content:space-between;text-align:left;align-items:center;font-size:14px}nav span{font:13px Arial}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:14px;align-items:start}
+article,aside{background:#fff;border:1px solid #d8e3e5;border-radius:12px;padding:17px}
+article .bar{margin:0 0 13px}aside{display:grid;gap:12px}aside p{font-size:14px}
+#stage{width:100%;position:relative;background:#132f3a;cursor:crosshair;overflow:hidden;line-height:0}
+#frame{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none;touch-action:manipulation}
+#stage i{position:absolute;width:12px;height:12px;border:2px solid white;border-radius:50%;pointer-events:none;box-shadow:0 0 0 1px #142832;transform:translate(-50%,-50%)}
+#stage i.off{border-radius:2px;transform:translate(-50%,-50%) rotate(45deg)}
+#dots{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:13px 0}#dots button{padding:6px 2px;font-size:13px;white-space:nowrap}
+section{justify-content:start;gap:6px}#hint{min-height:23px;font-size:13px;color:#415d71}#status{background:#e9f5f1;border-radius:7px;padding:10px;font-size:13px;line-height:1.7}
+#not[aria-pressed=true]{background:#894019;color:white;border-color:#894019}
+.rule{border-top:1px solid #d6e2e4;padding-top:10px}footer{margin:15px 0;font-size:13px;color:#526979}
+#group{font-weight:bold}#cnt{color:#006967}#xy{display:inline-block;min-width:125px;text-align:right;white-space:pre;font:14px Consolas,monospace}
+@media(max-width:910px){.layout{grid-template-columns:1fr}aside{gap:8px}nav{grid-template-columns:repeat(3,1fr)}main{padding:14px}nav button{padding:8px 6px}article{padding:12px}}
+@media(max-width:540px){#xy{text-align:left;flex-basis:100%}nav button{font-size:12px}button{font-size:13px}h1{font-size:21px}#dots{grid-template-columns:repeat(4,1fr)}}
+</style>
+<main>
+<header><div><div class="brand">MARS &nbsp; / &nbsp; R1</div><h1>工作面独立标注</h1></div>
+<div><b id="cnt"></b><br><small>仅在本机打开 · 不联网 · 不显示预测</small></div></header>
+<nav id="nav" aria-label="切换场景"></nav>
+<div class="layout">
+<article>
+<div class="bar"><h2 id="group"></h2><span id="xy"></span></div>
+<div id="stage"><img id="frame" alt="当前机位的未标记 RGB 画面" draggable="false"></div>
+<div id="dots" aria-label="八个机位"></div>
+<div class="bar"><section><button id="prev">前一帧</button><button id="next">后一帧</button></section><button id="undo">撤销本帧上一笔</button></div>
+<div id="hint" role="status"></div>
+</article>
+<aside>
+<h2>先判断，再点选</h2>
+<p>只标能看清的、直接承托这堆物品的桌面或台面。不要把盒顶、地面或背景当成桌面。看不清时不要猜。</p>
+<section><button id="yes" aria-pressed="true">● 工作面</button><button id="not" aria-pressed="false">◆ 非工作面</button></section>
+<p class="note">点图记录像素。建议每组至少覆盖两个视角，每个视角选三个分散的桌面点，避开边缘和阴影交界。非工作面点可用于反例。</p>
+<button id="na">这帧无法判断</button>
+<div id="status"></div>
+<div class="rule"><h2>导出标注</h2><p class="note">仅记录亲手点选或标为无法判断的帧。关闭前请保存，未标的帧不会自动填值。</p></div>
+<button class="solid" id="save">导出 plane_checks.csv</button>
+<section><button id="backup">保存进度</button><button id="restore">恢复进度</button><input type="file" id="file" accept=".json" hidden></section>
+</aside>
+</div>
+<footer><span>帧号来自原始清单。坐标从左上角 (0,0) 起，按模型输入网格记录。</span><span>仅团队受控使用，请勿公开或提交 Git。</span></footer>
+</main>
+<script id="frames" type="application/json">__FRAMES__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("frames").textContent);
+const groups=[...new Set(data.map(d=>d.scene))];
+const name=s=>(s.startsWith('hope')?'HOPE ':'YCB-V ')+Number(s.split('_')[1]);
+const header="__HEADER__";
+const stamp='r1d.1/'+data.map(f=>f.scene+':'+f.frame).join('|');
+let i=0,kind='table',entries=Array.from({length:48},()=>[]),dirty=false;
+const total=()=>entries.reduce((n,r)=>n+r.length,0);
+const button=(label,active,onclick)=>{const b=document.createElement('button');b.innerText=label;b.setAttribute("aria-pressed",String(active));b.onclick=onclick;return b;};
+function select(j){
+ if(j<0||j>=data.length)return;
+ i=j;const f=data[i];$("frame").src="data:image/png;base64,"+f.img;
+ $("frame").width=f.w;$("frame").height=f.h;$("xy").innerText=f.w+' × '+f.h;
+ render();
+}
+function render(message=''){
+ const f=data[i],at=i-i%8;
+ $("group").innerText=name(f.scene)+'　帧号 '+f.frame+'　·　机位 '+(i%8+1)+'/8';
+ $("nav").replaceChildren(...groups.map((g,n)=>{
+  const el=button(name(g),g===f.scene,()=>select(n*8)),span=document.createElement('span');
+  span.innerText=entries.slice(n*8,n*8+8).filter(a=>a.length).length+'/8';el.append(span);return el;
+ }));
+ $("dots").replaceChildren(...data.slice(at,at+8).map((r,j)=>{
+  const points=entries[at+j];const suffix=points.length?(points[0].kind==='NA'?' ?':' •'):'';
+  const b=button('帧 '+r.frame+suffix,at+j===i,()=>select(at+j));b.title='机位 '+(j+1);return b;
+ }));
+ $("stage").querySelectorAll("i").forEach(el=>el.remove());
+ for(const p of entries[i]){
+  if(p.kind==='NA')continue;
+  const el=document.createElement('i');if(p.kind==='other')el.className='off';
+  el.style.cssText='background:'+(p.kind==='table'?'#05c9b7':'#ff8f36')+';left:'+((p.x+.5)*100/f.w)+'%;top:'+((p.y+.5)*100/f.h)+'%;';
+  $("stage").append(el);
+ }
+ const flat=entries.flat(),uncertain=flat.filter(p=>p.kind==='NA').length;
+ $("cnt").innerText=entries.filter(a=>a.length).length+'/48 帧有记录　'+(flat.length-uncertain)+' 个点';
+ const n=entries.slice(at,at+8).filter(a=>a.filter(p=>p.kind==='table').length>=3).length;
+ $("status").innerText='本组有 '+n+' 个机位标了至少 3 个工作面点。'+(entries[i][0]?.kind==='NA'?'当前帧：无法判断。':'当前帧：'+entries[i].length+' 个点。');
+ $("prev").disabled=i===0;$("next").disabled=i===47;$("undo").disabled=!entries[i].length;$("na").disabled=!!entries[i].length;
+ $("save").disabled=$("backup").disabled=!total();
+ $("hint").innerText=message||'“•” 有标注　“?” 无法判断　← → 切换视角';
+}
+function choose(label){
+ kind=label;$("yes").setAttribute("aria-pressed",String(kind==='table'));$("not").setAttribute("aria-pressed",String(kind==='other'));
+}
+function position(e){
+ const r=$('frame').getBoundingClientRect(),f=data[i];
+ const x=Math.floor((e.clientX-r.left)*f.w/r.width),y=Math.floor((e.clientY-r.top)*f.h/r.height);
+ return {x:Math.max(0,Math.min(f.w-1,x)),y:Math.max(0,Math.min(f.h-1,y))};
+}
+$('frame').onpointermove=e=>{const {x,y}=position(e);$('xy').innerText='x '+x+'   y '+y;};
+$('frame').onclick=e=>{
+ const f=data[i],img=$("frame");
+ if(!img.complete||img.naturalWidth!==f.w||img.naturalHeight!==f.h)return;
+ if(entries[i][0]?.kind==='NA')return render('请先撤销“无法判断”，再点选。');
+ const {x,y}=position(e);
+ if(entries[i].some(p=>p.x===x&&p.y===y))return render('这个像素已有记录。');
+ entries[i].push({kind,x,y});dirty=true;render((kind==='table'?'工作面':'非工作面')+'　('+x+', '+y+')');
+};
+$('yes').onclick=()=>choose('table');$('not').onclick=()=>choose('other');
+$('na').onclick=()=>{if(!entries[i].length){entries[i].push({kind:'NA'});dirty=true;render();}};
+$('undo').onclick=()=>{if(entries[i].length){entries[i].pop();dirty=true;render();}};
+$('prev').onclick=()=>select(i-1);$('next').onclick=()=>select(i+1);
+addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;if(e.key==='ArrowLeft')select(i-1);if(e.key==='ArrowRight')select(i+1);});
+function download(text,type,filename){
+ const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');
+ a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+function csv(){
+ const rows=[header];
+ entries.forEach((arr,j)=>{const f=data[j];for(const p of arr){
+  rows.push([f.scene,f.frame,f.w+'x'+f.h,p.x??'',p.y??'',p.kind,'human_blind_rgb','','','','',p.kind==='NA'?'not_visible_or_uncertain':''].join(','));
+ }});
+ return '\ufeff'+rows.join('\r\n')+'\r\n';
+}
+$('save').onclick=()=>{if(!total())return;download(csv(),'text/csv;charset=utf-8','plane_checks.csv');dirty=false;render('已请求导出。若要继续编辑，请另存进度。');};
+$('backup').onclick=()=>{download(JSON.stringify({stamp,i,entries}),'application/json','plane_progress.json');dirty=false;render('已请求保存进度，可用恢复进度继续。');};
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{
+  if(file.size>2000000)throw Error();
+  const s=JSON.parse(await file.text());
+  if(s.stamp!==stamp||!Number.isInteger(s.i)||s.i<0||s.i>=48||!Array.isArray(s.entries)||s.entries.length!==48)throw Error();
+  const validated=s.entries.map((a,k)=>{
+   if(!Array.isArray(a))throw Error();
+   const seen=new Set();return a.map(p=>{
+    if(p.kind==='NA'&&a.length===1)return {kind:'NA'};
+    if(!['table','other'].includes(p.kind)||!Number.isInteger(p.x)||!Number.isInteger(p.y)||p.x<0||p.y<0||p.x>=data[k].w||p.y>=data[k].h)throw Error();
+    const key=p.x+':'+p.y;if(seen.has(key))throw Error();seen.add(key);
+    return {kind:p.kind,x:p.x,y:p.y};
+   });
+  });
+  if(total()&&!confirm('用选中进度替换当前全部记录？'))return;
+  entries=validated;dirty=false;select(s.i);
+ }catch{render('进度文件与这一批帧不匹配，未改动当前标注。');}
+};
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+select(0);
+</script></html>

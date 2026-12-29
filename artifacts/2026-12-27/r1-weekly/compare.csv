@@ -1,0 +1,9 @@
+issue,method,commit,scope,primary_metric,baseline,candidate,comparable_n,coverage,failed_cases,cost,risks,independent_evidence,decision
+8,edge_filter_1px,report_20261226,four_scene_report,surface_median_pct,100,89.885,4,1_of_4_joint_pass,hope42;ycbv51;ycbv56,NA,reference_denominator_changed,no,hold
+9,cross_level,0f5d669,R1_19,hit,475,521,1594,heavy=10/155,hope41;hope42,CPU,48_gained_2_lost,no,candidate_only
+10,local_150,e257759,R1_19,verified_recovery,0,0,4,15_scores_still_above,hope43;hope44;hope45;ycbv52,CPU,false_plane,no,do_not_enable
+11,source_angle_10,b35aa10,YCBV12,correct,57,38,272,38/326,19_true_edges_lost,CPU,recall_loss,no,reject_hard_filter
+11,single_support_le_59,b35aa10,YCBV12,correct,57,57,272,57/654,215_missed_202_unrecalled_13_rejected,CPU,same_batch_rule,no,hypothesis_only
+12,cross_level_unfiltered,0f5d669,YCBV12,correct,57,63,272,63/616,209_unrecalled,CPU,merge_and_stack_changes,no,candidate_only
+12,cross_level_filtered,0f5d669+b35aa10,YCBV12,correct,57,63,272,63/579,209_unrecalled,CPU,post_hoc_filter,no,hypothesis_only
+12,phone,NA,independent,free_space_false_positive,NA,NA,0,NA,not_captured,NA,no_truth,no,pending
