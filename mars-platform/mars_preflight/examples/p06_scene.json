@@ -1,0 +1,57 @@
+{
+  "scene_id": "synthetic_p06",
+  "title": "P06 / 暂存未归位",
+  "description": "构造回归样例，不是实拍、模型调用或真实库存；两件 50 mm 方盒。",
+  "created_at": "",
+  "recon": {"model_name": "fixture", "units": "mm", "n_views": 0},
+  "calibration": {
+    "method": "tri_arm_3d", "scale_mm_per_unit": 500, "s_x": 500, "s_y": 500, "s_z": 500,
+    "anisotropy_pct": 0, "calibration_edges_note": "构造数据，仅测试规划"
+  },
+  "cabinet": {
+    "units": "mm", "outer_width_x": 492, "outer_depth_y": 328, "outer_height_z": 388.5,
+    "compartments": [{
+      "comp_id": "c", "label": "单格", "inner_width_x": 452, "inner_depth_y": 308,
+      "clear_height_z": 348.5, "shelf_z_bottom": 0, "shelf_z_top": 348.5, "back_wall_observed": true
+    }]
+  },
+  "items": [
+    {
+      "item_id": "a", "movable": true, "inventory_status": "stored", "review_status": "confirmed",
+      "geometry": {
+        "item_id": "a", "dims_mm": [50, 50, 50], "center_before_mm": [50, 35, 25],
+        "comp_id_before": "c", "access_frequency": "high"
+      },
+      "attributes": {
+        "name": {"value": "A"}, "category": {}, "shape": {"value": "长方体"},
+        "movable_or_open_direction": {"value": "无需开合"}, "no_stack_above": {"value": true},
+        "orientation_constraint": {"value": "必须直立"}, "stable_poses": {"value": ["直立"]},
+        "center_of_mass_hint": {}, "model_used": "fixture", "vote_runs": 0
+      }
+    },
+    {
+      "item_id": "b", "movable": true, "inventory_status": "stored", "review_status": "confirmed",
+      "geometry": {
+        "item_id": "b", "dims_mm": [50, 50, 50], "center_before_mm": [250, 35, 25],
+        "comp_id_before": "c", "access_frequency": "low"
+      },
+      "attributes": {
+        "name": {"value": "B"}, "category": {}, "shape": {"value": "长方体"},
+        "movable_or_open_direction": {"value": "无需开合"}, "no_stack_above": {"value": true},
+        "orientation_constraint": {"value": "必须直立"}, "stable_poses": {"value": ["直立"]},
+        "center_of_mass_hint": {}, "model_used": "fixture", "vote_runs": 0
+      }
+    }
+  ],
+  "plan": {
+    "solver_backend": "fixture", "placements": [
+      {"item_id": "a", "comp_id": "c", "center_mm": [35, 35, 25], "dims_mm": [50, 50, 50]},
+      {"item_id": "b", "comp_id": "c", "center_mm": [95, 35, 25], "dims_mm": [50, 50, 50]}
+    ],
+    "move_steps": [
+      {"step_no": 1, "action": "move_to_buffer", "item_id": "b", "item_name": "B",
+       "from_desc": "原位", "to_desc": "临时区"}
+    ],
+    "buffer_peak_count": 1
+  }
+}

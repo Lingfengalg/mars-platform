@@ -1,0 +1,303 @@
+{
+  "inputs": "synthetic_only",
+  "measurements": "one run, CPU; ms is compute_space_plan only",
+  "physical_trials": 0,
+  "studio": [
+    {
+      "n": 21,
+      "strategy": "balanced",
+      "placed": 21,
+      "status": "PREVIEW",
+      "failures": [],
+      "metrics": {
+        "before": {
+          "loose_small": 11,
+          "grouped": 6,
+          "in_lane": 3,
+          "elevated": 3,
+          "stacked": 0
+        },
+        "after": {
+          "loose_small": 0,
+          "grouped": 20,
+          "in_lane": 0,
+          "elevated": 14,
+          "stacked": 1
+        }
+      },
+      "fixed": 5,
+      "retained": 2,
+      "fixed_pose_changed": 0,
+      "steps": 14,
+      "replay": {
+        "steps_completed": 14,
+        "peak": 0,
+        "errors": [],
+        "external": []
+      },
+      "ms": 24.3,
+      "retained_ids": [
+        "luggage",
+        "lamp"
+      ]
+    },
+    {
+      "n": 21,
+      "strategy": "compact",
+      "placed": 21,
+      "status": "PREVIEW",
+      "failures": [],
+      "metrics": {
+        "before": {
+          "loose_small": 11,
+          "grouped": 6,
+          "in_lane": 3,
+          "elevated": 3,
+          "stacked": 0
+        },
+        "after": {
+          "loose_small": 0,
+          "grouped": 20,
+          "in_lane": 0,
+          "elevated": 14,
+          "stacked": 1
+        }
+      },
+      "fixed": 5,
+      "retained": 2,
+      "fixed_pose_changed": 0,
+      "steps": 14,
+      "replay": {
+        "steps_completed": 14,
+        "peak": 0,
+        "errors": [],
+        "external": []
+      },
+      "ms": 28.4,
+      "retained_ids": [
+        "luggage",
+        "lamp"
+      ]
+    },
+    {
+      "n": 21,
+      "strategy": "easy_access",
+      "placed": 21,
+      "status": "PREVIEW",
+      "failures": [],
+      "metrics": {
+        "before": {
+          "loose_small": 11,
+          "grouped": 6,
+          "in_lane": 3,
+          "elevated": 3,
+          "stacked": 0
+        },
+        "after": {
+          "loose_small": 0,
+          "grouped": 20,
+          "in_lane": 0,
+          "elevated": 14,
+          "stacked": 0
+        }
+      },
+      "fixed": 5,
+      "retained": 2,
+      "fixed_pose_changed": 0,
+      "steps": 14,
+      "replay": {
+        "steps_completed": 14,
+        "peak": 0,
+        "errors": [],
+        "external": []
+      },
+      "ms": 23.7,
+      "retained_ids": [
+        "luggage",
+        "lamp"
+      ]
+    }
+  ],
+  "sheet": [
+    {
+      "n": 27,
+      "strategy": "balanced",
+      "placed": 27,
+      "status": "PREVIEW",
+      "failures": [],
+      "metrics": {
+        "before": {
+          "loose_small": 24,
+          "grouped": 4,
+          "in_lane": 0,
+          "elevated": 0,
+          "stacked": 0
+        },
+        "after": {
+          "loose_small": 8,
+          "grouped": 27,
+          "in_lane": 0,
+          "elevated": 16,
+          "stacked": 0
+        }
+      },
+      "fixed": 3,
+      "retained": 1,
+      "fixed_pose_changed": 0,
+      "steps": 23,
+      "replay": {
+        "steps_completed": 23,
+        "peak": 0,
+        "errors": [],
+        "external": []
+      },
+      "ms": 68.6,
+      "sheet_and_plan_ms": 135.4,
+      "scalar_ms": 257.4,
+      "equal_positions": true,
+      "equal_steps": true
+    },
+    {
+      "n": 63,
+      "strategy": "balanced",
+      "placed": 63,
+      "status": "PREVIEW",
+      "failures": [],
+      "metrics": {
+        "before": {
+          "loose_small": 60,
+          "grouped": 6,
+          "in_lane": 0,
+          "elevated": 0,
+          "stacked": 0
+        },
+        "after": {
+          "loose_small": 33,
+          "grouped": 62,
+          "in_lane": 0,
+          "elevated": 27,
+          "stacked": 0
+        }
+      },
+      "fixed": 3,
+      "retained": 3,
+      "fixed_pose_changed": 0,
+      "steps": 57,
+      "replay": {
+        "steps_completed": 57,
+        "peak": 0,
+        "errors": [],
+        "external": []
+      },
+      "ms": 280.6,
+      "sheet_and_plan_ms": 313.3
+    },
+    {
+      "n": 99,
+      "strategy": "balanced",
+      "placed": 99,
+      "status": "PREVIEW",
+      "failures": [],
+      "metrics": {
+        "before": {
+          "loose_small": 96,
+          "grouped": 7,
+          "in_lane": 0,
+          "elevated": 0,
+          "stacked": 0
+        },
+        "after": {
+          "loose_small": 63,
+          "grouped": 98,
+          "in_lane": 0,
+          "elevated": 33,
+          "stacked": 0
+        }
+      },
+      "fixed": 3,
+      "retained": 4,
+      "fixed_pose_changed": 0,
+      "steps": 92,
+      "replay": {
+        "steps_completed": 92,
+        "peak": 0,
+        "errors": [],
+        "external": []
+      },
+      "ms": 481.6,
+      "sheet_and_plan_ms": 520.6,
+      "scalar_ms": 3269.5,
+      "equal_positions": true,
+      "equal_steps": true
+    },
+    {
+      "n": 120,
+      "strategy": "balanced",
+      "placed": 120,
+      "status": "PREVIEW",
+      "failures": [],
+      "metrics": {
+        "before": {
+          "loose_small": 117,
+          "grouped": 9,
+          "in_lane": 0,
+          "elevated": 0,
+          "stacked": 0
+        },
+        "after": {
+          "loose_small": 84,
+          "grouped": 117,
+          "in_lane": 0,
+          "elevated": 33,
+          "stacked": 0
+        }
+      },
+      "fixed": 3,
+      "retained": 4,
+      "fixed_pose_changed": 0,
+      "steps": 113,
+      "replay": {
+        "steps_completed": 113,
+        "peak": 0,
+        "errors": [],
+        "external": []
+      },
+      "ms": 947.0,
+      "sheet_and_plan_ms": 1001.0
+    }
+  ],
+  "studio_auto": {
+    "n": 21,
+    "strategy": "balanced",
+    "placed": 21,
+    "status": "PREVIEW",
+    "failures": [],
+    "metrics": {
+      "before": {
+        "loose_small": 11,
+        "grouped": 5,
+        "in_lane": 3,
+        "elevated": 3,
+        "stacked": 0
+      },
+      "after": {
+        "loose_small": 0,
+        "grouped": 20,
+        "in_lane": 0,
+        "elevated": 14,
+        "stacked": 1
+      }
+    },
+    "fixed": 5,
+    "retained": 1,
+    "fixed_pose_changed": 0,
+    "steps": 15,
+    "replay": {
+      "steps_completed": 15,
+      "peak": 0,
+      "errors": [],
+      "external": []
+    },
+    "ms": 38.5
+  }
+}

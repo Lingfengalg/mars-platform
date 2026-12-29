@@ -1,0 +1,59 @@
+{
+  "source": "dev_synthetic_cabinet JPEGs only",
+  "views": 8,
+  "stages": [
+    "decode",
+    "reconstruct",
+    "calibrate",
+    "segment",
+    "occlusion",
+    "done"
+  ],
+  "elapsed_seconds": 55.8,
+  "method": "DA3-LARGE-1.1 · Mask R-CNN",
+  "device": "cpu",
+  "reference": {
+    "reference": "A4",
+    "units": "mm",
+    "scale_mm_per_unit": 1826.6753790181356,
+    "views": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "center_spread_mm": 22.2,
+    "height_verified": false,
+    "extent_mm": [
+      1200,
+      960,
+      720
+    ]
+  },
+  "candidate_count": 8,
+  "category_hints": [],
+  "edges_by_view": [
+    5,
+    5,
+    4,
+    5,
+    7,
+    6,
+    6,
+    5
+  ],
+  "voxels": {
+    "未覆盖": 966,
+    "测到表面": 18907,
+    "单向通视": 101707,
+    "多向通视": 0,
+    "疑似物内": 0,
+    "观测矛盾": 9906,
+    "遮挡未知": 71014
+  },
+  "alignment_warning": true
+}

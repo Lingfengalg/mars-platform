@@ -1,0 +1,801 @@
+{
+  "scope": "synthetic_gt_masks_known_ids",
+  "capture": "dev_synthetic_cabinet",
+  "truth_mm": {
+    "cabinet": [
+      880.0,
+      320.0,
+      710.0
+    ],
+    "item_01_blue": [
+      240.0,
+      240.0,
+      280.0
+    ],
+    "item_02_orange": [
+      260.0,
+      240.0,
+      200.0
+    ],
+    "item_03_green": [
+      300.0,
+      200.0,
+      220.0
+    ],
+    "item_04_yellow": [
+      220.0,
+      200.0,
+      140.0
+    ]
+  },
+  "settings": {
+    "conf_quantile": 0.2,
+    "jump_mm": 28,
+    "axes": "XYZ"
+  },
+  "variants": [
+    {
+      "run": "A_run_08_da3large_syn8_app_e1",
+      "prediction_sha256": "7aa9a2559808cec1184d24151fecf11b0072efa21fe87b2a252b61ab660588df",
+      "cabinet_mre_pct": 0.2779,
+      "item_edges": 12,
+      "item_mae_mm": 23.9417,
+      "max_underestimate_mm": 49.7,
+      "objects": {
+        "cabinet": {
+          "pred_mm": [
+            882.0,
+            318.6,
+            711.2
+          ],
+          "error_mm": [
+            2.0,
+            -1.4,
+            1.2
+          ],
+          "review": []
+        },
+        "item_01_blue": {
+          "pred_mm": [
+            276.0,
+            268.8,
+            231.3
+          ],
+          "error_mm": [
+            36.0,
+            28.8,
+            -48.7
+          ],
+          "review": [
+            "X",
+            "Y"
+          ],
+          "kept_points": 31313
+        },
+        "item_02_orange": {
+          "pred_mm": [
+            260.9,
+            208.5,
+            187.5
+          ],
+          "error_mm": [
+            0.9,
+            -31.5,
+            -12.5
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 27039
+        },
+        "item_03_green": {
+          "pred_mm": [
+            283.2,
+            150.3,
+            204.1
+          ],
+          "error_mm": [
+            -16.8,
+            -49.7,
+            -15.9
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 31994
+        },
+        "item_04_yellow": {
+          "pred_mm": [
+            200.0,
+            191.2,
+            122.3
+          ],
+          "error_mm": [
+            -20.0,
+            -8.8,
+            -17.7
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 16201
+        }
+      }
+    },
+    {
+      "run": "A_run_08_da3large_syn8_app_e2",
+      "prediction_sha256": "1fded557b997f31b88e3874cf0e987aabc011b6d0be36a43cccd9bb36233206c",
+      "cabinet_mre_pct": 0.2779,
+      "item_edges": 12,
+      "item_mae_mm": 27.7583,
+      "max_underestimate_mm": 55.7,
+      "objects": {
+        "cabinet": {
+          "pred_mm": [
+            882.0,
+            318.6,
+            711.2
+          ],
+          "error_mm": [
+            2.0,
+            -1.4,
+            1.2
+          ],
+          "review": []
+        },
+        "item_01_blue": {
+          "pred_mm": [
+            267.4,
+            258.1,
+            228.4
+          ],
+          "error_mm": [
+            27.4,
+            18.1,
+            -51.6
+          ],
+          "review": [
+            "X",
+            "Y"
+          ],
+          "kept_points": 29548
+        },
+        "item_02_orange": {
+          "pred_mm": [
+            260.7,
+            192.1,
+            183.3
+          ],
+          "error_mm": [
+            0.7,
+            -47.9,
+            -16.7
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 25401
+        },
+        "item_03_green": {
+          "pred_mm": [
+            276.2,
+            144.3,
+            200.5
+          ],
+          "error_mm": [
+            -23.8,
+            -55.7,
+            -19.5
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 30189
+        },
+        "item_04_yellow": {
+          "pred_mm": [
+            194.4,
+            174.2,
+            119.7
+          ],
+          "error_mm": [
+            -25.6,
+            -25.8,
+            -20.3
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 14904
+        }
+      }
+    },
+    {
+      "run": "A_run_08_da3large_syn8_lab_e1",
+      "prediction_sha256": "c640f63be6b325e38fde192f555a704a4316f75a207529e012ed5f5ef9fc2190",
+      "cabinet_mre_pct": 0.2779,
+      "item_edges": 12,
+      "item_mae_mm": 14.9167,
+      "max_underestimate_mm": 44.3,
+      "objects": {
+        "cabinet": {
+          "pred_mm": [
+            882.0,
+            318.6,
+            711.2
+          ],
+          "error_mm": [
+            2.0,
+            -1.4,
+            1.2
+          ],
+          "review": []
+        },
+        "item_01_blue": {
+          "pred_mm": [
+            248.3,
+            240.0,
+            297.4
+          ],
+          "error_mm": [
+            8.3,
+            0.0,
+            17.4
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 31313
+        },
+        "item_02_orange": {
+          "pred_mm": [
+            268.6,
+            215.0,
+            209.0
+          ],
+          "error_mm": [
+            8.6,
+            -25.0,
+            9.0
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 27039
+        },
+        "item_03_green": {
+          "pred_mm": [
+            310.7,
+            161.2,
+            232.8
+          ],
+          "error_mm": [
+            10.7,
+            -38.8,
+            12.8
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 31994
+        },
+        "item_04_yellow": {
+          "pred_mm": [
+            219.1,
+            155.7,
+            143.2
+          ],
+          "error_mm": [
+            -0.9,
+            -44.3,
+            3.2
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 16201
+        }
+      }
+    },
+    {
+      "run": "A_run_08_da3large_syn8_lab_e2",
+      "prediction_sha256": "5dd885e31a791166f4e33635f6064d3d98df6297c1064cfb938be68fcacd9158",
+      "cabinet_mre_pct": 0.2779,
+      "item_edges": 12,
+      "item_mae_mm": 14.1083,
+      "max_underestimate_mm": 38.8,
+      "objects": {
+        "cabinet": {
+          "pred_mm": [
+            882.0,
+            318.6,
+            711.2
+          ],
+          "error_mm": [
+            2.0,
+            -1.4,
+            1.2
+          ],
+          "review": []
+        },
+        "item_01_blue": {
+          "pred_mm": [
+            246.5,
+            232.2,
+            293.8
+          ],
+          "error_mm": [
+            6.5,
+            -7.8,
+            13.8
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 29548
+        },
+        "item_02_orange": {
+          "pred_mm": [
+            273.8,
+            203.3,
+            205.6
+          ],
+          "error_mm": [
+            13.8,
+            -36.7,
+            5.6
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 25401
+        },
+        "item_03_green": {
+          "pred_mm": [
+            304.7,
+            161.2,
+            228.8
+          ],
+          "error_mm": [
+            4.7,
+            -38.8,
+            8.8
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 30189
+        },
+        "item_04_yellow": {
+          "pred_mm": [
+            214.2,
+            176.2,
+            143.2
+          ],
+          "error_mm": [
+            -5.8,
+            -23.8,
+            3.2
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 14904
+        }
+      }
+    },
+    {
+      "run": "A_run_02_vggt_syn8_app_e1",
+      "prediction_sha256": "bee5f74a283070e412295d4b958442722513a0f82e8b56827ed664b0ba01c4b4",
+      "cabinet_mre_pct": 0.4353,
+      "item_edges": 12,
+      "item_mae_mm": 27.25,
+      "max_underestimate_mm": 32.4,
+      "objects": {
+        "cabinet": {
+          "pred_mm": [
+            878.4,
+            317.8,
+            706.9
+          ],
+          "error_mm": [
+            -1.6,
+            -2.2,
+            -3.1
+          ],
+          "review": []
+        },
+        "item_01_blue": {
+          "pred_mm": [
+            276.2,
+            237.9,
+            250.2
+          ],
+          "error_mm": [
+            36.2,
+            -2.1,
+            -29.8
+          ],
+          "review": [
+            "X",
+            "Y"
+          ],
+          "kept_points": 33287
+        },
+        "item_02_orange": {
+          "pred_mm": [
+            297.2,
+            266.2,
+            171.1
+          ],
+          "error_mm": [
+            37.2,
+            26.2,
+            -28.9
+          ],
+          "review": [
+            "X",
+            "Y"
+          ],
+          "kept_points": 28766
+        },
+        "item_03_green": {
+          "pred_mm": [
+            291.4,
+            190.5,
+            205.2
+          ],
+          "error_mm": [
+            -8.6,
+            -9.5,
+            -14.8
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 34214
+        },
+        "item_04_yellow": {
+          "pred_mm": [
+            251.9,
+            269.4,
+            107.6
+          ],
+          "error_mm": [
+            31.9,
+            69.4,
+            -32.4
+          ],
+          "review": [
+            "X",
+            "Y"
+          ],
+          "kept_points": 17243
+        }
+      }
+    },
+    {
+      "run": "A_run_02_vggt_syn8_app_e2",
+      "prediction_sha256": "c12f9445655c939730f7705e3edc1a9cc5bfda3e500b24a6a28fc46141392ae8",
+      "cabinet_mre_pct": 0.4353,
+      "item_edges": 12,
+      "item_mae_mm": 32.9167,
+      "max_underestimate_mm": 37.0,
+      "objects": {
+        "cabinet": {
+          "pred_mm": [
+            878.4,
+            317.8,
+            706.9
+          ],
+          "error_mm": [
+            -1.6,
+            -2.2,
+            -3.1
+          ],
+          "review": []
+        },
+        "item_01_blue": {
+          "pred_mm": [
+            274.3,
+            239.1,
+            247.7
+          ],
+          "error_mm": [
+            34.3,
+            -0.9,
+            -32.3
+          ],
+          "review": [
+            "X",
+            "Y"
+          ],
+          "kept_points": 31464
+        },
+        "item_02_orange": {
+          "pred_mm": [
+            309.3,
+            286.5,
+            168.6
+          ],
+          "error_mm": [
+            49.3,
+            46.5,
+            -31.4
+          ],
+          "review": [
+            "X",
+            "Y"
+          ],
+          "kept_points": 27081
+        },
+        "item_03_green": {
+          "pred_mm": [
+            291.4,
+            182.3,
+            202.3
+          ],
+          "error_mm": [
+            -8.6,
+            -17.7,
+            -17.7
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 32346
+        },
+        "item_04_yellow": {
+          "pred_mm": [
+            259.9,
+            279.4,
+            103.0
+          ],
+          "error_mm": [
+            39.9,
+            79.4,
+            -37.0
+          ],
+          "review": [
+            "X",
+            "Y"
+          ],
+          "kept_points": 15905
+        }
+      }
+    },
+    {
+      "run": "A_run_02_vggt_syn8_lab_e1",
+      "prediction_sha256": "fa244a3051664afab32d9f6a688b4188d0d747d6abd179471fa4f578fac5da8f",
+      "cabinet_mre_pct": 0.4353,
+      "item_edges": 12,
+      "item_mae_mm": 7.825,
+      "max_underestimate_mm": 15.7,
+      "objects": {
+        "cabinet": {
+          "pred_mm": [
+            878.4,
+            317.8,
+            706.9
+          ],
+          "error_mm": [
+            -1.6,
+            -2.2,
+            -3.1
+          ],
+          "review": []
+        },
+        "item_01_blue": {
+          "pred_mm": [
+            237.9,
+            224.5,
+            280.3
+          ],
+          "error_mm": [
+            -2.1,
+            -15.5,
+            0.3
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 33287
+        },
+        "item_02_orange": {
+          "pred_mm": [
+            250.9,
+            224.3,
+            194.1
+          ],
+          "error_mm": [
+            -9.1,
+            -15.7,
+            -5.9
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 28766
+        },
+        "item_03_green": {
+          "pred_mm": [
+            295.3,
+            190.1,
+            205.1
+          ],
+          "error_mm": [
+            -4.7,
+            -9.9,
+            -14.9
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 34214
+        },
+        "item_04_yellow": {
+          "pred_mm": [
+            219.0,
+            188.5,
+            136.7
+          ],
+          "error_mm": [
+            -1.0,
+            -11.5,
+            -3.3
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 17243
+        }
+      }
+    },
+    {
+      "run": "A_run_02_vggt_syn8_lab_e2",
+      "prediction_sha256": "2712a39a69a83e981e581ab27c91c29d24d9ff995d5a0200946dfce48bd7e1df",
+      "cabinet_mre_pct": 0.4353,
+      "item_edges": 12,
+      "item_mae_mm": 9.9833,
+      "max_underestimate_mm": 19.5,
+      "objects": {
+        "cabinet": {
+          "pred_mm": [
+            878.4,
+            317.8,
+            706.9
+          ],
+          "error_mm": [
+            -1.6,
+            -2.2,
+            -3.1
+          ],
+          "review": []
+        },
+        "item_01_blue": {
+          "pred_mm": [
+            237.0,
+            220.5,
+            276.7
+          ],
+          "error_mm": [
+            -3.0,
+            -19.5,
+            -3.3
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 31464
+        },
+        "item_02_orange": {
+          "pred_mm": [
+            250.8,
+            223.6,
+            191.3
+          ],
+          "error_mm": [
+            -9.2,
+            -16.4,
+            -8.7
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 27081
+        },
+        "item_03_green": {
+          "pred_mm": [
+            294.8,
+            182.1,
+            207.2
+          ],
+          "error_mm": [
+            -5.2,
+            -17.9,
+            -12.8
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 32346
+        },
+        "item_04_yellow": {
+          "pred_mm": [
+            218.9,
+            187.5,
+            129.8
+          ],
+          "error_mm": [
+            -1.1,
+            -12.5,
+            -10.2
+          ],
+          "review": [
+            "Y"
+          ],
+          "kept_points": 15905
+        }
+      }
+    }
+  ],
+  "motion_p06": {
+    "status": "BLOCKED",
+    "execution_authorized": false,
+    "units": "mm",
+    "parameters": {
+      "gap_mm": 10,
+      "lid_mm": 65,
+      "slots": 1
+    },
+    "stored": 2,
+    "placed": 2,
+    "unplaced": [],
+    "failures": [
+      {
+        "code": "BUFFER_NOT_EMPTY",
+        "items": [
+          "b"
+        ]
+      },
+      {
+        "code": "FINAL_MISMATCH",
+        "items": [
+          "a",
+          "b"
+        ]
+      }
+    ],
+    "review": [],
+    "steps_completed": 1,
+    "buffer_peak": 1,
+    "replay_complete": true,
+    "alternative": {
+      "status": "SIMULATED_ONLY",
+      "actions": [
+        [
+          "place_direct",
+          "a"
+        ],
+        [
+          "place_direct",
+          "b"
+        ]
+      ],
+      "peak": 0
+    },
+    "frequent_item_blockers": {
+      "a": {
+        "before": [],
+        "after": []
+      }
+    },
+    "not_evaluated": [
+      "grip",
+      "hinge_sweep",
+      "load",
+      "table_footprint",
+      "physical_trial"
+    ]
+  }
+}

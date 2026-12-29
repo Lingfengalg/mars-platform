@@ -1,0 +1,420 @@
+{
+  "source": "synthetic_only",
+  "physical_trials": 0,
+  "units": "mm",
+  "profiles": {
+    "case": 160,
+    "lidded_bin": 1248,
+    "book": 880,
+    "mug": 2592,
+    "sprayer": 2000,
+    "dryer": 3472,
+    "strip": 1968,
+    "bottle": 1120,
+    "can": 880,
+    "sphere": 2560,
+    "pouch": 832,
+    "cylinder": 320
+  },
+  "examples": {
+    "scene_dorm_35cm_triarm": [
+      {
+        "id": "item_01",
+        "source": "parametric",
+        "points": 0,
+        "faces": 1248,
+        "vertices": 644,
+        "stl_bytes": 62484,
+        "euler": 20,
+        "edges_not_used_twice": 0,
+        "span_mm": [
+          180.0,
+          145.0,
+          130.0
+        ],
+        "dims_mm": [
+          180.0,
+          145.0,
+          130.0
+        ],
+        "pose": "upright",
+        "support_status": "CONTACT",
+        "contact_margin_mm": 57.234
+      },
+      {
+        "id": "item_02",
+        "source": "parametric",
+        "points": 0,
+        "faces": 2592,
+        "vertices": 1304,
+        "stl_bytes": 129684,
+        "euler": 8,
+        "edges_not_used_twice": 0,
+        "span_mm": [
+          112.0,
+          86.0,
+          115.0
+        ],
+        "dims_mm": [
+          112.0,
+          86.0,
+          115.0
+        ],
+        "pose": "upright",
+        "support_status": "CONTACT",
+        "contact_margin_mm": 25.022
+      },
+      {
+        "id": "item_03",
+        "source": "parametric",
+        "points": 0,
+        "faces": 2000,
+        "vertices": 1016,
+        "stl_bytes": 100084,
+        "euler": 16,
+        "edges_not_used_twice": 0,
+        "span_mm": [
+          76.0,
+          76.0,
+          215.0
+        ],
+        "dims_mm": [
+          76.0,
+          76.0,
+          215.0
+        ],
+        "pose": "upright",
+        "support_status": "CONTACT",
+        "contact_margin_mm": 25.25
+      },
+      {
+        "id": "item_04",
+        "source": "parametric",
+        "points": 0,
+        "faces": 880,
+        "vertices": 458,
+        "stl_bytes": 44084,
+        "euler": 18,
+        "edges_not_used_twice": 0,
+        "span_mm": [
+          220.0,
+          165.0,
+          95.0
+        ],
+        "dims_mm": [
+          220.0,
+          165.0,
+          95.0
+        ],
+        "pose": "flat",
+        "support_status": "CONTACT",
+        "contact_margin_mm": 81.337
+      },
+      {
+        "id": "item_05",
+        "source": "parametric",
+        "points": 0,
+        "faces": 3472,
+        "vertices": 1762,
+        "stl_bytes": 173684,
+        "euler": 26,
+        "edges_not_used_twice": 0,
+        "span_mm": [
+          170.0,
+          178.0,
+          86.0
+        ],
+        "dims_mm": [
+          170.0,
+          178.0,
+          86.0
+        ],
+        "pose": "side",
+        "support_status": "CONTACT",
+        "contact_margin_mm": 6.837
+      },
+      {
+        "id": "item_06",
+        "source": "parametric",
+        "points": 0,
+        "faces": 1968,
+        "vertices": 1018,
+        "stl_bytes": 98484,
+        "euler": 34,
+        "edges_not_used_twice": 0,
+        "span_mm": [
+          120.0,
+          70.0,
+          60.0
+        ],
+        "dims_mm": [
+          120.0,
+          70.0,
+          60.0
+        ],
+        "pose": "flat",
+        "support_status": "CONTACT",
+        "contact_margin_mm": 31.365
+      }
+    ],
+    "scene_shape_study": [
+      {
+        "id": "pitcher",
+        "source": "synthetic_point_surface",
+        "points": 28860,
+        "faces": 33204,
+        "vertices": 16602,
+        "stl_bytes": 1660284,
+        "euler": 0,
+        "edges_not_used_twice": 0,
+        "span_mm": [
+          164.759,
+          121.664,
+          188.68
+        ],
+        "dims_mm": [
+          164.8,
+          121.7,
+          188.7
+        ],
+        "pose": "upright",
+        "support_status": "CHECK",
+        "contact_margin_mm": 34.792
+      },
+      {
+        "id": "vase",
+        "source": "silhouette",
+        "points": 0,
+        "faces": 36052,
+        "vertices": 18028,
+        "stl_bytes": 1802684,
+        "euler": 2,
+        "edges_not_used_twice": 0,
+        "span_mm": [
+          138.0,
+          138.0,
+          204.0
+        ],
+        "dims_mm": [
+          138.0,
+          138.0,
+          204.0
+        ],
+        "pose": "upright",
+        "support_status": "CONTACT",
+        "contact_margin_mm": 28.859
+      },
+      {
+        "id": "wrench",
+        "source": "silhouette",
+        "points": 0,
+        "faces": 14232,
+        "vertices": 7116,
+        "stl_bytes": 711684,
+        "euler": 0,
+        "edges_not_used_twice": 0,
+        "span_mm": [
+          195.0,
+          85.0,
+          22.0
+        ],
+        "dims_mm": [
+          195.0,
+          85.0,
+          22.0
+        ],
+        "pose": "flat",
+        "support_status": "CONTACT",
+        "contact_margin_mm": 34.03
+      }
+    ],
+    "scene_4090d_da3large": [
+      {
+        "id": "item_01",
+        "source": "synthetic_point_surface",
+        "points": 29548,
+        "faces": 11036,
+        "vertices": 5520,
+        "stl_bytes": 551884,
+        "euler": 2,
+        "edges_not_used_twice": 0,
+        "span_mm": [
+          272.424,
+          258.406,
+          310.059
+        ],
+        "dims_mm": [
+          272.5,
+          258.5,
+          310.1
+        ],
+        "pose": "unknown",
+        "support_status": "CHECK",
+        "contact_margin_mm": -73.93
+      },
+      {
+        "id": "item_02",
+        "source": "synthetic_point_surface",
+        "points": 25401,
+        "faces": 12216,
+        "vertices": 6110,
+        "stl_bytes": 610884,
+        "euler": 2,
+        "edges_not_used_twice": 0,
+        "span_mm": [
+          290.105,
+          229.883,
+          226.392
+        ],
+        "dims_mm": [
+          290.2,
+          229.9,
+          226.4
+        ],
+        "pose": "unknown",
+        "support_status": "CHECK",
+        "contact_margin_mm": -105.445
+      },
+      {
+        "id": "item_03",
+        "source": "synthetic_point_surface",
+        "points": 30189,
+        "faces": 8432,
+        "vertices": 4214,
+        "stl_bytes": 421684,
+        "euler": -2,
+        "edges_not_used_twice": 0,
+        "span_mm": [
+          322.415,
+          190.778,
+          247.625
+        ],
+        "dims_mm": [
+          322.5,
+          190.8,
+          247.7
+        ],
+        "pose": "unknown",
+        "support_status": "CHECK",
+        "contact_margin_mm": -29.489
+      },
+      {
+        "id": "item_04",
+        "source": "synthetic_point_surface",
+        "points": 14904,
+        "faces": 11604,
+        "vertices": 5802,
+        "stl_bytes": 580284,
+        "euler": 0,
+        "edges_not_used_twice": 0,
+        "span_mm": [
+          249.151,
+          205.607,
+          160.388
+        ],
+        "dims_mm": [
+          249.2,
+          205.7,
+          160.4
+        ],
+        "pose": "unknown",
+        "support_status": "CHECK",
+        "contact_margin_mm": -37.319
+      }
+    ],
+    "scene_4090d_vggt": [
+      {
+        "id": "item_01",
+        "source": "synthetic_point_surface",
+        "points": 31464,
+        "faces": 14608,
+        "vertices": 7289,
+        "stl_bytes": 730484,
+        "euler": -15,
+        "edges_not_used_twice": 0,
+        "span_mm": [
+          257.288,
+          242.118,
+          293.196
+        ],
+        "dims_mm": [
+          257.3,
+          242.2,
+          293.2
+        ],
+        "pose": "unknown",
+        "support_status": "CHECK",
+        "contact_margin_mm": -47.666
+      },
+      {
+        "id": "item_02",
+        "source": "synthetic_point_surface",
+        "points": 27081,
+        "faces": 16224,
+        "vertices": 8079,
+        "stl_bytes": 811284,
+        "euler": -33,
+        "edges_not_used_twice": 0,
+        "span_mm": [
+          279.105,
+          245.432,
+          212.971
+        ],
+        "dims_mm": [
+          279.2,
+          245.5,
+          213.0
+        ],
+        "pose": "unknown",
+        "support_status": "CHECK",
+        "contact_margin_mm": -13.19
+      },
+      {
+        "id": "item_03",
+        "source": "synthetic_point_surface",
+        "points": 32346,
+        "faces": 12336,
+        "vertices": 6158,
+        "stl_bytes": 616884,
+        "euler": -10,
+        "edges_not_used_twice": 0,
+        "span_mm": [
+          318.496,
+          213.988,
+          234.119
+        ],
+        "dims_mm": [
+          318.5,
+          214.0,
+          234.2
+        ],
+        "pose": "unknown",
+        "support_status": "CHECK",
+        "contact_margin_mm": -166.285
+      },
+      {
+        "id": "item_04",
+        "source": "synthetic_point_surface",
+        "points": 15905,
+        "faces": 13784,
+        "vertices": 6883,
+        "stl_bytes": 689284,
+        "euler": -9,
+        "edges_not_used_twice": 0,
+        "span_mm": [
+          239.953,
+          206.105,
+          154.104
+        ],
+        "dims_mm": [
+          240.0,
+          206.2,
+          154.2
+        ],
+        "pose": "unknown",
+        "support_status": "CHECK",
+        "contact_margin_mm": -30.91
+      }
+    ]
+  }
+}

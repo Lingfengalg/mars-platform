@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MARS 智能收纳工作台</title>
+  <title>MARS · 空间整理与物品建模</title>
   <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/room.css" />
   <script type="importmap">
     {
       "imports": {
@@ -17,49 +18,67 @@
 <body>
   <header class="topbar">
     <div class="brand-group">
-      <a href="/" class="brand-title">MARS 收纳工作台</a>
+      <a href="/" class="brand-title"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 2 29 9.5V23L16 30 3 23V9.5Z" fill="#0e5a75" />
+        <path d="m4 10 12 7 12-7M16 17v12M10 6.5l12 7V20" stroke="#d6f8f7" stroke-width="1.7" /></svg>MARS</a>
       <label class="scene-picker-wrap">
         <span class="sr-only">选择场景</span>
-        <select id="sceneSelect" class="scene-select" aria-label="选择柜格场景"></select>
+        <select id="sceneSelect" class="scene-select" aria-label="选择空间"></select>
       </label>
+      <button class="secondary-btn" id="newSpace">新建空间</button>
     </div>
 
     <div class="topbar-controls">
       <div class="segmented" role="tablist" aria-label="场景状态切换">
-        <button type="button" class="seg-btn" data-view-mode="before" aria-selected="false">整理前</button>
-        <button type="button" class="seg-btn is-active" data-view-mode="after" aria-selected="true">整理后</button>
-        <button type="button" class="seg-btn" data-view-mode="overlay" aria-selected="false">原机位核对</button>
+        <button type="button" class="seg-btn is-active" data-view-mode="before" aria-selected="true">原位</button>
+        <button type="button" class="seg-btn" data-view-mode="after" aria-selected="false">候选排布</button>
+        <button type="button" class="seg-btn" data-view-mode="overlay" aria-selected="false">参考图</button>
       </div>
-      <button type="button" id="btnReplan" class="primary-btn">重新规划排布</button>
+      <button type="button" id="btnReplan" class="secondary-btn">重新规划</button>
+      <button type="button" id="btnNewObject" class="primary-btn">＋ 添加物品</button>
     </div>
   </header>
 
   <main class="workspace">
-    <section class="viewport-pane" aria-label="三维柜格交互画布">
+    <section class="viewport-pane" aria-label="三维空间交互画布">
       <div class="canvas-shell">
         <canvas id="threeCanvas"></canvas>
         <img id="photoOverlay" class="photo-overlay" alt="原机位对照照片" hidden />
 
+        <div id="itemHover" hidden></div>
         <div class="canvas-toolbar">
           <div class="segmented compact" role="group" aria-label="相机视角">
             <button type="button" class="seg-btn is-active" data-cam="iso">透视</button>
             <button type="button" class="seg-btn" data-cam="front">正视</button>
             <button type="button" class="seg-btn" data-cam="top">俯视</button>
           </div>
+          <label class="toggle-inline" id="zonesWrap" hidden><input type="checkbox" id="showZones" checked /><span>分区</span></label>
+          <label class="toggle-inline"><input type="checkbox" id="chkEnvelope" /><span>规划包络</span></label>
           <label class="toggle-inline" id="chkPointcloudWrap">
             <input type="checkbox" id="chkPointcloud" />
-            <span id="chkPointcloudLabel">叠 4090 D 点云</span>
+            <span id="chkPointcloudLabel">柜体点云</span>
           </label>
           <label class="toggle-inline">
             <input type="checkbox" id="chkWireframe" />
-            <span>线框检查</span>
+            <span>线框</span>
           </label>
           <label class="toggle-inline">
             <input type="checkbox" id="chkClearance" checked />
-            <span>显示开盖净空</span>
+            <span>净空</span>
           </label>
         </div>
 
+        <div id="focusLabel" class="focus-label" hidden>
+          <button type="button" class="secondary-btn" id="backToCabinet">← 返回整柜</button>
+          <span id="focusName"></span>
+          <div id="surfaceModes" class="segmented compact" role="group" aria-label="点集与表面对照" hidden>
+            <button type="button" data-surface="mesh" class="seg-btn is-active">表面</button>
+            <button type="button" data-surface="samples" class="seg-btn">采样点</button>
+            <button type="button" data-surface="both" class="seg-btn">对照</button>
+          </div>
+          <button type="button" id="btnContact" class="secondary-btn" aria-pressed="false" hidden>支撑</button>
+          <button type="button" id="btnRotate" class="secondary-btn" aria-pressed="false">旋转</button>
+        </div>
         <div class="canvas-bottom-stack">
           <div id="overlayBar" class="overlay-slider-bar" hidden>
             <label for="overlayOpacity">原照片叠图透明度</label>
@@ -67,8 +86,16 @@
             <span id="overlayOpacityVal" class="tabular">48%</span>
           </div>
 
+          <div id="stepPreview" hidden>
+            <button id="stepPrev" type="button" aria-label="上一步">‹</button>
+            <span id="stepInfo" role="status"></span>
+            <button id="stepNext" type="button" aria-label="下一步">›</button>
+            <button class="text-link" type="button" id="stopStep">退出回放</button>
+          </div>
+          <div id="localFocus" hidden><span id="localName"></span><button id="wholeFloor" class="text-link">返回全景</button></div>
+          <div id="modelRibbon" class="model-ribbon" aria-label="快速选择物品"></div>
           <div class="canvas-summary" id="canvasSummary">
-            正在加载三维柜格模型...
+            正在加载三维空间模型...
           </div>
         </div>
       </div>
@@ -76,25 +103,55 @@
 
     <aside class="inspector-pane" aria-label="感知与规划控制台">
       <nav class="inspector-tabs" role="tablist" aria-label="工作台面板">
-        <button type="button" class="tab-btn is-active" data-tab="plan" aria-selected="true">规划方案</button>
-        <button type="button" class="tab-btn" data-tab="draft" aria-selected="false">草稿箱审核</button>
-        <button type="button" class="tab-btn" data-tab="pipeline" aria-selected="false">流水线与精度</button>
+        <button type="button" class="tab-btn" id="organizeTab" data-tab="organize" aria-selected="false" hidden>空间整理</button>
+        <button type="button" class="tab-btn is-active" data-tab="draft" aria-selected="true">物品建模</button>
+        <button type="button" class="tab-btn" data-tab="plan" aria-selected="false">规划方案</button>
+        <button type="button" class="tab-btn" data-tab="pipeline" aria-selected="false">感知证据</button>
         <button type="button" class="tab-btn" data-tab="ledger" aria-selected="false">存取台账</button>
       </nav>
 
       <div class="inspector-body">
+        <section class="tab-panel" id="panel-organize">
+          <div class="panel-block room-summary">
+            <div class="list-head"><h2 id="roomTitle">当前空间</h2>
+              <div class="room-tools"><a class="text-link" href="/static/occlusion.html">遮挡复核</a>
+                <button class="text-link" id="openSheet">批量录入</button>
+                <button class="text-link" id="editSpace">编辑分区</button></div></div>
+            <div id="roomMeta"></div>
+            <div id="anchorSummary"></div>
+            <div id="roomStats"></div>
+            <div id="roomNotice" role="status"></div>
+            <div class="room-actions">
+              <button class="primary-btn" id="compareSpace">预览整理方案</button>
+              <button class="secondary-btn" id="openPlanner">查看校验</button>
+            </div>
+          </div>
+          <div class="panel-block">
+            <div class="room-filter" role="group" aria-label="查看整理依据">
+              <button data-filter="groups" aria-pressed="true">用途分组</button>
+              <button data-filter="support" aria-pressed="false">谁能承重</button>
+              <button data-filter="steps" aria-pressed="false">搬移顺序</button>
+            </div>
+            <div id="roomRows"></div>
+          </div>
+        </section>
         <!-- Tab 1: 规划方案 -->
-        <section class="tab-panel is-active" id="panel-plan">
+        <section class="tab-panel" id="panel-plan">
           <div class="panel-block">
             <h2>排布策略与约束验证</h2>
+            <div id="planGate" class="gate" role="status"></div>
             <p class="muted-copy" id="sceneDesc"></p>
             <div class="field-row">
               <label for="strategySelect">排布目标</label>
               <select id="strategySelect" class="text-input">
                 <option value="balanced">综合均衡（重物下沉 + 高频靠前）</option>
-                <option value="compact">空间紧凑优先（释放最大连续空余）</option>
-                <option value="easy_access">高频易取优先（开盖与常用品全前排）</option>
+                <option value="compact">空间紧凑（靠后集中）</option>
+                <option value="easy_access">高频易取（优先靠前）</option>
               </select>
+            </div>
+            <div class="form-grid param-fields">
+              <label>物品间距 (mm)<input class="text-input" id="planGap" type="number" min="0" max="1000" step="any" value="12" /></label>
+              <label>默认开盖净空 (mm)<input class="text-input" id="planLid" type="number" min="1" max="1000" step="any" value="65" /></label>
             </div>
             <div class="metrics-grid" id="planMetrics"></div>
             <p class="solver-meta" id="planSolverMeta"></p>
@@ -102,7 +159,7 @@
 
           <div class="panel-block">
             <h2>自然语言收纳偏好（草稿 → 确认生效）</h2>
-            <p class="muted-copy">输入日常收纳习惯（如「水杯每天用放前排，插排不要动」），先解析为待确认草稿，确认后才驱动 CP-SAT 重排。</p>
+            <p class="muted-copy">输入日常收纳习惯（如「水杯每天用放前排，插排不要动」），先解析为待确认草稿，确认后才参与重排。</p>
             <div class="rule-input-row">
               <input type="text" id="ruleInput" class="text-input" placeholder="例如：马克杯每天用放最前排，药品盒上方留空120mm" />
               <button type="button" id="btnParseRule" class="secondary-btn">解析规则</button>
@@ -125,16 +182,35 @@
           </div>
 
           <div class="panel-block">
-            <h2>分步搬移顺序（Running Buffers）</h2>
+            <h2>搬移模拟 · 非执行指令</h2>
             <ol class="step-list" id="planSteps"></ol>
           </div>
         </section>
 
         <!-- Tab 2: 草稿箱审核 -->
-        <section class="tab-panel" id="panel-draft">
+        <section class="tab-panel is-active" id="panel-draft">
           <div class="panel-block">
-            <h2>物品清单与人工复核</h2>
-            <p class="muted-copy">点击左侧三维物体或下方条目，核对 L2 毫米尺寸与 C 方向 8 项物理属性后确认入库。</p>
+            <div id="modelInspector" hidden>
+              <div class="inspector-head">
+                <h2 id="modelTitle"></h2><span id="modelSource"></span>
+              </div>
+              <div id="modelDims"></div>
+              <div id="contactCard" hidden>
+                <span id="poseName"></span>
+                <span id="poseCheck"></span>
+              </div>
+              <div id="topInfo"></div>
+              <p id="shapeStats"></p>
+              <p class="muted-copy" id="modelEvidence"></p>
+              <div id="captureEvidence" hidden></div>
+              <div class="inline-actions model-actions">
+                <button class="primary-btn" type="button" id="btnInspect">单件细看</button>
+                <a class="secondary-btn" id="glbLink" title="带颜色与材质，单位米，Y 向上" download>导出 GLB</a>
+                <a class="secondary-btn" id="stlLink" title="三角面，毫米，Z 向上" download>导出 STL</a>
+                <button class="secondary-btn" type="button" id="toEditor">调整模型</button>
+              </div>
+            </div>
+            <div class="list-head"><h2>场景物品</h2><span id="itemCount"></span></div>
             <ul class="item-list" id="itemList"></ul>
           </div>
 
@@ -146,6 +222,10 @@
                 <label>
                   <span>物品名称</span>
                   <input type="text" id="editName" class="text-input" />
+                </label>
+                <label>
+                  <span>参数造型</span>
+                  <select id="editProfile" class="text-input"></select>
                 </label>
                 <label>
                   <span>形状类别</span>
@@ -161,7 +241,8 @@
                 <label>
                   <span>开合方式</span>
                   <select id="editOpen" class="text-input">
-                    <option value="向上开盖">向上开盖</option>
+                    <option value="取出后使用">取出后使用 · 只计最高外形</option>
+                    <option value="向上开盖">在原位向上开盖</option>
                     <option value="抽拉">抽拉</option>
                     <option value="侧向开合">侧向开合</option>
                     <option value="旋转">旋转</option>
@@ -172,6 +253,8 @@
                 <label>
                   <span>朝向约束</span>
                   <select id="editOrient" class="text-input">
+                    <option value="保持平放">保持平放</option>
+                    <option value="侧躺">侧躺</option>
                     <option value="必须直立">必须直立</option>
                     <option value="不可倒置">不可倒置</option>
                     <option value="可任意朝向">可任意朝向</option>
@@ -183,33 +266,82 @@
                   <select id="editFreq" class="text-input">
                     <option value="high">高频（放前排）</option>
                     <option value="medium">中频</option>
-                    <option value="low">低频（靠背板）</option>
+                    <option value="low">低频</option>
                   </select>
                 </label>
                 <label>
                   <span>重量档位</span>
                   <select id="editWeight" class="text-input">
-                    <option value="heavy">较重（放底层）</option>
+                    <option value="heavy">较重（家具不动）</option>
                     <option value="medium">中等</option>
-                    <option value="light">轻量（可叠放）</option>
+                    <option value="light">轻便</option>
                   </select>
                 </label>
               </div>
 
               <div class="dims-row">
-                <label><span>宽 X (mm)</span><input type="number" id="editW" class="text-input tabular" step="1" min="10" /></label>
-                <label><span>深 Y (mm)</span><input type="number" id="editD" class="text-input tabular" step="1" min="10" /></label>
-                <label><span>高 Z (mm)</span><input type="number" id="editH" class="text-input tabular" step="1" min="10" /></label>
+                <label><span>宽 X (mm)</span><input type="number" id="editW" class="text-input tabular" step="any" min="1" max="10000" /></label>
+                <label><span>深 Y (mm)</span><input type="number" id="editD" class="text-input tabular" step="any" min="1" max="10000" /></label>
+                <label><span>高 Z (mm)</span><input type="number" id="editH" class="text-input tabular" step="any" min="1" max="10000" /></label>
               </div>
 
+              <div class="form-grid">
+                <label>物品自重 (g)<input type="number" id="editMass" class="text-input" min="0.001" step="any" placeholder="未知则留空"></label>
+                <label>总承重上限 (g)<input type="number" id="editLoad" class="text-input" min="0" step="any" placeholder="未知则留空"></label>
+              </div>
+              <fieldset id="editLevels" class="tier-fields" hidden>
+                <legend>各层另计上限 · 未核实请留空</legend>
+                <div class="form-grid">
+                  <label>下层承重 (g)<input type="number" class="text-input" id="editLower" min="1" step="any" placeholder="不利用"></label>
+                  <label>中层承重 (g)<input type="number" class="text-input" id="editMiddle" min="1" step="any" placeholder="不利用"></label>
+                </div>
+                <fieldset class="board-measure" id="editBoardFields" hidden disabled>
+                  <legend>层架实量 · 三块等厚板 (mm)</legend>
+                  <div class="dims-row">
+                    <label>下层面高<input type="number" class="text-input" step="any" min="1" id="editLowZ" placeholder="距地"></label>
+                    <label>中层面高<input type="number" class="text-input" step="any" min="1" id="editMidZ" placeholder="距地"></label>
+                    <label>板厚<input type="number" class="text-input" step="any" min="1" id="editThick" placeholder="等厚"></label>
+                  </div>
+                </fieldset>
+                <p class="muted-copy" id="editHeights"></p>
+                <details class="tier-prefs" id="editUses">
+                  <summary>分层收什么 · 默认跟随家具用途</summary>
+                  <div class="form-grid">
+                    <label>下层用途<input id="editLowerGroup" list="groupNames" class="text-input" maxlength="24" placeholder="同家具"></label>
+                    <label>中层用途<input id="editMiddleGroup" list="groupNames" class="text-input" maxlength="24" placeholder="同家具"></label>
+                    <label>顶面用途<input id="editTopGroup" list="groupNames" class="text-input" maxlength="24" placeholder="同家具"></label>
+                  </div>
+                  <p class="muted-copy">每层可指定一个分组，不会因此开放未核实的层板。</p>
+                </details>
+              </fieldset>
+              <fieldset id="openEdit">
+                <div class="form-grid">
+                  <label>物品角色<select id="editRole" class="text-input">
+                    <option value="object">物品</option><option value="furniture">家具</option><option value="obstacle">固定障碍</option>
+                  </select></label>
+                  <label>用途分组<input id="editGroup" list="groupNames" class="text-input" maxlength="24" placeholder="自动归类"></label>
+                  <label>当前承托面<select class="text-input" id="editParent"></select></label>
+                  <label>原位转角 (°)<input class="text-input" type="number" id="editYaw" step="any" required></label>
+                  <label>中心 X (mm)<input id="editX" class="text-input" type="number" step="any" required></label>
+                  <label>中心 Y (mm)<input id="editY" class="text-input" type="number" step="any" required></label>
+                </div>
+                <label hidden>家具正面留空 (mm)<input id="editReach" type="number" min="0" max="10000" step="any" class="text-input" placeholder="按实际开门或拉出距离填写"></label>
+                <button type="button" id="placeByClick" class="secondary-btn">在图上校正位置</button>
+                <p class="muted-copy">仅用于纠正原位记录，不是搬移建议。坐标相对于地面左前角，X 向右，Y 向内。</p>
+              </fieldset>
+              <label class="checkbox-line"><input type="checkbox" id="verifyTop" />已核实所选平面、净高和承重上限</label>
               <label class="checkbox-line">
                 <input type="checkbox" id="editNoStack" />
-                <span>上方禁止叠放（no_stack_above）</span>
+                <span>顶面禁止叠放<span id="internalOK" hidden> · 不影响已核实的内层</span></span>
               </label>
 
+              <label class="checkbox-line" id="allowFurnitureRow" hidden>
+                <input type="checkbox" id="allowFurniture" /><span>允许在整理时挪动这件轻便家具</span>
+              </label>
+              <p class="muted-copy" id="furnitureNote" hidden></p>
               <label class="checkbox-line">
                 <input type="checkbox" id="editImmobile" />
-                <span>固定不可移动（如插排/路由器，规划时锁死原位自动避让）</span>
+                <span>固定原位，整理时绕开它</span>
               </label>
 
               <div class="evidence-box" id="vlmEvidenceList"></div>
@@ -221,8 +353,16 @@
           </div>
         </section>
 
-        <!-- Tab 3: 流水线与精度 -->
+        <!-- Tab 3: 感知证据 -->
         <section class="tab-panel" id="panel-pipeline">
+          <div class="panel-block">
+            <div class="list-head"><h2>手机实拍 · 自动分析</h2><a href="http://127.0.0.1:8098/" target="_blank" rel="noopener" class="text-link">打开扫码采集 ›</a></div>
+            <p class="muted-copy">先在电脑启动独立采集服务。用手机扫码上传同一场景的 4–12 张照片，自动重建、分件并复核遮挡。需同一平面的白色 A4 参照，不写入台账。</p>
+          </div>
+          <div class="panel-block">
+            <div class="list-head"><h2>混叠物品与视线盲区</h2><a href="/static/occlusion.html" class="text-link">打开遮挡复核 ›</a></div>
+            <p class="muted-copy">用独立的多视角 RGB-D 包核对分件、遮挡顺序和看不到的空间。不会将推算结果自动写到当前空间。</p>
+          </div>
           <div class="panel-block">
             <h2>三维重建与标定误差</h2>
             <div class="metrics-grid" id="reconMetrics"></div>
@@ -238,16 +378,16 @@
               <tbody></tbody>
             </table>
             <div class="form-actions">
-              <button type="button" id="btnRerunPipeline" class="primary-btn">实时重跑后端 L2.5 流水线</button>
+              <button type="button" id="btnRerunPipeline" class="primary-btn">刷新示例参考并重算</button>
             </div>
           </div>
 
           <div class="panel-block">
-            <h2>远程 GPU 节点与原图接入</h2>
-            <p class="muted-copy">支持挂载校内 RTX 4090 D 或 Colab A100/L4 HTTP 推理服务，并无损接收手机多视角原图。</p>
+            <h2>仅存档 · 远程节点与原图</h2>
+            <p class="muted-copy">配置只保存地址。上传保存原图，不会触发重建或识别。</p>
             <div class="field-row">
               <label for="gpuEndpoint">远程推理地址</label>
-              <input type="url" id="gpuEndpoint" class="text-input" placeholder="例如 https://xxx.trycloudflare.com 或 http://127.0.0.1:9000" />
+              <input type="url" id="gpuEndpoint" class="text-input" placeholder="仅填写受信任服务的地址，不要包含凭据" />
             </div>
             <div class="field-row">
               <label for="photoInput">无损上传手机原图</label>
@@ -270,25 +410,26 @@
         <section class="tab-panel" id="panel-ledger">
           <div class="panel-block">
             <h2>快速存取与借出登记</h2>
-            <p class="muted-copy">物品取出或借出后会实时同步三维柜格与剩余空间；任何误操作均支持一键撤回。</p>
+            <p class="muted-copy">物品取出或借出后会实时同步三维空间与剩余空间；任何误操作均支持一键撤回。</p>
             <div class="field-row">
               <label for="ledgerItemSelect">选择物品</label>
               <select id="ledgerItemSelect" class="text-input"></select>
             </div>
             <div class="field-row">
               <label for="borrowerInput">借用人（仅借出填写）</label>
-              <input type="text" id="borrowerInput" class="text-input" placeholder="例如 杜晟铭" />
+              <input type="text" id="borrowerInput" class="text-input" placeholder="填写必要称呼" />
             </div>
+            <p class="muted-copy" role="status" id="inventoryReason" hidden></p>
             <div class="inline-actions">
               <button type="button" class="secondary-btn" data-inv-action="take_out">标记取出</button>
               <button type="button" class="secondary-btn" data-inv-action="lend">登记借出</button>
-              <button type="button" class="secondary-btn" data-inv-action="return_item">归还入柜</button>
+              <button type="button" class="secondary-btn" data-inv-action="return_item">归还原位</button>
               <button type="button" id="btnUndo" class="secondary-btn">撤回上一步</button>
             </div>
           </div>
 
           <div class="panel-block">
-            <h2>操作流水记录</h2>
+            <div class="list-head"><h2>操作流水记录</h2><a id="sceneDownload" download>导出本地场景 JSON</a></div>
             <table class="data-table" id="ledgerTable">
               <thead>
                 <tr>
@@ -305,6 +446,249 @@
     </aside>
   </main>
 
+  <datalist id="groupNames"></datalist>
+  <dialog id="spaceDialog">
+    <form id="spaceForm" class="editor-form">
+      <div class="list-head"><h2 id="spaceHeading">新建开放空间</h2><button class="text-link" type="button" id="closeSpace">取消</button></div>
+      <label id="spaceNameField">空间名称<input class="text-input" id="spaceName" placeholder="例如：工作室、客厅一角" required maxlength="64"></label>
+      <div class="form-grid">
+        <label>地面宽 X (mm)<input type="number" class="text-input" id="spaceWidth" min="300" max="50000" step="any" value="4300" required></label>
+        <label>地面深 Y (mm)<input type="number" class="text-input" id="spaceDepth" min="300" max="50000" step="any" value="3300" required></label>
+      </div>
+      <canvas id="zoneMap" width="980" height="360" aria-label="俯视分区预览"></canvas>
+      <div class="list-head"><strong>分区与通道 · 可选</strong><button class="text-link" id="addZone" type="button">＋ 增加区域</button></div>
+      <p class="muted-copy">不分区时会按物品用途自动建议。左前角为原点，向右为 X，向内为 Y；留空区不可被占用。</p>
+      <div id="zoneRows"></div>
+      <p class="status-fail" role="alert" id="zoneError"></p>
+      <div class="room-actions">
+        <button class="primary-btn" id="saveSpace">创建空间</button>
+        <button class="secondary-btn" type="button" id="btnNewCabinet">改建单格柜</button>
+        <button class="secondary-btn" type="button" id="autoZones" hidden>改用自动分区</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="sheetDialog" aria-labelledby="sheetHeading">
+    <div class="list-head">
+      <h2 id="sheetHeading">批量录入</h2>
+      <button class="text-link" id="closeSheet">取消</button>
+    </div>
+    <p class="muted-copy" id="sheetContext"></p>
+    <div class="sheet-tools">
+      <button id="sheetFileButton" type="button" class="secondary-btn">选择 CSV 或 TSV</button>
+      <input id="sheetFile" type="file" accept=".csv,.tsv,.txt" hidden>
+      <button id="sheetTemplate" class="text-link">下载模板</button>
+      <a id="advancedTemplate" class="text-link" download href="/api/examples/fixed-stations.csv">分层示例表</a>
+      <button id="sheetExample" class="text-link">填入示例</button>
+    </div>
+    <textarea class="text-input" id="sheetText" aria-label="盘点清单，第一行保留表头" wrap="off" maxlength="150000"
+      placeholder="粘贴表格（含表头），或选择本地清单"></textarea>
+    <details id="sheetHelp">
+      <summary>列名、造型与已有承托编号</summary>
+      <p class="muted-copy">宽、深、高与中心坐标均用 mm，包含外凸部件。地面左前角为原点，X 向右，Y 向内。俯视逆时针为正角度，不旋转填 0。自重、整件总承重用 g，未知留空。泵头按完全弹起时量高。</p>
+      <p class="muted-copy">角色填物品、家具、重型家具或固定障碍，留空按造型判断。分组可留空。承托编号填“地面”、表内编号或下列 @编号。已有物品不会被覆盖。指定架内位置可用“编号:中层”或“编号:下层”。填写限重并核对后才使用对应层板。</p>
+      <p class="muted-copy">兼容 14、16、21 列表格。扩展列可填写三层架下、中板面的离地高度与统一板厚（均用 mm，三项全填或全空）。顶面留空填“是”只用已核实内层；正面留空按家具实际需要填写。末三列可分别指定顶面、中层、下层要收的分组，留空跟随整件家具。</p>
+      <div id="sheetKeys"></div>
+    </details>
+    <div id="sheetError" role="alert" class="status-fail"></div>
+    <section id="sheetResult" hidden>
+      <strong id="sheetCounts"></strong>
+      <p id="sheetIssues" class="muted-copy"></p>
+      <canvas id="sheetMap" width="1240" height="455" aria-label="盘点原位俯视图，新增物品为彩色，已有物品为灰色"></canvas>
+      <div class="sheet-scroll">
+        <table aria-label="核对新增物品"><thead><tr>
+          <th>编号 · 名称</th><th>用途</th><th>原位</th><th>建议</th><th>自重 / 承重 (g)</th>
+        </tr></thead><tbody id="sheetRows"></tbody></table>
+      </div>
+      <label class="sheet-check"><input type="checkbox" id="sheetApproved">已核对新增物品的原位、造型和承重。仅登记当前状态，不执行搬移。</label>
+    </section>
+    <div class="room-actions">
+      <button class="primary-btn" id="previewSheet">预览与检查</button>
+      <button class="secondary-btn" id="submitSheet" disabled>确认录入</button>
+    </div>
+  </dialog>
+  <dialog id="layoutDialog">
+    <h2>已在现场整理完成？</h2>
+    <p class="muted-copy">只有实际位置与候选方案一致时才记录。操作会更新原位；可在存取台账撤回。</p>
+    <div class="room-actions"><button id="recordLayout" class="primary-btn">确认，记录新位置</button>
+    <button class="secondary-btn" id="cancelLayout">暂不记录</button></div>
+  </dialog>
+  <dialog id="catalogDialog">
+    <form id="catalogForm" class="editor-form">
+      <div class="list-head"><h2 id="catalogTitle">添加物品</h2><button type="button" id="closeCatalog" aria-label="关闭">×</button></div>
+      <div class="catalog-layout">
+      <div class="catalog-inputs">
+      <label><span id="nameLabel">物品名称</span><input id="catalogName" class="text-input" required maxlength="64" /></label>
+      <fieldset id="cabinetFields">
+        <legend>单格内腔 / 毫米</legend>
+        <div class="dims-row">
+          <label>宽 X<input id="cabW" class="text-input" type="number" step="any" required min="20" max="10000" /></label>
+          <label>深 Y<input id="cabD" class="text-input" type="number" step="any" required min="20" max="10000" /></label>
+          <label>净高 Z<input id="cabH" class="text-input" type="number" step="any" required min="20" max="10000" /></label>
+        </div>
+        <label>板厚 (mm)<input id="cabBoard" class="text-input" type="number" step="any" required min="1" max="100" /></label>
+      </fieldset>
+      <fieldset id="objectFields">
+        <div class="form-grid">
+          <label><span id="newCompLabel">当前位置</span><select id="newComp" class="text-input"></select></label>
+          <label>显示颜色<input type="color" id="newColor" class="text-input" value="#258295" /></label>
+        </div>
+        <fieldset id="openFields">
+          <div class="form-grid">
+            <label>物品角色<select id="newRole" class="text-input">
+              <option value="">按造型区分</option><option value="object">物品</option>
+              <option value="furniture">家具</option><option value="obstacle">固定障碍</option>
+            </select></label>
+            <label>用途分组<input id="newGroup" class="text-input" list="groupNames" maxlength="24" placeholder="自动归类"></label>
+          </div>
+            <label hidden>家具正面留空 (mm)<input id="newReach" type="number" min="0" max="10000" step="any" class="text-input" placeholder="按实际开门或拉出距离填写"></label>
+        </fieldset>
+        <div class="form-grid">
+          <label>物品自重 (g)<input id="newMass" class="text-input" type="number" min="0.001" step="any" placeholder="未知则留空"></label>
+          <label>总承重上限 (g)<input id="newLoad" class="text-input" type="number" min="0" step="any" placeholder="未知则留空"></label>
+        </div>
+        <label>建模方式<select id="newMode" class="text-input">
+          <option value="outline">剪影建模 · 描轮廓或选照片</option>
+          <option value="scan">点集提面 · 已对齐的 XYZ / JSON</option>
+          <option value="asset">已有三维模型 · STL / OBJ</option>
+          <option value="profile">参数造型 · 选择样式</option>
+        </select></label>
+        <fieldset id="outlineFields">
+          <label>构造方法<select id="outlineMethod" class="text-input">
+            <option value="extrude">正面拉伸 / 厚度均匀的物品</option>
+            <option value="dual">正侧两视图相交 / 异形物品</option>
+            <option value="revolve">绕竖轴回转 / 对称瓶罐</option>
+          </select></label>
+          <label class="pose-input">落板姿势<select id="outlinePlacement" class="text-input">
+            <option value="broad_face_down">宽面平放 · 工具、书册等，厚度朝上</option>
+            <option value="as_drawn">按图朝上 · 有稳定底面的瓶罐等</option>
+          </select></label>
+          <div class="trace-tools">
+            <div class="segmented compact" aria-label="选择描绘面">
+              <button type="button" class="seg-btn is-active" data-plane="front">正面</button>
+              <button type="button" class="seg-btn" data-plane="side" hidden>右侧</button>
+            </div>
+            <button type="button" class="text-link" id="exampleMask">试用花瓶示例</button>
+          </div>
+          <div class="mask-stage">
+            <canvas id="maskCanvas" width="256" height="256" aria-label="物品剪影画板"></canvas>
+            <div id="traceGuide">按住拖动画出完整外轮廓<br>也可以从下方选择一张正面照</div>
+          </div>
+          <div class="trace-tools">
+            <div class="segmented compact" aria-label="轮廓画笔">
+              <button type="button" data-brush="outline" class="seg-btn is-active">圈选</button>
+              <button type="button" data-brush="add" class="seg-btn">补画</button>
+              <button type="button" data-brush="erase" class="seg-btn">擦除</button>
+            </div>
+            <button type="button" class="text-link" id="maskUndo">撤销</button>
+            <button type="button" class="text-link" id="maskClear">清空</button>
+          </div>
+          <label id="brushSettings" hidden>笔刷大小<input type="range" id="brushSize" min="1" max="40" value="10"></label>
+          <label>可选 · 单件纯色背景照，仅在本机描图
+            <input type="file" id="tracePhoto" class="text-input" accept="image/png,image/jpeg,image/webp">
+          </label>
+          <label id="thresholdWrap" hidden>背景容差 · 调整会重新取轮廓
+            <input type="range" min="5" max="180" value="54" id="traceThreshold">
+          </label>
+          <p class="muted-copy" id="maskHelp"></p>
+        </fieldset>
+        <fieldset id="assetFields">
+          <label>三角网格 · 单件不超过 8 MB
+            <input id="modelFile" class="text-input" type="file" required accept=".obj,.stl" />
+          </label>
+          <div class="form-grid">
+            <label>原文件单位<select id="assetUnit" class="text-input" required>
+              <option value="">请选择</option>
+              <option value="mm">毫米 mm</option>
+              <option value="cm">厘米 cm</option>
+              <option value="m">米 m</option>
+            </select></label>
+            <label>向上轴<select id="assetUp" class="text-input" required>
+              <option value="">请选择</option>
+              <option value="Z">Z 向上</option>
+              <option value="Y">Y 向上</option>
+            </select></label>
+          </div>
+          <label>落板姿势<select id="assetPlacement" class="text-input">
+            <option value="as_drawn">保持文件朝向 · 瓶罐等</option>
+            <option value="broad_face_down">宽面着板找平 · 无液体的工具等</option>
+          </select></label>
+          <p class="muted-copy">依据文件外形减面，不读取材质与贴图。限 24,000 个顶点、48,000 个三角面。请核对导入尺寸与实物是否相符。</p>
+        </fieldset>
+        <fieldset id="scanFields">
+          <p class="muted-copy">导入已分件、已对齐地面或柜体坐标系的毫米点集。XYZ 每行三个数，向右、向内、向上；或使用含批次与标定信息的 JSON。不能用原始相机坐标。</p>
+          <input id="cloudFile" type="file" required accept=".xyz,.txt,.json" class="text-input" aria-label="已对齐点集" />
+          <div class="form-grid" id="xyzMeta">
+            <label>匿名采集编号<input id="captureId" class="text-input" required pattern="[A-Za-z0-9_\-]{1,80}" /></label>
+            <label>D 比例 (mm/u)<input id="captureScale" type="number" step="any" min="0.000001" required class="text-input" /></label>
+          </div>
+          <p class="muted-copy">比例只用于核对来源，不会再次缩放。未拍到的背面不会自动补成盒子。</p>
+        </fieldset>
+        <fieldset id="manualFields">
+          <label>参数造型<select id="newProfile" class="text-input"></select></label>
+          <p class="muted-copy" id="profileTip"></p>
+          <fieldset id="newLevels" class="tier-fields" hidden>
+            <legend>各层另计上限 · 未核实请留空</legend>
+            <div class="form-grid">
+              <label>下层承重 (g)<input type="number" class="text-input" id="newLower" min="1" step="any" placeholder="不利用"></label>
+              <label>中层承重 (g)<input type="number" class="text-input" id="newMiddle" min="1" step="any" placeholder="不利用"></label>
+            </div>
+            <fieldset class="board-measure" id="newBoardFields" hidden disabled>
+              <legend>层架实量 · 三块等厚板 (mm)</legend>
+              <div class="dims-row">
+                <label>下层面高<input type="number" class="text-input" step="any" min="1" id="newLowZ" placeholder="距地"></label>
+                <label>中层面高<input type="number" class="text-input" step="any" min="1" id="newMidZ" placeholder="距地"></label>
+                <label>板厚<input type="number" class="text-input" step="any" min="1" id="newThick" placeholder="等厚"></label>
+              </div>
+            </fieldset>
+            <label class="checkbox-line"><input type="checkbox" id="newReserveTop">最上面不放东西，仅用核实过的内层</label>
+            <p class="muted-copy" id="newHeights">完全核实层板高度、净空及承重后再启用。</p>
+            <details class="tier-prefs" id="newUses">
+              <summary>分层收什么 · 默认跟随家具用途</summary>
+              <div class="form-grid">
+                <label>下层用途<input id="newLowerGroup" list="groupNames" class="text-input" maxlength="24" placeholder="同家具"></label>
+                <label>中层用途<input id="newMiddleGroup" list="groupNames" class="text-input" maxlength="24" placeholder="同家具"></label>
+                <label>顶面用途<input id="newTopGroup" list="groupNames" class="text-input" maxlength="24" placeholder="同家具"></label>
+              </div>
+              <p class="muted-copy">每层可指定一个分组，不会因此开放未核实的层板。</p>
+            </details>
+          </fieldset>
+          <label class="checkbox-line" id="newTopCheck"><input type="checkbox" id="newVerified" />已核实所选平面、净高和承重上限</label>
+        </fieldset>
+        <fieldset id="sizeFields">
+          <legend id="sizeLegend">手量外包络 · 包含把手、喷头等突出件 (mm)</legend>
+          <div class="dims-row">
+            <label><span id="newWLabel">宽 X</span><input id="newW" class="text-input" type="number" step="any" required min="1" max="10000" /></label>
+            <label><span id="newDLabel">深 Y</span><input id="newD" class="text-input" type="number" step="any" required min="1" max="10000" /></label>
+            <label><span id="newHLabel">高 Z</span><input id="newH" class="text-input" type="number" step="any" required min="1" max="10000" /></label>
+          </div>
+        </fieldset>
+        <fieldset id="positionFields">
+          <legend id="positionHint">原位 · 物品底面贴合层板 (mm)</legend>
+          <div class="form-grid">
+            <label><span id="posXLabel">左侧距离</span><input id="newLeft" class="text-input" type="number" value="0" min="0" step="any" required /></label>
+            <label><span id="posYLabel">前侧距离</span><input id="newFront" class="text-input" type="number" value="0" min="0" step="any" required /></label>
+          </div>
+          <fieldset id="mapFields">
+            <label>原位转角 (°)<input id="newYaw" class="text-input" type="number" step="any" value="0" required></label>
+            <canvas id="positionMap" width="820" height="420" aria-label="俯视图，点击选定当前中心，也可在上方输入坐标"></canvas>
+            <p class="muted-copy">点击俯视图标记中心。红色虚框是量测范围，箭头朝前；地面左前角为原点。生成预览会复核实际占位。</p>
+          </fieldset>
+        </fieldset>
+      </fieldset>
+      </div>
+      <section id="modelPreview" aria-label="三维模型预览">
+        <div class="preview-stage">
+          <canvas id="previewCanvas" aria-label="可拖动的三维预览"></canvas>
+          <span id="previewHint">填写尺寸后生成三维预览</span>
+        </div>
+        <div id="previewMeta" aria-live="polite"></div>
+        <button id="generatePreview" type="button" class="secondary-btn">生成预览</button>
+      </section>
+      </div>
+      <p id="catalogError" class="status-fail" role="alert"></p>
+      <button class="primary-btn" id="catalogSubmit">添加为待审草稿</button>
+    </form>
+  </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <script type="module" src="/static/app.js"></script>
 </body>

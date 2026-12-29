@@ -1,0 +1,11 @@
+{
+  "capture_id": "dev_synthetic_cabinet",
+  "units": "mm",
+  "boxes": {
+    "cabinet": [880, 320, 710],
+    "item_01_blue": [240, 240, 280],
+    "item_02_orange": [260, 240, 200],
+    "item_03_green": [300, 200, 220],
+    "item_04_yellow": [220, 200, 140]
+  }
+}

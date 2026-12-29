@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实拍遮挡对照 · MARS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:#183338;font:15px/1.65 system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:22px 3.5vw}
+header,nav,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #c9dbd9;padding-bottom:14px}
+h1{font-size:22px;margin:0}h1 span{font-size:16px;letter-spacing:2px;color:#187365;margin-right:14px}
+button,select,a{font:inherit;font-weight:600;color:#155c58;border:1px solid #bed2d0;background:#fff;
+padding:9px 14px;border-radius:9px;cursor:pointer;text-decoration:none}#source{margin-bottom:18px}
+button[aria-pressed=true]{background:#12665e;color:white;border-color:#12665e}
+#views{margin:15px 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}
+#views button{font-size:12px;padding:4px;line-height:1.3}img{display:block;width:100%;border-radius:5px;margin-bottom:3px}
+.row{margin:17px 0;align-items:stretch}.row div{background:#fff;flex:1;border-radius:12px;padding:12px 18px;min-width:130px;color:#537173}
+strong{display:block;color:#1b3539;font-size:24px;font-variant-numeric:tabular-nums}
+figure{margin:0;background:white;border-radius:12px;padding:10px;min-width:0}figcaption{padding:2px 3px 9px;font-weight:650}
+section{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+canvas{display:block;width:100%;border-radius:6px;cursor:crosshair}p,footer{color:#456265}
+#note{color:#923c0f;background:#fff4dc;border-radius:10px;padding:10px 14px}
+footer{margin-top:24px;border-top:1px solid #d9e3e4;padding:12px 0;font-size:13px}footer a{padding:0;border:0;background:none;text-decoration:underline}label{cursor:pointer}
+@media(max-width:750px){section{grid-template-columns:1fr}#views{grid-template-columns:repeat(4,1fr)}.row{gap:7px}.row div{padding:10px}}
+</style></head><body><main>
+<header><h1><span>MARS</span>实拍遮挡对照</h1><select id="scene" aria-label="选择实拍场景"></select></header>
+<div class="row" id="metrics"></div>
+<p id="note" hidden></p>
+<section><figure><figcaption>公开标注 · 本机位可见轮廓</figcaption><canvas id="gt"></canvas></figure>
+<figure><figcaption>MARS · 当前视角分件</figcaption><canvas id="pred"></canvas></figure></section>
+<nav id="views" aria-label="相机视角"></nav>
+<nav><label><input type="checkbox" id="overlay" checked> 叠加轮廓</label><label><input type="checkbox" id="codes"> 显示编号</label><span id="shot"></span><a id="npz">下载本组 RGB-D 包</a></nav>
+<p id="focus">点选图中物品，可检查两侧轮廓是否对应。</p><p>青绿色表示两侧轮廓成功匹配，橙色为未匹配的标注或预测。编号分别为标注索引和模型轨迹号，数字相同不表示同一件物品。近处或高光区域也可能分错。</p>
+<p>统计按“物品 × 视角”计，不是独立物品数。可见掩码至少 80 像素，一对一交并比 ≥ 0.50 才记为匹配；“重遮挡”指可见部分不足完整投影的一半。用第一个机位的传感器深度标定尺度，未使用 A4。未观测的背面不能当作空位。</p>
+<footer>实拍来源：<a href="https://bop.felk.cvut.cz/datasets/">BOP Benchmark</a> · YCB-Video (Xiang et al., MIT) · HOPEv2 Vicon (Tyree et al., Anas Gouda, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)。图像缩放，叠加标注和预测；HOPE 衍生图依同许可。此页仅供本机复核。</footer>
+</main><script>
+const sets=/*MARS_RECORDS*/[];
+const $=id=>document.getElementById(id);
+let token=0,view=0,focus=null;
+function pick(canvas,raw,w,h,e) {
+ const rect=canvas.getBoundingClientRect();
+ const x=Math.floor(w*(e.clientX-rect.left)/rect.width),y=Math.floor(h*(e.clientY-rect.top)/rect.height);
+ const id=raw[(y*w+x)*4];
+ if(!id||(focus&&focus.side===canvas.id&&focus.id===id))focus=null;
+ else focus={side:canvas.id,id};
+ show(view,true)
+}
+const load=(s,kind)=>{const i=new Image();i.src='data:image/'+kind+';base64,'+s;return i.decode().then(()=>i)};
+function metric(title,v){const box=document.createElement('div'),num=document.createElement('strong');num.textContent=v;box.append(title,num);$('metrics').append(box)}
+function draw(canvas,im,mask,matched,target){
+ const w=im.width,h=im.height,c=canvas.getContext('2d');canvas.width=w*2;canvas.height=h*2;
+ c.drawImage(mask,0,0);const raw=c.getImageData(0,0,w,h).data;c.scale(2,2);c.drawImage(im,0,0);
+ canvas.onclick=e=>pick(canvas,raw,w,h,e);
+ if(!$('overlay').checked)return;
+ const counts=new Map();
+ for(let i=0;i<w*h;i++){
+  const j=i*4,k=raw[j];if(!k)continue;
+  if(!counts.has(k))counts.set(k,[0,0,0]);
+  let q=counts.get(k),x=i%w,y=Math.floor(i/w);q[0]+=x;q[1]+=y;q[2]++;
+  if(focus&&target!==k)continue;
+  if(target===k){c.fillStyle='#fcd64247';c.fillRect(x,y,1,1)}
+  if(raw[j-4]!==k||raw[j+4]!==k||raw[j-w*4]!==k||raw[j+w*4]!==k){
+   c.fillStyle=matched.has(k)?'#00ffd5':'#ffa34d';c.fillRect(x,y,1,1)
+  }
+ }
+ if(!$('codes').checked&&!focus)return;
+ c.font='bold 10px system-ui';c.textAlign='center';
+ for(const [k,[a,b,n]] of counts)if(focus?k===target:n>=80){
+  let x=a/n,y=b/n;c.fillStyle=matched.has(k)?'#00564f':'#803309';c.fillRect(x-9,y-7,18,14);
+  c.fillStyle='white';c.fillText(k,x,y+3)
+ }
+}
+async function show(i,keep=false){
+ if(!keep)focus=null;
+ view=i;const serial=++token;const {score:s,frames}=sets[+$('scene').value],f=frames[i],v=s.views[i];
+ $('shot').textContent='第 '+v.frame+' 帧 · 匹配 '+v.matched+' / '+v.eligible;
+ [...$('views').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+ const [photo,gt,pred]=await Promise.all([load(f.photo,'jpeg'),load(f.gt,'png'),load(f.pred,'png')]);
+ if(serial!==token)return;
+ const g=focus?.side==='gt'?focus.id:f.matched[focus?.id];
+ const p=focus?.side==='pred'?focus.id:Number(Object.keys(f.matched).find(k=>f.matched[k]===g));
+ $('focus').textContent=focus?'公开标注 '+(g?'#'+g:'未匹配')+'  ↔  模型轨迹 '+(p?'#'+p:'未匹配')+'  ·  点背景取消选择':'点选图中物品，可检查两侧轮廓是否对应。';
+ draw($('gt'),photo,gt,new Set(Object.values(f.matched)),g);
+ draw($('pred'),photo,pred,new Set(Object.keys(f.matched).map(Number)),p);
+}
+function change(){
+ const {score:s,frames}=sets[+$('scene').value];
+ $('metrics').replaceChildren();metric('全组匹配',s.matched+' / '+s.eligible);metric('重遮挡匹配',s.heavy_hit+' / '+s.heavy);
+ metric('候选轨迹',s.tracks??'—');metric('有类别线索',s.named??'—');
+ $('note').hidden=!s.failure&&!s.alignment_warning;
+ $('note').textContent=s.failure?'本组拒绝融合：'+s.failure:'多视角存在冲突，已停用多向通视判定。推算区域不作收纳空位。';
+ $('npz').hidden=!!s.failure;$('npz').href=s.scene+'.npz';$('npz').download=s.scene+'.npz';
+ $('views').replaceChildren();
+ frames.forEach((f,i)=>{let b=document.createElement('button'),im=new Image();im.src='data:image/jpeg;base64,'+f.photo;
+ b.append(im,'机位 '+(i+1));b.onclick=()=>show(i);$('views').append(b)});show(4)
+}
+sets.forEach(({score:s},i)=>$('scene').add(new Option((s.dataset==='hope'?'HOPEv2':'YCB-V')+' · '+Number(s.scene.split('_')[1]),i)));
+$('scene').onchange=change;$('overlay').onchange=()=>show(view);$('codes').onchange=()=>show(view,true);change();
+</script></body></html>

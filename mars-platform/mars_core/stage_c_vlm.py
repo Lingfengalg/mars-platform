@@ -36,7 +36,7 @@ INFERRED_ONLY_FIELDS = {
 
 ALLOWED_ENUMS: dict[str, set[str]] = {
     "shape": {"长方体", "圆柱", "球状", "扁平", "不规则", "其他"},
-    "movable_or_open_direction": {"向上开盖", "侧向开合", "抽拉", "旋转", "无需开合", "无法判断"},
+    "movable_or_open_direction": {"向上开盖", "侧向开合", "抽拉", "旋转", "无需开合", "取出后使用", "无法判断"},
     "orientation_constraint": {"必须直立", "不可倒置", "可任意朝向", "无法判断"},
     "center_of_mass_hint": {"偏下", "居中", "偏上", "无法判断"},
 }
@@ -86,9 +86,20 @@ def sanitize_single_vlm_output(raw_obj: dict[str, Any]) -> tuple[dict[str, Any],
             fixes.append(f"D_矛盾降级为null:{k}")
 
         # 校验枚举
-        if val is not None and k in ALLOWED_ENUMS and val not in ALLOWED_ENUMS[k]:
+        if k == "no_stack_above" and val is not None and type(val) is not bool:
+            fixes.append("禁叠必须是布尔值")
+            val = None
+        if k == "stable_poses" and val is not None:
+            if isinstance(val, list) and val and all(isinstance(v, str) and v.strip() for v in val):
+                val = sorted({v.strip() for v in val})
+            else:
+                fixes.append("稳态姿势需为非空字符串数组")
+                val = None
+        if k in ("name", "category") and val is not None and not isinstance(val, str):
+            val = None
+        if val is not None and k in ALLOWED_ENUMS and (not isinstance(val, str) or val not in ALLOWED_ENUMS[k]):
             fixes.append(f"枚举越界重置:{k}={val}")
-            val = "无法判断"
+            val = None
 
         if val is None:
             if st != "unknown":
@@ -118,12 +129,23 @@ def sanitize_single_vlm_output(raw_obj: dict[str, Any]) -> tuple[dict[str, Any],
     }, fixes
 
 
+def demo_attributes(raw: dict) -> ItemVlmAttributes:
+    """演示数据仅做一次格式清洗，不构造推理调用或投票次数。"""
+    cleaned, _ = sanitize_single_vlm_output(raw)
+    return ItemVlmAttributes(
+        **{k: VlmField(value=f["value"], evidence="演示预设，不是实测", source_type="demo")
+           for k, f in cleaned["fields"].items()},
+        model_used="演示预设", vote_runs=0, unknown_reason=cleaned["unknown_reason"],
+    )
+
+
 def aggregate_vlm_runs(
     raw_runs: list[dict[str, Any]],
     model_used: str = "Qwen2.5-VL-7B-Instruct (BF16 + 3次投票)",
 ) -> ItemVlmAttributes:
     """对 3 次重复 VLM 输出先逐条做硬规则清洗，再逐字段多数投票并统计翻转数。"""
-    assert len(raw_runs) >= 1, "raw_runs must be non-empty"
+    if len(raw_runs) != 3:
+        raise ValueError("必须提供三次调用；不足三次请人工复核")
     sanitized_list: list[dict[str, Any]] = []
     all_fixes: list[str] = []
     for idx, r in enumerate(raw_runs, 1):
@@ -141,7 +163,11 @@ def aggregate_vlm_runs(
         unique_vals = set(encoded)
         if len(unique_vals) > 1:
             flip_count += 1
-        winner_key, _ = Counter(encoded).most_common(1)[0]
+        winner_key, count = Counter(encoded).most_common(1)[0]
+        if count < 2:
+            merged_fields[k] = VlmField(evidence="三票无多数")
+            merged_ur[k] = "三票无多数，需人工复核"
+            continue
         # 选出第一个命中 winner 的记录以保留对应 evidence 与 source_type
         winner_idx = encoded.index(winner_key)
         w = sanitized_list[winner_idx]["fields"][k]
@@ -166,6 +192,8 @@ def aggregate_vlm_runs(
         notes=notes,
         model_used=model_used,
         vote_runs=len(raw_runs),
+        review_fields=[k for k, field in merged_fields.items()
+                       if field.value is None or field.value == "无法判断"],
         flip_count=flip_count,
         postprocess_fixes=all_fixes[:12],
     )

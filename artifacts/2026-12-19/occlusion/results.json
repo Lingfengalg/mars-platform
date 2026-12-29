@@ -1,0 +1,647 @@
+{
+  "source": "CPU synthetic study only",
+  "invisible_control_identical_frames": 8,
+  "conditions": [
+    {
+      "options": {
+        "views": [
+          "front"
+        ]
+      },
+      "frames": 1,
+      "present": 13,
+      "visible": 9,
+      "candidates": 9,
+      "matched_iou_over_half": 9,
+      "mean_iou_on_matches": 0.9306,
+      "tracks": [
+        {
+          "truth": "档案盒",
+          "id": 3,
+          "pixels": 11062,
+          "best_iou": 0.9499
+        },
+        {
+          "truth": "硬皮书",
+          "id": 1,
+          "pixels": 2393,
+          "best_iou": 0.8579
+        },
+        {
+          "truth": "笔记本",
+          "id": 2,
+          "pixels": 1202,
+          "best_iou": 0.7662
+        },
+        {
+          "truth": "工具箱",
+          "id": 9,
+          "pixels": 12136,
+          "best_iou": 0.9055
+        },
+        {
+          "truth": "罐 A",
+          "id": 8,
+          "pixels": 2205,
+          "best_iou": 0.9814
+        },
+        {
+          "truth": "杯子",
+          "id": null,
+          "pixels": 0,
+          "best_iou": 0.0
+        },
+        {
+          "truth": "瓶 A",
+          "id": 5,
+          "pixels": 2424,
+          "best_iou": 0.9748
+        },
+        {
+          "truth": "瓶 B",
+          "id": 7,
+          "pixels": 1730,
+          "best_iou": 0.9867
+        },
+        {
+          "truth": "按压瓶",
+          "id": 4,
+          "pixels": 706,
+          "best_iou": 0.9858
+        },
+        {
+          "truth": "后排小盒",
+          "id": null,
+          "pixels": 0,
+          "best_iou": 0.0
+        },
+        {
+          "truth": "罐 B",
+          "id": null,
+          "pixels": 0,
+          "best_iou": 0.0
+        },
+        {
+          "truth": "扳手",
+          "id": 6,
+          "pixels": 767,
+          "best_iou": 0.9674
+        },
+        {
+          "truth": "封闭盒内小罐",
+          "id": null,
+          "pixels": 0,
+          "best_iou": 0.0
+        }
+      ],
+      "directed_edges": {
+        "reported": 0,
+        "has_overlap": 0,
+        "strong_gt_40px": 13,
+        "strong_detected": 0
+      },
+      "stack_pairs_by_gt": [],
+      "sealed_cells": 1404,
+      "sealed_clear": 0,
+      "grid_counts": [
+        149792,
+        4481,
+        7441,
+        0,
+        0,
+        0,
+        84046
+      ],
+      "front_shadow_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        84046
+      ],
+      "alignment_warning": false
+    },
+    {
+      "options": {},
+      "frames": 8,
+      "present": 13,
+      "visible": 12,
+      "candidates": 12,
+      "matched_iou_over_half": 12,
+      "mean_iou_on_matches": 0.9548,
+      "tracks": [
+        {
+          "truth": "档案盒",
+          "id": 2,
+          "pixels": 57223,
+          "best_iou": 0.9506
+        },
+        {
+          "truth": "硬皮书",
+          "id": 3,
+          "pixels": 15786,
+          "best_iou": 0.906
+        },
+        {
+          "truth": "笔记本",
+          "id": 4,
+          "pixels": 13307,
+          "best_iou": 0.8869
+        },
+        {
+          "truth": "工具箱",
+          "id": 11,
+          "pixels": 63714,
+          "best_iou": 0.9446
+        },
+        {
+          "truth": "罐 A",
+          "id": 9,
+          "pixels": 13922,
+          "best_iou": 0.9589
+        },
+        {
+          "truth": "杯子",
+          "id": 12,
+          "pixels": 8091,
+          "best_iou": 0.9761
+        },
+        {
+          "truth": "瓶 A",
+          "id": 6,
+          "pixels": 11248,
+          "best_iou": 0.9682
+        },
+        {
+          "truth": "瓶 B",
+          "id": 8,
+          "pixels": 11963,
+          "best_iou": 0.9697
+        },
+        {
+          "truth": "按压瓶",
+          "id": 5,
+          "pixels": 13214,
+          "best_iou": 0.974
+        },
+        {
+          "truth": "后排小盒",
+          "id": 1,
+          "pixels": 36410,
+          "best_iou": 0.9843
+        },
+        {
+          "truth": "罐 B",
+          "id": 10,
+          "pixels": 5461,
+          "best_iou": 0.9689
+        },
+        {
+          "truth": "扳手",
+          "id": 7,
+          "pixels": 2394,
+          "best_iou": 0.9695
+        },
+        {
+          "truth": "封闭盒内小罐",
+          "id": null,
+          "pixels": 0,
+          "best_iou": 0.0
+        }
+      ],
+      "directed_edges": {
+        "reported": 123,
+        "has_overlap": 123,
+        "strong_gt_40px": 134,
+        "strong_detected": 121
+      },
+      "stack_pairs_by_gt": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "sealed_cells": 1404,
+      "sealed_clear": 0,
+      "grid_counts": [
+        65836,
+        14824,
+        73671,
+        35708,
+        18723,
+        0,
+        36998
+      ],
+      "front_shadow_counts": [
+        0,
+        9541,
+        17806,
+        15794,
+        18365,
+        0,
+        22540
+      ],
+      "alignment_warning": false
+    },
+    {
+      "options": {
+        "grayscale": true
+      },
+      "frames": 8,
+      "present": 13,
+      "visible": 12,
+      "candidates": 12,
+      "matched_iou_over_half": 12,
+      "mean_iou_on_matches": 0.9529,
+      "tracks": [
+        {
+          "truth": "档案盒",
+          "id": 2,
+          "pixels": 57223,
+          "best_iou": 0.9439
+        },
+        {
+          "truth": "硬皮书",
+          "id": 3,
+          "pixels": 15786,
+          "best_iou": 0.8841
+        },
+        {
+          "truth": "笔记本",
+          "id": 4,
+          "pixels": 13307,
+          "best_iou": 0.8869
+        },
+        {
+          "truth": "工具箱",
+          "id": 11,
+          "pixels": 63714,
+          "best_iou": 0.9501
+        },
+        {
+          "truth": "罐 A",
+          "id": 9,
+          "pixels": 13922,
+          "best_iou": 0.9589
+        },
+        {
+          "truth": "杯子",
+          "id": 12,
+          "pixels": 8091,
+          "best_iou": 0.9761
+        },
+        {
+          "truth": "瓶 A",
+          "id": 6,
+          "pixels": 11248,
+          "best_iou": 0.9682
+        },
+        {
+          "truth": "瓶 B",
+          "id": 8,
+          "pixels": 11963,
+          "best_iou": 0.9697
+        },
+        {
+          "truth": "按压瓶",
+          "id": 5,
+          "pixels": 13214,
+          "best_iou": 0.974
+        },
+        {
+          "truth": "后排小盒",
+          "id": 1,
+          "pixels": 36410,
+          "best_iou": 0.9843
+        },
+        {
+          "truth": "罐 B",
+          "id": 10,
+          "pixels": 5461,
+          "best_iou": 0.9689
+        },
+        {
+          "truth": "扳手",
+          "id": 7,
+          "pixels": 2394,
+          "best_iou": 0.9695
+        },
+        {
+          "truth": "封闭盒内小罐",
+          "id": null,
+          "pixels": 0,
+          "best_iou": 0.0
+        }
+      ],
+      "directed_edges": {
+        "reported": 124,
+        "has_overlap": 124,
+        "strong_gt_40px": 134,
+        "strong_detected": 122
+      },
+      "stack_pairs_by_gt": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "sealed_cells": 1404,
+      "sealed_clear": 0,
+      "grid_counts": [
+        65836,
+        14824,
+        73671,
+        35708,
+        18724,
+        0,
+        36997
+      ],
+      "front_shadow_counts": [
+        0,
+        9541,
+        17806,
+        15794,
+        18365,
+        0,
+        22540
+      ],
+      "alignment_warning": false
+    },
+    {
+      "options": {
+        "shape": [
+          216,
+          352
+        ],
+        "jitter": 0.92,
+        "dropout": 0.05
+      },
+      "frames": 8,
+      "present": 13,
+      "visible": 12,
+      "candidates": 14,
+      "matched_iou_over_half": 12,
+      "mean_iou_on_matches": 0.903,
+      "tracks": [
+        {
+          "truth": "档案盒",
+          "id": 2,
+          "pixels": 30739,
+          "best_iou": 0.9087
+        },
+        {
+          "truth": "硬皮书",
+          "id": 4,
+          "pixels": 8484,
+          "best_iou": 0.8402
+        },
+        {
+          "truth": "笔记本",
+          "id": 5,
+          "pixels": 7156,
+          "best_iou": 0.7786
+        },
+        {
+          "truth": "工具箱",
+          "id": 13,
+          "pixels": 34278,
+          "best_iou": 0.9098
+        },
+        {
+          "truth": "罐 A",
+          "id": 11,
+          "pixels": 7528,
+          "best_iou": 0.9183
+        },
+        {
+          "truth": "杯子",
+          "id": 14,
+          "pixels": 4347,
+          "best_iou": 0.9094
+        },
+        {
+          "truth": "瓶 A",
+          "id": 8,
+          "pixels": 6035,
+          "best_iou": 0.9329
+        },
+        {
+          "truth": "瓶 B",
+          "id": 10,
+          "pixels": 6446,
+          "best_iou": 0.9339
+        },
+        {
+          "truth": "按压瓶",
+          "id": 6,
+          "pixels": 7111,
+          "best_iou": 0.9373
+        },
+        {
+          "truth": "后排小盒",
+          "id": 1,
+          "pixels": 19597,
+          "best_iou": 0.9397
+        },
+        {
+          "truth": "罐 B",
+          "id": 12,
+          "pixels": 2947,
+          "best_iou": 0.8989
+        },
+        {
+          "truth": "扳手",
+          "id": 9,
+          "pixels": 1282,
+          "best_iou": 0.9282
+        },
+        {
+          "truth": "封闭盒内小罐",
+          "id": null,
+          "pixels": 0,
+          "best_iou": 0.0
+        }
+      ],
+      "directed_edges": {
+        "reported": 130,
+        "has_overlap": 117,
+        "strong_gt_40px": 131,
+        "strong_detected": 116
+      },
+      "stack_pairs_by_gt": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "sealed_cells": 1404,
+      "sealed_clear": 0,
+      "grid_counts": [
+        101489,
+        14915,
+        24431,
+        1719,
+        16137,
+        0,
+        87069
+      ],
+      "front_shadow_counts": [
+        0,
+        9304,
+        8001,
+        990,
+        15103,
+        0,
+        47220
+      ],
+      "alignment_warning": false
+    },
+    {
+      "options": {
+        "jitter": 1.8,
+        "dropout": 0.11
+      },
+      "frames": 8,
+      "present": 13,
+      "visible": 12,
+      "candidates": 14,
+      "matched_iou_over_half": 12,
+      "mean_iou_on_matches": 0.8552,
+      "tracks": [
+        {
+          "truth": "档案盒",
+          "id": 2,
+          "pixels": 57223,
+          "best_iou": 0.8756
+        },
+        {
+          "truth": "硬皮书",
+          "id": 3,
+          "pixels": 15786,
+          "best_iou": 0.7624
+        },
+        {
+          "truth": "笔记本",
+          "id": 5,
+          "pixels": 13307,
+          "best_iou": 0.8592
+        },
+        {
+          "truth": "工具箱",
+          "id": 13,
+          "pixels": 63714,
+          "best_iou": 0.8751
+        },
+        {
+          "truth": "罐 A",
+          "id": 11,
+          "pixels": 13922,
+          "best_iou": 0.852
+        },
+        {
+          "truth": "杯子",
+          "id": 14,
+          "pixels": 8091,
+          "best_iou": 0.8597
+        },
+        {
+          "truth": "瓶 A",
+          "id": 8,
+          "pixels": 11248,
+          "best_iou": 0.8766
+        },
+        {
+          "truth": "瓶 B",
+          "id": 10,
+          "pixels": 11963,
+          "best_iou": 0.8793
+        },
+        {
+          "truth": "按压瓶",
+          "id": 7,
+          "pixels": 13214,
+          "best_iou": 0.8778
+        },
+        {
+          "truth": "后排小盒",
+          "id": 1,
+          "pixels": 36410,
+          "best_iou": 0.8763
+        },
+        {
+          "truth": "罐 B",
+          "id": 12,
+          "pixels": 5461,
+          "best_iou": 0.8542
+        },
+        {
+          "truth": "扳手",
+          "id": 9,
+          "pixels": 2394,
+          "best_iou": 0.8137
+        },
+        {
+          "truth": "封闭盒内小罐",
+          "id": null,
+          "pixels": 0,
+          "best_iou": 0.0
+        }
+      ],
+      "directed_edges": {
+        "reported": 140,
+        "has_overlap": 119,
+        "strong_gt_40px": 134,
+        "strong_detected": 119
+      },
+      "stack_pairs_by_gt": [
+        [
+          4,
+          5
+        ]
+      ],
+      "sealed_cells": 1404,
+      "sealed_clear": 0,
+      "grid_counts": [
+        113077,
+        17462,
+        145,
+        0,
+        17913,
+        0,
+        97163
+      ],
+      "front_shadow_counts": [
+        0,
+        9814,
+        45,
+        0,
+        15548,
+        0,
+        49614
+      ],
+      "alignment_warning": false
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>遮挡复核 · MARS</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/occlusion.css">
+  <script type="module" src="/static/occlusion.js"></script>
+</head>
+<body>
+  <header>
+    <a id="back" href="/">‹ 返回工作台</a><h1>遮挡复核</h1>
+    <span id="source"></span>
+    <nav>
+      <a href="/api/occlusion/example.npz" download>示例包</a>
+      <button id="reset" hidden>载入示例</button>
+      <button id="open" class="primary-btn">导入 RGB-D</button>
+      <input hidden id="file" type="file" accept=".npz">
+    </nav>
+  </header>
+  <p id="status" role="status">正在逐视角分件，核对遮挡与通视范围…</p>
+  <main hidden>
+    <section>
+      <div class="bar">
+        <div id="modes">
+          <button data-mode="id" aria-pressed="true">分件轮廓</button>
+          <button data-mode="raw">原始视图</button>
+          <button id="orbit" hidden data-mode="cloud">三维点云</button>
+          <button data-mode="map">空间切片</button>
+        </div>
+        <label id="ghostControl"><input type="checkbox" id="ghost" checked>叠加被挡部分</label>
+        <label id="singleControl" hidden><input type="checkbox" id="single">只看本机位</label>
+      </div>
+      <div class="screen">
+        <canvas id="screen" aria-label="当前视图，点击可选中物品"></canvas>
+        <strong id="viewTitle"></strong>
+      </div>
+      <div id="slice" hidden>
+        <label>离地高度 <input type="range" id="height" min="0"><output id="z"></output></label>
+        <div id="legend"></div>
+      </div>
+      <div class="caption" id="caption"></div>
+      <div id="views" aria-label="切换机位"></div>
+      <details id="help">
+        <summary>采集要求与判读方法</summary>
+        <p>导入同批次、静态、已标定的多视角 NPZ，含 RGB、光轴深度、置信度及相机位姿，可选逐帧局部实例掩码。请按示例包格式准备，单张普通照片不具备这些信息。最大 36 MiB。由本机服务计算，不写入库存。</p>
+        <p>切片以采集范围左前角为原点，向上看图为纵深。深度返回前的整格须经两个夹角足够大的视角确认，才标为多向通视。被挡、缺测、推测物内及单向通视均不能当作已核实空位。低面包络与承重须另行审核。</p>
+      </details>
+    </section>
+    <aside>
+      <div class="heading"><h2>物品线索</h2><span id="total"></span></div>
+      <div id="choices"></div>
+      <div id="target"></div>
+      <div id="relations"></div>
+      <div id="space"></div>
+    </aside>
+  </main>
+</body>
+</html>
