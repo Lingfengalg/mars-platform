@@ -2,6 +2,8 @@
 
 **先选一个问题，用数据说明什么方法值得继续。** 不用等别人的输出，也不必申请服务器或拿到现场标签。方法由你定，可以推翻基线。公开路线足以提交完整结果；想改像素或三维算法时，个人资料包也已备好。
 
+**下载**：[五个独立实验包](https://github.com/Lingfengalg/mars-platform/releases/tag/r2-2026-12-29) · [五题轻量合集](https://github.com/Lingfengalg/mars-platform/releases/download/r2-2026-12-29/MARS-R2-all-lite.zip)。解压后先读 START.md。单题包运行 `python -B run.py`；轻量合集按下文操作。每个包都含脱敏实验报告和参考输出。
+
 ## 只用 GitHub 的数据
 
 从 [本周任务](../../../team/2026-12-28.md) 选择角色。完整下载本次提交，进入本目录；也可只保留 [public_trial.py](public_trial.py)、[strategy.py](strategy.py) 和 tables 下自己角色的两个 CSV（保留目录名）。使用 Python 3.11+，不需 pip、网络、GPU、旧项目或其他同学的材料。
@@ -26,7 +28,7 @@ pick(role, features, options) 返回一个选项字符串。features 为不含�
 
 A、B、D、P 的独立资料包内有已生成输入，**不用运行 build_local.py、不需要原始数据包**。解压后先读包内说明。只有这条进阶路线使用 NumPy（实测 2.5.5），不调用模型。E 所需的全部材料就是公开表和策略脚本。
 
-- A、B、D：在包根目录修改 methods.py 的 custom_a、custom_b 或 custom_d，再运行 python -B pixel_trial.py --out trial-01。输入 10 组 HOPE 实拍，每组 5 帧，252×448。RGB 为 uint8；depth_mm 由首帧定标，confidence 是相对量，不是概率；valid 是深度有效域。所有 NPZ 只用 allow_pickle=False 加载。评分标签在 scoring，与算法输入分离。
+- A、B、D：在包根目录修改 methods.py 的 custom_a、custom_b 或 custom_d，再运行 python -B pixel_trial.py --out trial-01。输入 10 组 HOPE 实拍，每组 5 帧，252×448。公开版不附 RGB；depth_mm 由首帧定标，confidence 是相对量，不是概率；valid 是深度有效域。所有 NPZ 只用 allow_pickle=False 加载。评分标签在 scoring，与算法输入分离。
 - A：输出布尔保留图，尺寸与深度相同。只评分第 2–5 帧有效区域里有传感器读数的像素；比较误差绝对值 >30 mm 和 ≤10 mm 的数量及覆盖。confidence95 按预测域选点，传感器有缺测，因此实际保留比例不保证正好 95%。
 - B：每帧可输出任意数量的布尔掩码，允许重叠。unpack 解包 S0、S2、S3、grid。S0_grid 仅把 SAM 网格掩码追加到原检测，不是完整 T3。先排除可见不足 80 像素的标注；2 × 可见面积 < 完整投影面积才算重遮挡。按 IoU 从高到低贪心一对一，门槛 0.50。mixed 指单个提议覆盖至少两个合格实例各自过半的可见面积，是预警而非误合定论。
 - D：输入含逐点 xyz_mm、extent_mm、noise_mm 和原窗口 available。每帧选点不超原预算，不能选无效点。剩余可见面积 ≥50% 才可能在窗口内达到阈值；它是必要条件，不是已经命中。未标注区域不作为空位。
