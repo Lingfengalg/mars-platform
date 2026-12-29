@@ -1,10 +1,10 @@
 # MARS · 开放空间智能收纳
 
-北邮雏雁计划｜2026-12-20 工程交接版
+北邮雏雁计划｜开放空间感知、整理与复核
 
 **把散落和叠放的物品分类、放稳、取出来。** 桌子、层架、柜体可以同时出现在同一个空间。已有重型家具固定在原位；只安排可搬的散件。柜格是一个子场景，不是整个系统的边界。
 
-[系统架构与数据契约](docs/system-architecture.md) · [本轮五人分工](team/2026-12-21-real-scenes.md) · [实拍实验](artifacts/2026-12-20/real-occlusion/RESULT.md) · [手机与远端部署](artifacts/2026-12-20/phone-scan/RESULT.md) · [Issues](https://github.com/Lingfengalg/mars-platform/issues)
+[系统架构与数据契约](docs/system-architecture.md) · [R1 五人分工（历史）](team/2026-12-21-real-scenes.md) · [实拍实验](artifacts/2026-12-20/real-occlusion/RESULT.md) · [手机与远端部署](artifacts/2026-12-20/phone-scan/RESULT.md) · [Issues](https://github.com/Lingfengalg/mars-platform/issues)
 
 > 本次为经负责人确认的公开代码与汇总结果。不要在仓库、PR 或 Issue 中粘贴设备地址、账号、口令、密钥、原图、账本或带预览的模型包。此处不提供公共推理服务。
 
@@ -45,6 +45,12 @@ py -3.14 -m venv .venv
 - [遮挡复核](http://127.0.0.1:8097/static/occlusion.html) 默认打开合成教学样本。选择“导入 RGB-D”可看已有配准包。**要看真实数据**，按[实拍说明](artifacts/2026-12-20/real-occlusion/RESULT.md)复跑，在本机打开 `local_only/bop-real/review/index.html`，不要把预览页提交。
 - [电脑扫码入口](http://127.0.0.1:8098/) 须单独启动。见[应用运行说明](mars-platform/README.md)，不要把带台账的 8097 端口暴露给局域网。
 - 实测在已有 CPU 环境通过 214 项测试。依赖文件是环境快照；不是新机器全平台保证，也不代表实物收纳通过。
+
+## 工作与复盘
+
+- **当前 R2**：[本周安排](team/2026-12-28.md) · [独立实验入口](artifacts/2026-12-27/r2-exploration/README.md) · [33 组实拍补充实验](artifacts/2026-12-27/r1-evidence-pilot/SUMMARY.md)。
+- 周报：[第 4 周](artifacts/2026-12-27/r1-weekly/weekly.md) · [第 3 周](artifacts/2026-12-20/weekly-report/README.md)。
+- 历史交接：[早期独立选题和群发 PDF](team/2026-12-21-independent.md) · [三臂参照件与首件检查](artifacts/2026-12-14/triscale-week-plan/RESULT.md) · [实拍任务](team/2026-12-21-real-scenes.md)。旧排期不再作为本轮的交付条件。
 
 ## 工程地图
 
