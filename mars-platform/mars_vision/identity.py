@@ -71,10 +71,10 @@ def _overlaps(layers, count, noise):
     return votes, relaxed
 
 
-def _edges(parts, votes, relaxed):
+def _edges(parts, votes, relaxed, *, allow_cross_level=False):
     edges = []
     for a, b in combinations(parts.values(), 2):
-        if a.frame == b.frame or a.level != b.level:
+        if a.frame == b.frame or (not allow_cross_level and a.level != b.level):
             continue
         i, j = a.idx, b.idx
         forward, back = int(votes[i, j]), int(votes[j, i])
@@ -109,13 +109,20 @@ def _resolve(parts, edges):
     return list(groups.values()), used, uncertain
 
 
-def associate(cap: Capture, erode_px=1, *, use_levels=True):
+def associate(cap: Capture, erode_px=1, *, use_levels=True, allow_cross_level=False):
+    """保留同层关联基线。#15 跨层实验只放宽候选边，保留平面、同帧约束及复核标记。"""
+    if type(allow_cross_level) is not bool:
+        raise TypeError("allow_cross_level must be a boolean")
     cap.validate()
     planes = interfaces(cap) if use_levels else []
     layers = fragments(cap, erode_px, planes)
     parts = {p.idx: p for layer in layers for p in layer.fragments}
     votes, relaxed = _overlaps(layers, len(parts), cap.noise_mm)
-    edges = _edges(parts, votes, relaxed)
+    if allow_cross_level:
+        edges = _edges(parts, votes, relaxed, allow_cross_level=True)
+    else:
+        # Frozen replay adapters also use the original three-argument hook.
+        edges = _edges(parts, votes, relaxed)
     groups, links, uncertain = _resolve(parts, edges)
     result = []
     for ids in groups:
@@ -125,6 +132,9 @@ def associate(cap: Capture, erode_px=1, *, use_levels=True):
         if len(pts) < 18 or len(views) == 1 and len(pts) < 80:
             continue
         flags = []
+        if len({p.level for p in nodes}) > 1:
+            # possible_stacks must not infer physical support from a mixed track.
+            flags.append("mixed_level_unverified")
         if len(views) == 1:
             flags.append("single_view")
         if len(pts) < 150:

@@ -1,0 +1,2 @@
+﻿scene,view0,cand_track_id,cand_track_px,gt_rows,base_label_to_gt,iou_detail
+hope_000041,1,59,1586,6;15,68:6;72:15,gt6:inter611/gtpx778/iou0.349 | gt15:inter947/gtpx1129/iou0.536 | (candidateMatchedGT15->label59)
